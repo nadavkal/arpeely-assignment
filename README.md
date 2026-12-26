@@ -2,6 +2,8 @@
 
 Offline research on click prediction, win-price estimation, and simulated bidding profit for the Arpeely Senior Data Scientist home assignment (`data/data_assignment_v2.csv`, 249,232 requests, one UTC day 2021-02-01).
 
+![Arpeely RTB workflow overview](Arpeely-RTB.gif)
+
 > **Repository visibility / company data:** `https://github.com/nadavkal/arpeely-assignment` is currently **PUBLIC**. Raw `data/` is gitignored, but tracked files include the company assignment PDF plus company-derived aggregate results, prediction CSVs and model artifacts. Make the repository private or remove/sanitize company-derived files before submitting or sharing; do not redistribute raw data.
 
 **Headline:** CTR is mainly a Shopping-interest signal with unverified provenance; win-price coverage is an inventory-support problem. Empirical quantiles hit the 80% target on supported inventory and fall back to global q80 on unseen domains. Corrected profit replay is a scenario model, not a production forecast.
