@@ -67,6 +67,14 @@ def main() -> None:
     protected_boot = read_json("protected_ctr_domain_bootstrap.json")
     protected_integrity = read_json("protected_integrity.json")
     protected_challenger = read_json("protected_challenger_metrics.json")
+    shopping_audit = read_json("shopping_feature_audit.json")
+    val_summary = read_json("validation_regime_summary.json")
+    cal_refit = read_json("calibration_refit_check.json")
+    pricing_diag = read_json("pricing_uncertainty_monotonicity.json")
+    policy_diag = read_json("policy_replay_diagnostics.json")
+    production = read_json("production_benchmark.json")
+    business_value = read_json("business_value_audit.json")
+    profit_correction = read_json("protected_profit_correction.json")
 
     fs = pd.read_csv(R / "ctr_feature_set_best.csv").set_index("feature_set")
     comp = pd.read_csv(R / "ctr_model_comparison.csv").set_index("model")
@@ -81,7 +89,13 @@ def main() -> None:
     cw = pd.read_csv(R / "ctr_class_weight_results.csv")
     cold_old = pd.read_csv(R / "win_price_cold_start.csv")
     prof = pd.read_csv(R / "profit_simulation.csv")
-    profp = pd.read_csv(R / "protected_profit_simulation.csv")
+    profp = pd.read_csv(R / "protected_profit_simulation_corrected.csv")
+    policy_summary = pd.read_csv(R / "policy_replay_summary.csv")
+    support_bins = pd.read_csv(R / "pricing_support_bins.csv")
+    slot_unc = pd.read_csv(R / "pricing_slot_uncertainty.csv")
+    val_regimes = pd.read_csv(R / "validation_regimes.csv")
+    prod_bench = pd.read_csv(R / "production_benchmark.csv")
+    business_cal = pd.read_csv(R / "business_calibration_expected_clicks.csv")
 
     pseg_blend = pseg[pseg["model"] == "blend_lr_cat"].set_index("segment")
 
@@ -173,6 +187,48 @@ def main() -> None:
                 for m in ["global_q80", "hierarchical_q80", "lightgbm_q80"]
             },
         },
+        "profit_replay": {
+            "units": "USD per 1,000 eligible first-price threshold rows; bid/feedback_bid are CPM USD, p_click is probability per won impression, R is USD per click",
+            "correct_formula_per_row": "won * (p_click * R - bid / 1000) USD; output scales sum/n*1000",
+            "original_bug": "replay_profit multiplied both gross and cost by 1000 before per-1,000 scaling",
+            "protected_original_artifact_preserved": "results/protected_profit_simulation.csv",
+            "protected_correction_metadata": profit_correction,
+            "dev_R1": table_records(prof[prof["revenue_per_click"] == 1.0].sort_values("net_surplus_per_1000", ascending=False),
+                                    cols=["policy", "sim_win_rate", "expected_clicks_per_1000", "spend_per_1000",
+                                          "gross_revenue_per_1000", "net_surplus_per_1000", "roi"]),
+            "protected_R1_corrected": table_records(profp[profp["revenue_per_click"] == 1.0],
+                                                    cols=["policy", "sim_win_rate", "spend_per_1000",
+                                                          "gross_revenue_per_1000", "net_surplus_per_1000", "roi"]),
+        },
+        "shopping_audit": {
+            "provenance": shopping_audit["provenance_audit"],
+            "ablation_models": shopping_audit["shopping_ablation_models"],
+            "segment_calibration": shopping_audit["shopping_segment_calibration"],
+            "interest_category_ctr": shopping_audit["interest_category_ctr"],
+        },
+        "feature_selection_audit": shopping_audit["feature_selection"],
+        "evaluation_audit": {
+            "regimes": val_summary,
+            "calibration_refit": cal_refit,
+        },
+        "pricing_diagnostics": {
+            "support_bin_performance": pricing_diag["support_bin_performance"],
+            "slot_uncertainty": pricing_diag["slot_uncertainty"],
+            "monotonicity": pricing_diag["monotonicity"],
+            "auction_mechanics": pricing_diag["auction_mechanics"],
+            "shrinkage_grid_sensitivity": pricing_diag["shrinkage_grid_sensitivity"],
+        },
+        "policy_replay": {
+            "diagnostics": policy_diag,
+            "R1_summary": table_records(policy_summary[policy_summary["revenue_per_click"] == 1.0]),
+        },
+        "production_benchmark": production,
+        "business_value": {
+            "calibration_expected_clicks": business_value["calibration_expected_clicks"],
+            "conclusion": business_value["conclusion"],
+            "threshold_reassessment_R1": [r for r in business_value["threshold_reassessment"] if r["revenue_per_click"] == 1.0],
+            "break_even_click_probability": business_value["break_even_click_probability"],
+        },
         "hard_gates_dev": challenger["hard_gates_dev_temporal"],
         "protected_challenger_revalidation": {
             "scope": protected_challenger["scope"],
@@ -205,8 +261,17 @@ def main() -> None:
             "protected_ctr_segment_blend": table_records(pseg[pseg["model"] == "blend_lr_cat"], cols=["segment", "wins", "clicks", "prevalence", "ap", "ece", "recall", "fn"]),
             "protected_profit_R1": table_records(profp[profp["revenue_per_click"] == 1.0], cols=["policy", "sim_win_rate", "net_surplus_per_1000", "roi"]),
             "protected_challenger_policy": table_records(pd.DataFrame([protected_challenger["segment_policy"], protected_challenger["global_single_threshold"]]).rename(index={0: "segment_policy", 1: "global_single_threshold"}).reset_index().rename(columns={"index": "variant"}), cols=["variant", "precision", "recall", "f1", "tp", "fp", "fn", "tn"]),
+            "shopping_ablation_models": table_records(pd.read_csv(R / "shopping_ablation_models.csv"), cols=["model", "temporal_ap", "temporal_log_loss", "temporal_ece", "shopping_ap", "shopping_ece", "nonshopping_ap", "nonshopping_ece"]),
+            "feature_group_ablation": table_records(pd.read_csv(R / "feature_group_ablation.csv"), cols=["group_dropped", "temporal_ap", "delta_ap_vs_combined", "temporal_log_loss", "delta_log_loss_vs_combined", "temporal_ece"]),
+            "history_ctr_smoothing": table_records(pd.read_csv(R / "history_ctr_smoothing.csv"), cols=["smoothing", "pseudo_clicks", "pseudo_impressions", "temporal_ap", "temporal_log_loss", "temporal_ece"]),
+            "validation_regimes": table_records(val_regimes, cols=["regime", "seed", "n", "ap", "log_loss", "ece", "brier"]),
+            "pricing_support_bins_hier": table_records(support_bins[support_bins["method"] == "hierarchical_q80"], cols=["support_type", "support_bin", "n", "coverage", "coverage_gap", "pinball_loss"]),
+            "pricing_slot_uncertainty_hier": table_records(slot_unc[slot_unc["method"] == "hierarchical_q80"], cols=["slot_train_support_bin", "n_slots", "n_rows", "pooled_coverage", "mean_per_slot_coverage", "sd_per_slot_coverage", "mean_binomial_se", "slots_within_0_05"]),
+            "policy_replay_R1": table_records(policy_summary[policy_summary["revenue_per_click"] == 1.0], cols=["policy", "sim_win_rate", "net_surplus_per_1000", "net_surplus_per_1000_all_requests_if_scaled", "breakeven_revenue_per_click", "roi"]),
+            "business_calibration_expected_clicks": table_records(business_cal, cols=["model", "expected_clicks", "observed_clicks", "expected_click_bias_per_1000_wins", "ece"]),
+            "production_benchmark": table_records(prod_bench, cols=["model", "task", "n_rows", "median_latency_s", "throughput_rows_per_s", "peak_traced_memory_mb", "model_size_mb"]),
         },
-        "figures": {name: figure_payload(name) for name in ["q1_overview.png", "ctr_calibration.png", "ctr_feature_importance.png"]},
+        "figures": {name: figure_payload(name) for name in ["q1_overview.png", "ctr_calibration.png", "ctr_feature_importance.png", "profit_economics.png"]},
     }
     summary["embedded"] = embedded
     (R / "assignment_summary.json").write_text(json.dumps(summary, indent=2))

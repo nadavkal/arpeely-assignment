@@ -38,3 +38,5 @@ flowchart TB
 Shopping and Non-Shopping were evaluated separately. The frozen CTR models were shared; dedicated models were tested during development and did not improve the comparison.
 
 Evaluation covers one day. Early full-file aggregates were seen before the holdout was locked.
+
+**Post-Stage-11 remediation (2026-12-26):** corrected profit replay units (dev R=$1 $42–$47 per 1,000 eligible rows; protected $22–$46 depending on policy), added development-only audits for Shopping/features/evaluation/business/pricing/policy replay and a local production benchmark, expanded the bonus ecosystem design, and documented the MDLC missed-error review. Protected Q2 Shopping ECE ≤0.02 and Q4 coverage near 0.80 remain unmet for honest dev-selected candidates. See [`docs/remediation_issue_log.md`](remediation_issue_log.md).

@@ -71,7 +71,7 @@
       <ul>
         <li><strong>CTR:</strong> Frozen models reached 0.664–0.691 average precision (AP) against a 0.105 constant baseline. LR and the LR+CatBoost blend are statistically tied, so model choice should follow calibration and operating simplicity, not leaderboard noise.</li>
         <li><strong>Price:</strong> Hierarchical q80 reached 80.01% proxy coverage on temporal development, but 76.59% on unseen domains because every row fell back to global q80; LightGBM covered 73.98%. This is a cold-start calibration result, not a hidden leak.</li>
-        <li><strong>Business:</strong> Replay showed positive modeled surplus at an assumed $1 per click. It is a scenario bound, not measured profit or causal lift.</li>
+        <li><strong>Business:</strong> Corrected replay shows positive modeled surplus at an assumed $1 per click ($11–$47 per 1,000 eligible rows on development depending on policy; $22–$46 protected depending on policy), with break-even click value only $0.0117–$0.0819. It is a scenario bound, not measured profit or causal lift.</li>
       </ul>
       <p class="answer"><strong>Bottom line:</strong> the offline analysis is complete and gives clear next tests. Production use needs verified Shopping feature timing, segment-specific thresholds, and cold-start price recalibration on fresh data.</p>
     </section>
@@ -88,6 +88,7 @@
         <li><strong>Develop and challenge.</strong> Build request-time features, compare model families and feature ablations, and check class weighting, calibration, segment errors, rolling time folds and shuffled labels. Fit price models only on eligible first-price rows. Compare bids in an offline replay.</li>
         <li><strong>Freeze and test.</strong> Refit finalists on development train plus validation, keep thresholds and model files fixed, and run pipeline tests plus calibration, domain-bootstrap, rolling-fold and shuffled-label checks. Independent review corrected issues including feature normalization, price-state serialization and the CatBoost tree count.</li>
         <li><strong>Hold out unseen domains once.</strong> Score the frozen finalists once on the 20% domain holdout; do not use it for tuning or post-hoc winner selection. The notebook summarizes the saved holdout artifacts without rescoring.</li>
+        <li><strong>Remediate and re-verify.</strong> Fixed a 1000× CPM/USD profit unit error with dimensional/bounds tests and a deterministic protected-aggregate correction; added Shopping, feature-selection, evaluation, business-value, pricing, policy-replay and production benchmarks; expanded bonus ecosystem design; documented why verification missed the error and added reusable business-semantics gates (<a href="docs/remediation_issue_log.md">issue log</a>).</li>
       </ol>
       <p class="answer limit"><strong>Evaluation boundary.</strong> Early full-file aggregate counts were inspected before the holdout was locked and are kept as a caveat. The holdout spans one day, so it is a cold-start check within this sample, not a guarantee about future traffic.</p>
       <p class="note">Evidence: <a href="MDLC_ASSESSMENT.md">stage and review history</a>, <a href="docs/stages/11_evaluation.md">protected evaluation</a>, and <a href="results/finalists_hash_verification.txt">artifact verification</a>.</p>
@@ -215,25 +216,38 @@ bids = hierarchical_predict(requests, models, q)</code></pre>
     </section>
 
     <section id="replay">
-      <h2>Profit replay and bonus ecosystem design</h2>
-      <p>The replay marks a win when the bid clears the recorded threshold proxy, adds expected click value on those wins and subtracts the first-price bid cost. In CPM units, the per-row expression is <code>win × (1000 × predicted CTR × click value − bid CPM)</code>; averaging gives modeled surplus per 1,000 eligible requests. Only historically participated first-price rows are replayed.</p>
-      <div class="table-scroll" tabindex="0" role="region" aria-label="Protected profit scenarios">
+      <h2>Profit replay (corrected units) and issue remediation</h2>
+      <p>The replay marks a win when the bid clears the recorded threshold proxy, adds expected click value on those wins and subtracts the first-price bid cost. Inputs are CPM USD (per 1,000 impressions), <code>p_click</code> is per won impression and <code>R</code> is USD per click. Per-row expected surplus is <code>win × (p_click × R − bid/1000)</code> USD; multiplying the mean by 1,000 gives USD per 1,000 eligible rows. The earlier implementation multiplied per-row gross and cost by 1,000 and then scaled again (1000× error). The corrected function is tested with dimensional/known-answer and bounds checks; corrected protected aggregates are a separate deterministic artifact while the original erroneous protected file stays hash-pinned untouched. Only historically participated first-price threshold rows are replayed.</p>
+      <figure>
+        <img src="figures/profit_economics.png" width="1400" height="560" alt="Corrected development profit replay and break-even click value by policy">
+        <figcaption>Corrected development replay at $1 per click and break-even click value (USD).</figcaption>
+      </figure>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Corrected protected profit scenarios">
         <table>
-          <caption>Protected replay at $1 per click, 23,513 eligible rows</caption>
-          <thead><tr><th scope="col">Policy</th><th scope="col">Replay win rate</th><th scope="col">Modeled net / 1,000</th><th scope="col">Gross value / cost</th></tr></thead>
+          <caption>Corrected protected replay at $1 per click, 23,513 eligible rows</caption>
+          <thead><tr><th scope="col">Policy</th><th scope="col">Replay win rate</th><th scope="col">Modeled net / 1,000</th><th scope="col">Spend / 1,000</th><th scope="col">Gross value / cost</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Hierarchical / global q80</th><td>76.59%</td><td>46,059.90</td><td>18.69×</td></tr>
-            <tr><th scope="row">LightGBM q80</th><td>73.98%</td><td>42,645.17</td><td>15.31×</td></tr>
-            <tr><th scope="row">Fixed bid 1.0</th><td>40.65%</td><td>22,432.59</td><td>56.18×</td></tr>
-            <tr><th scope="row">Fixed bid 2.0</th><td>60.99%</td><td>36,689.31</td><td>31.08×</td></tr>
+            <tr><th scope="row">Hierarchical / global q80</th><td>76.59%</td><td>$46.06</td><td>$2.60</td><td>18.69×</td></tr>
+            <tr><th scope="row">LightGBM q80</th><td>73.98%</td><td>$42.65</td><td>$2.98</td><td>15.31×</td></tr>
+            <tr><th scope="row">Fixed bid 1.0</th><td>40.65%</td><td>$22.43</td><td>$0.41</td><td>56.18×</td></tr>
+            <tr><th scope="row">Fixed bid 2.0</th><td>60.99%</td><td>$36.69</td><td>$1.22</td><td>31.08×</td></tr>
           </tbody>
         </table>
       </div>
-      <p>The low fixed bid had the highest gross-to-cost ratio, but lower total modeled surplus than either q80 policy. A value-aware quantile-grid policy achieved about 46,940 modeled net per 1,000 on temporal development, versus 41,997 for the hierarchy; this was exploratory and treated the selected quantile as an approximate win probability. It was not promoted on protected data.</p>
-      <p class="answer limit"><strong>Scenario evidence only.</strong> Results depend on the assumed click value, estimated CTR, selected auction rows and threshold proxy. There are no observed revenue, fee or budget inputs, and the replay assumes estimated CTR transfers to its simulated wins. Sensitivity scenarios cover $0.50, $1 and $2 per click.</p>
-      <h3>Bonus: how bidders could work together</h3>
-      <p>Use a shared point-in-time feature service and let fixed-price, value-aware and cold-start bidders propose prices. A single arbiter submits at most one eligible bid, enforcing budget and pacing while retaining a conservative fallback. Assign controlled exploration traffic, log propensities and delayed outcomes, and use that feedback to evaluate challengers. Track calibration and coverage by segment and inventory, and keep explicit rollback controls. This is a proposed design.</p>
-      <p class="note">Evidence: <a href="results/profit_simulation.csv">development replay</a> and <a href="results/protected_profit_simulation.csv">protected sensitivity scenarios</a>.</p>
+      <p>Corrected development R=$1/1,000 rows from preserved predictions: global q80 $42.47, hierarchy $42.00, domain $41.69, LightGBM $40.51, fixed 1.0 $21.55, fixed 2.0 $33.73, value-aware grid $46.94 (exploratory). Break-even click value is only $0.0117–$0.0819/click, so profitability is scenario-dependent and no observed revenue exists.</p>
+      <p class="answer limit"><strong>Scenario evidence only.</strong> Policy replay uses 50.08% of temporal requests (14,744 first-price participated rows); historical participation and win selection bias, censored threshold proxy and untestable counterfactual assumptions remain. No causal lift, actual profitability or production claim is made. Controlled online exploration requires propensity logging, shadow/randomized traffic, OPE overlap checks, pre-registered net-surplus metric and guardrails.</p>
+      <h3>Issue-by-issue remediation summary</h3>
+      <ul>
+        <li><strong>Shopping:</strong> temporal CTR 55.61% vs 1.03%, higher 24/24 hours and ~35× inside 535 mixed domains — provenance unresolved/suspicious. Shopping-only AP 0.5126, ablations with history/inventory 0.6675 vs combined 0.7046; dropping Shopping and interest_count 0.4084.</li>
+        <li><strong>Feature selection:</strong> discovered <code>interest_count = sum(cat_*)</code> lets LR reconstruct a dropped category; top-10 coefficient share 92.5%; smoothing and explicit interactions no material gain; unseen categories concentrated in postal_code/ad_slot/url.</li>
+        <li><strong>Evaluation:</strong> cold unseen-domain AP 0.6556 vs temporal 0.7046; dev_temporal reused (selection optimism); stale isotonic after refit worsens ECE 0.0050→0.0108.</li>
+        <li><strong>Business/pricing:</strong> raw expected clicks ~7–14% low; break-even click probability <code>bid/(1000R)</code>; support bins expose domain cold-start coverage 0.439/0.568/0.658; the multi-q LightGBM audit refit violates quantile monotonicity on 4.5–9.5% of rows while empirical quantiles are monotone.</li>
+        <li><strong>Policy replay/production:</strong> selection bias audited; local benchmark LR ~32.7k rows/s, CatBoost ~20.2k, VW adapter ~2.65k, LightGBM price ~15.6k, hierarchy ~109.5k (no deployment).</li>
+        <li><strong>MDLC missed error:</strong> verification checked consistency/integrity, not units or economic bounds. Added <code>scripts/verify_business_semantics.py</code>, dimensional/bounds tests, protected-correction protocol and reusable plugin gate recommendations in <a href="docs/mdlc_missed_error_review.md">docs/mdlc_missed_error_review.md</a>.</li>
+      </ul>
+      <p class="note">Evidence: <a href="docs/remediation_issue_log.md">issue remediation log</a>, <a href="results/profit_simulation.csv">corrected dev replay</a>, <a href="results/protected_profit_simulation_corrected.csv">corrected protected aggregates</a>, <a href="results/business_semantics_check.json">business-semantics gate</a>.</p>
+      <h3>Bonus: multi-bidder ecosystem design</h3>
+      <p>Full design in <a href="docs/bonus_ecosystem.md">docs/bonus_ecosystem.md</a>. Shared point-in-time versioned feature service; specialist bidders (CTR, value/ROI, win-price quantile with uncertainty, cold-start/no-bid) return calibrated candidate bids; a single router/arbiter enforces one eligible bid per auction, dedupe, reserve/floor checks, expected-surplus objective with pacing shadow price and separate first/second-price paths; budget ledger with atomic reservations and probabilistic throttling; exploration controller with stratified randomized/shadow policies, propensity logging, IPS/SNIPS/doubly robust OPE and overlap/ESS checks; monitoring (calibration by segment/support, coverage, spend/ROI, latency, drift, propensity balance) and rollback (version pinning, canary ramp, guardrail alerts, kill switch, replayable logs). Design only.</p>
     </section>
 
     <section id="recommendations">

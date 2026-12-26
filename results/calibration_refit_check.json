@@ -1,0 +1,46 @@
+{
+  "scope": "development_only",
+  "base_fit_on": "dev_train",
+  "refit_on": "dev_train+dev_val",
+  "base_raw_temporal": {
+    "n": 6410,
+    "positives": 596,
+    "prevalence": 0.09297971918876755,
+    "ap": 0.7046173083777975,
+    "roc_auc": 0.9471219666484277,
+    "log_loss": 0.1408887997901644,
+    "ece": 0.009157805570808935,
+    "brier": 0.04165310409240393
+  },
+  "base_iso_on_val_temporal": {
+    "n": 6410,
+    "positives": 596,
+    "prevalence": 0.09297971918876755,
+    "ap": 0.6749446453902251,
+    "roc_auc": 0.9467861941668225,
+    "log_loss": 0.1406566874934101,
+    "ece": 0.006463478097030157,
+    "brier": 0.04136169782087108
+  },
+  "refit_raw_temporal": {
+    "n": 6410,
+    "positives": 596,
+    "prevalence": 0.09297971918876755,
+    "ap": 0.7143042828558142,
+    "roc_auc": 0.9491178432988643,
+    "log_loss": 0.1378338309109809,
+    "ece": 0.004984314053129867,
+    "brier": 0.040449805411827605
+  },
+  "refit_with_stale_val_isotonic_temporal": {
+    "n": 6410,
+    "positives": 596,
+    "prevalence": 0.09297971918876755,
+    "ap": 0.6799612330599467,
+    "roc_auc": 0.9482213437594512,
+    "log_loss": 0.13963574825891154,
+    "ece": 0.01075077124239901,
+    "brier": 0.04102416964586228
+  },
+  "interpretation": "Refitting changes score distribution; applying a calibrator fit to the pre-refit model can shift ECE. Re-fit calibration on out-of-fold predictions of the refitted model, not on stale base predictions."
+}

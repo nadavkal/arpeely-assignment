@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import os
 import sys
 import warnings
 from pathlib import Path
@@ -40,6 +41,17 @@ def fit_empirical_models(train: pd.DataFrame, q: float) -> dict[str, dict]:
 
 
 def main() -> None:
+    preserved = [RESULTS / name for name in (
+        "profit_replay_temporal.csv", "win_price_quantile_results.csv",
+        "win_price_cold_start.csv", "win_price_per_slot_coverage.json",
+        "profit_simulation.csv",
+    )]
+    if any(p.exists() for p in preserved) and os.environ.get("ARPEELY_ALLOW_HISTORY_OVERWRITE") != "1":
+        raise SystemExit(
+            "Refusing to overwrite preserved development artifacts. "
+            "Use scripts/correct_dev_profit.py for the deterministic profit correction, or set "
+            "ARPEELY_ALLOW_HISTORY_OVERWRITE=1 to reproduce from scratch."
+        )
     raw = data.load_raw(data.RAW_PATH)
     df = data.add_features(raw)
     df, split_meta = data.make_splits(df, seed=data.SEED)
@@ -177,7 +189,8 @@ def main() -> None:
     p_click = 0.5 * lr.predict_proba(te[cols])[:, 1] + 0.5 * ctr.predict_catboost(cat, te, cfg["num"], cfg["cat"])
     te = te.copy()
     te["p_click_blend"] = p_click
-    joblib.dump({"lr": lr, "catboost": cat, "feature_config": cfg}, MODELS / "ctr_final_blend_dev.joblib")
+    (MODELS / "legacy").mkdir(exist_ok=True)
+    joblib.dump({"lr": lr, "catboost": cat, "feature_config": cfg}, MODELS / "legacy" / "ctr_final_blend_dev.joblib")
 
     policy_bids = {}
     # Use models fit on dev_train only for temporal policy evaluation (no temporal leakage).

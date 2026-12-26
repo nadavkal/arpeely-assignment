@@ -1,0 +1,14 @@
+artifact_uri: file:///Users/nadav-macbook/repos/arpeely-assignment/.mdlc/mlflow/mlruns/362651124729071833/eb1775710d7a41ab95019f64ad3776e5/artifacts
+end_time: 1798292234384
+entry_point_name: ''
+experiment_id: '362651124729071833'
+lifecycle_stage: active
+run_id: eb1775710d7a41ab95019f64ad3776e5
+run_name: calibration_after_refit
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1798292234372
+status: 3
+tags: []
+user_id: nadav-macbook

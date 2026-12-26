@@ -1,0 +1,78 @@
+{
+  "scope": "local_development_benchmark_only",
+  "deployed": false,
+  "hardware_note": "single local machine; comparative timing only, not production SLA",
+  "n_rows": 2000,
+  "examples_per_task": {
+    "ctr": "dev_temporal served wins",
+    "win_price": "dev_temporal first-price threshold rows"
+  },
+  "results": [
+    {
+      "model": "logistic_regression_final",
+      "task": "ctr",
+      "n_rows": 2000,
+      "median_latency_s": 0.061101207975298166,
+      "per_row_latency_us": 30.550603987649083,
+      "throughput_rows_per_s": 32732.577084377033,
+      "peak_traced_memory_mb": 4.221416473388672,
+      "model_load_s": 0.019807666074484587,
+      "model_size_mb": 0.8533563613891602,
+      "complexity": "one-hot linear; sparse matrix; ~thousands of coefficients",
+      "update_capability": "batch refit (lbfgs pipeline has no partial_fit/warm_start configured); cheap full retrain"
+    },
+    {
+      "model": "catboost_final",
+      "task": "ctr",
+      "n_rows": 2000,
+      "median_latency_s": 0.09904612484388053,
+      "per_row_latency_us": 49.52306242194027,
+      "throughput_rows_per_s": 20192.612312217767,
+      "peak_traced_memory_mb": 1.1163482666015625,
+      "model_load_s": 0.026034791953861713,
+      "model_size_mb": 13.800064086914062,
+      "complexity": "200 trees, depth 6, categorical splits",
+      "update_capability": "batch refit or continuation training; heavier retrain than LR/VW"
+    },
+    {
+      "model": "vowpal_wabbit_final",
+      "task": "ctr",
+      "n_rows": 2000,
+      "median_latency_s": 0.7546042499598116,
+      "per_row_latency_us": 377.3021249799058,
+      "throughput_rows_per_s": 2650.395886461699,
+      "peak_traced_memory_mb": 9.525017738342285,
+      "model_load_s": 0.001108833122998476,
+      "model_size_mb": 0.4691581726074219,
+      "complexity": "hashed sparse linear/FTRL; 22-bit hashing + namespaces/interactions",
+      "update_capability": "native online/FTRL streaming possible; current adapter invokes VW CLI batch per fit/predict call (process overhead dominates)"
+    },
+    {
+      "model": "lightgbm_quantile_q80_final",
+      "task": "win_price",
+      "n_rows": 2000,
+      "median_latency_s": 0.12784562492743134,
+      "per_row_latency_us": 63.92281246371568,
+      "throughput_rows_per_s": 15643.86736843951,
+      "peak_traced_memory_mb": 2.296649932861328,
+      "model_load_s": 0.06411429191939533,
+      "model_size_mb": 4.750399589538574,
+      "complexity": "300 trees, 31 leaves, quantile objective, categorical encoding state",
+      "update_capability": "batch refit; one model per target quantile unless multi-quantile objective used"
+    },
+    {
+      "model": "hierarchical_empirical_q80_final",
+      "task": "win_price",
+      "n_rows": 2000,
+      "median_latency_s": 0.018264749785885215,
+      "per_row_latency_us": 9.132374892942607,
+      "throughput_rows_per_s": 109500.5419425771,
+      "peak_traced_memory_mb": 0.4875068664550781,
+      "model_load_s": 0.0026713749393820763,
+      "model_size_mb": 0.07320404052734375,
+      "complexity": "hash lookups (slot/url/domain) with global fallback",
+      "update_capability": "incremental count/quantile sketches possible; batch joblib map currently"
+    }
+  ],
+  "recommendation": "LR is the lowest-complexity batch model and simplest retrain; hierarchical quantiles are cheapest and fast for pricing but brittle cold-start; CatBoost/LightGBM add nonlinearity at large memory/latency cost; VW's current subprocess/file adapter is orders of magnitude slower than in-process scoring, so an in-process/daemon VW scorer would be required before considering it for low-latency serving. No deployment performed."
+}

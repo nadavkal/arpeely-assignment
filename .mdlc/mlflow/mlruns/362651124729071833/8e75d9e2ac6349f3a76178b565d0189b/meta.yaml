@@ -1,0 +1,14 @@
+artifact_uri: file:///Users/nadav-macbook/repos/arpeely-assignment/.mdlc/mlflow/mlruns/362651124729071833/8e75d9e2ac6349f3a76178b565d0189b/artifacts
+end_time: 1798292295370
+entry_point_name: ''
+experiment_id: '362651124729071833'
+lifecycle_stage: active
+run_id: 8e75d9e2ac6349f3a76178b565d0189b
+run_name: pricing_uncertainty_monotonicity
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1798292295356
+status: 3
+tags: []
+user_id: nadav-macbook

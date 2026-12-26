@@ -81,13 +81,31 @@ def check() -> dict:
     pseg = pd.read_csv(R / "protected_ctr_segment_metrics.csv")
     expected["protected_ctr_segment_blend"] = _records(pseg[pseg["model"] == "blend_lr_cat"],
         ["segment", "wins", "clicks", "prevalence", "ap", "ece", "recall", "fn"])
-    profp = pd.read_csv(R / "protected_profit_simulation.csv")
+    profp = pd.read_csv(R / "protected_profit_simulation_corrected.csv")
     expected["protected_profit_R1"] = _records(profp[profp["revenue_per_click"] == 1.0],
         ["policy", "sim_win_rate", "net_surplus_per_1000", "roi"])
     pch = json.loads((R / "protected_challenger_metrics.json").read_text())
     pol = pd.DataFrame([pch["segment_policy"], pch["global_single_threshold"]]).rename(
         index={0: "segment_policy", 1: "global_single_threshold"}).reset_index().rename(columns={"index": "variant"})
     expected["protected_challenger_policy"] = _records(pol, ["variant", "precision", "recall", "f1", "tp", "fp", "fn", "tn"])
+    shop = pd.read_csv(R / "shopping_ablation_models.csv")
+    expected["shopping_ablation_models"] = _records(shop, ["model", "temporal_ap", "temporal_log_loss", "temporal_ece", "shopping_ap", "shopping_ece", "nonshopping_ap", "nonshopping_ece"])
+    group = pd.read_csv(R / "feature_group_ablation.csv")
+    expected["feature_group_ablation"] = _records(group, ["group_dropped", "temporal_ap", "delta_ap_vs_combined", "temporal_log_loss", "delta_log_loss_vs_combined", "temporal_ece"])
+    smooth = pd.read_csv(R / "history_ctr_smoothing.csv")
+    expected["history_ctr_smoothing"] = _records(smooth, ["smoothing", "pseudo_clicks", "pseudo_impressions", "temporal_ap", "temporal_log_loss", "temporal_ece"])
+    vr = pd.read_csv(R / "validation_regimes.csv")
+    expected["validation_regimes"] = _records(vr, ["regime", "seed", "n", "ap", "log_loss", "ece", "brier"])
+    sb = pd.read_csv(R / "pricing_support_bins.csv")
+    expected["pricing_support_bins_hier"] = _records(sb[sb["method"] == "hierarchical_q80"], ["support_type", "support_bin", "n", "coverage", "coverage_gap", "pinball_loss"])
+    su = pd.read_csv(R / "pricing_slot_uncertainty.csv")
+    expected["pricing_slot_uncertainty_hier"] = _records(su[su["method"] == "hierarchical_q80"], ["slot_train_support_bin", "n_slots", "n_rows", "pooled_coverage", "mean_per_slot_coverage", "sd_per_slot_coverage", "mean_binomial_se", "slots_within_0_05"])
+    ps = pd.read_csv(R / "policy_replay_summary.csv")
+    expected["policy_replay_R1"] = _records(ps[ps["revenue_per_click"] == 1.0], ["policy", "sim_win_rate", "net_surplus_per_1000", "net_surplus_per_1000_all_requests_if_scaled", "breakeven_revenue_per_click", "roi"])
+    bc = pd.read_csv(R / "business_calibration_expected_clicks.csv")
+    expected["business_calibration_expected_clicks"] = _records(bc, ["model", "expected_clicks", "observed_clicks", "expected_click_bias_per_1000_wins", "ece"])
+    pb = pd.read_csv(R / "production_benchmark.csv")
+    expected["production_benchmark"] = _records(pb, ["model", "task", "n_rows", "median_latency_s", "throughput_rows_per_s", "peak_traced_memory_mb", "model_size_mb"])
 
     funnel_rows = {r["metric"]: r["value"] for r in tables["dev_funnel"]}
     for key, val in summary["q1_dataset"]["dev_funnel"].items():
@@ -113,7 +131,7 @@ def check() -> dict:
                - float(pp.set_index("method").loc["hierarchical_q80", "coverage"])) < 1e-12
 
     figures = emb["figures"]
-    assert set(figures) == {"q1_overview.png", "ctr_calibration.png", "ctr_feature_importance.png"}
+    assert set(figures) == {"q1_overview.png", "ctr_calibration.png", "ctr_feature_importance.png", "profit_economics.png"}
     for name, fig in figures.items():
         raw = (FIG / name).read_bytes()
         assert hashlib.sha256(raw).hexdigest() == fig["sha256"], f"figure hash mismatch: {name}"

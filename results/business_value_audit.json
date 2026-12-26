@@ -1,0 +1,729 @@
+{
+  "scope": "development_only",
+  "calibration_expected_clicks": [
+    {
+      "model": "logistic_regression",
+      "expected_clicks": 551.7780637082136,
+      "observed_clicks": 596.0,
+      "expected_vs_observed_ratio": 0.9258021203157947,
+      "expected_click_bias_per_1000_wins": -6.898898017439375,
+      "expected_revenue_bias_usd_at_R1_per_1000_wins": -6.898898017439375,
+      "ece": 0.009159812807249292
+    },
+    {
+      "model": "catboost",
+      "expected_clicks": 546.6259195322264,
+      "observed_clicks": 596.0,
+      "expected_vs_observed_ratio": 0.9171575831077623,
+      "expected_click_bias_per_1000_wins": -7.70266465955907,
+      "expected_revenue_bias_usd_at_R1_per_1000_wins": -7.70266465955907,
+      "ece": 0.01133112616497333
+    },
+    {
+      "model": "vowpal_wabbit",
+      "expected_clicks": 513.289885,
+      "observed_clicks": 596.0,
+      "expected_vs_observed_ratio": 0.861224639261745,
+      "expected_click_bias_per_1000_wins": -12.903294071762865,
+      "expected_revenue_bias_usd_at_R1_per_1000_wins": -12.903294071762865,
+      "ece": 0.015915641341653665
+    },
+    {
+      "model": "blend_lr_cat",
+      "expected_clicks": 549.20199162022,
+      "observed_clicks": 596.0,
+      "expected_vs_observed_ratio": 0.9214798517117786,
+      "expected_click_bias_per_1000_wins": -7.300781338499213,
+      "expected_revenue_bias_usd_at_R1_per_1000_wins": -7.300781338499213,
+      "ece": 0.010548848477079141
+    },
+    {
+      "model": "raw_blend",
+      "expected_clicks": 549.20199162022,
+      "observed_clicks": 596.0,
+      "expected_vs_observed_ratio": 0.9214798517117786,
+      "expected_click_bias_per_1000_wins": -7.300781338499213,
+      "expected_revenue_bias_usd_at_R1_per_1000_wins": -7.300781338499213,
+      "ece": 0.010548848477079141
+    },
+    {
+      "model": "segment_calibrated_blend",
+      "expected_clicks": 625.2390966054512,
+      "observed_clicks": 596.0,
+      "expected_vs_observed_ratio": 1.049058886921898,
+      "expected_click_bias_per_1000_wins": 4.5614815297115765,
+      "expected_revenue_bias_usd_at_R1_per_1000_wins": 4.5614815297115765,
+      "ece": 0.006337164364590671
+    }
+  ],
+  "threshold_reassessment": [
+    {
+      "policy": "fixed_2.0",
+      "revenue_per_click": 0.05,
+      "p_threshold": 0.005,
+      "sim_win_rate": 0.41983179598480735,
+      "expected_clicks_per_1000": 34.42737632478089,
+      "gross_revenue_per_1000": 1.7213688162390446,
+      "spend_per_1000": 0.8396635919696148,
+      "net_surplus_per_1000": 0.8817052242694298
+    },
+    {
+      "policy": "fixed_2.0",
+      "revenue_per_click": 0.05,
+      "p_threshold": 0.01,
+      "sim_win_rate": 0.2677699403147043,
+      "expected_clicks_per_1000": 33.29929175596252,
+      "gross_revenue_per_1000": 1.6649645877981265,
+      "spend_per_1000": 0.5355398806294085,
+      "net_surplus_per_1000": 1.1294247071687178
+    },
+    {
+      "policy": "fixed_2.0",
+      "revenue_per_click": 0.05,
+      "p_threshold": 0.02,
+      "sim_win_rate": 0.12018448182311449,
+      "expected_clicks_per_1000": 31.221838753146358,
+      "gross_revenue_per_1000": 1.5610919376573178,
+      "spend_per_1000": 0.240368963646229,
+      "net_surplus_per_1000": 1.3207229740110888
+    },
+    {
+      "policy": "fixed_2.0",
+      "revenue_per_click": 0.05,
+      "p_threshold": 0.05,
+      "sim_win_rate": 0.06829896907216494,
+      "expected_clicks_per_1000": 29.85919859198442,
+      "gross_revenue_per_1000": 1.492959929599221,
+      "spend_per_1000": 0.1365979381443299,
+      "net_surplus_per_1000": 1.3563619914548914
+    },
+    {
+      "policy": "fixed_2.0",
+      "revenue_per_click": 0.05,
+      "p_threshold": 0.1,
+      "sim_win_rate": 0.06463646228974498,
+      "expected_clicks_per_1000": 29.591212764971118,
+      "gross_revenue_per_1000": 1.479560638248556,
+      "spend_per_1000": 0.12927292457948997,
+      "net_surplus_per_1000": 1.350287713669066
+    },
+    {
+      "policy": "fixed_2.0",
+      "revenue_per_click": 0.05,
+      "p_threshold": 0.1105,
+      "sim_win_rate": 0.06395822029300054,
+      "expected_clicks_per_1000": 29.520262141974055,
+      "gross_revenue_per_1000": 1.476013107098703,
+      "spend_per_1000": 0.12791644058600107,
+      "net_surplus_per_1000": 1.3480966665127019
+    },
+    {
+      "policy": "fixed_2.0",
+      "revenue_per_click": 0.05,
+      "p_threshold": 0.2,
+      "sim_win_rate": 0.05663320672816061,
+      "expected_clicks_per_1000": 28.338597635727123,
+      "gross_revenue_per_1000": 1.4169298817863563,
+      "spend_per_1000": 0.11326641345632123,
+      "net_surplus_per_1000": 1.3036634683300352
+    },
+    {
+      "policy": "fixed_2.0",
+      "revenue_per_click": 0.05,
+      "p_threshold": 0.335,
+      "sim_win_rate": 0.04537438958220293,
+      "expected_clicks_per_1000": 25.41102407861754,
+      "gross_revenue_per_1000": 1.270551203930877,
+      "spend_per_1000": 0.09074877916440585,
+      "net_surplus_per_1000": 1.1798024247664711
+    },
+    {
+      "policy": "fixed_2.0",
+      "revenue_per_click": 0.05,
+      "p_threshold": 0.5,
+      "sim_win_rate": 0.030520889853499728,
+      "expected_clicks_per_1000": 19.00959471778319,
+      "gross_revenue_per_1000": 0.9504797358891595,
+      "spend_per_1000": 0.06104177970699947,
+      "net_surplus_per_1000": 0.88943795618216
+    },
+    {
+      "policy": "fixed_2.0",
+      "revenue_per_click": 0.1,
+      "p_threshold": 0.005,
+      "sim_win_rate": 0.41983179598480735,
+      "expected_clicks_per_1000": 34.42737632478089,
+      "gross_revenue_per_1000": 3.442737632478089,
+      "spend_per_1000": 0.8396635919696148,
+      "net_surplus_per_1000": 2.6030740405084747
+    },
+    {
+      "policy": "fixed_2.0",
+      "revenue_per_click": 0.1,
+      "p_threshold": 0.01,
+      "sim_win_rate": 0.2677699403147043,
+      "expected_clicks_per_1000": 33.29929175596252,
+      "gross_revenue_per_1000": 3.329929175596253,
+      "spend_per_1000": 0.5355398806294085,
+      "net_surplus_per_1000": 2.7943892949668445
+    },
+    {
+      "policy": "fixed_2.0",
+      "revenue_per_click": 0.1,
+      "p_threshold": 0.02,
+      "sim_win_rate": 0.12018448182311449,
+      "expected_clicks_per_1000": 31.221838753146358,
+      "gross_revenue_per_1000": 3.1221838753146356,
+      "spend_per_1000": 0.240368963646229,
+      "net_surplus_per_1000": 2.8818149116684064
+    },
+    {
+      "policy": "fixed_2.0",
+      "revenue_per_click": 0.1,
+      "p_threshold": 0.05,
+      "sim_win_rate": 0.06829896907216494,
+      "expected_clicks_per_1000": 29.85919859198442,
+      "gross_revenue_per_1000": 2.985919859198442,
+      "spend_per_1000": 0.1365979381443299,
+      "net_surplus_per_1000": 2.8493219210541123
+    },
+    {
+      "policy": "fixed_2.0",
+      "revenue_per_click": 0.1,
+      "p_threshold": 0.1,
+      "sim_win_rate": 0.06463646228974498,
+      "expected_clicks_per_1000": 29.591212764971118,
+      "gross_revenue_per_1000": 2.959121276497112,
+      "spend_per_1000": 0.12927292457948997,
+      "net_surplus_per_1000": 2.8298483519176214
+    },
+    {
+      "policy": "fixed_2.0",
+      "revenue_per_click": 0.1,
+      "p_threshold": 0.1105,
+      "sim_win_rate": 0.06395822029300054,
+      "expected_clicks_per_1000": 29.520262141974055,
+      "gross_revenue_per_1000": 2.952026214197406,
+      "spend_per_1000": 0.12791644058600107,
+      "net_surplus_per_1000": 2.8241097736114047
+    },
+    {
+      "policy": "fixed_2.0",
+      "revenue_per_click": 0.1,
+      "p_threshold": 0.2,
+      "sim_win_rate": 0.05663320672816061,
+      "expected_clicks_per_1000": 28.338597635727123,
+      "gross_revenue_per_1000": 2.8338597635727125,
+      "spend_per_1000": 0.11326641345632123,
+      "net_surplus_per_1000": 2.720593350116391
+    },
+    {
+      "policy": "fixed_2.0",
+      "revenue_per_click": 0.1,
+      "p_threshold": 0.335,
+      "sim_win_rate": 0.04537438958220293,
+      "expected_clicks_per_1000": 25.41102407861754,
+      "gross_revenue_per_1000": 2.541102407861754,
+      "spend_per_1000": 0.09074877916440585,
+      "net_surplus_per_1000": 2.4503536286973477
+    },
+    {
+      "policy": "fixed_2.0",
+      "revenue_per_click": 0.1,
+      "p_threshold": 0.5,
+      "sim_win_rate": 0.030520889853499728,
+      "expected_clicks_per_1000": 19.00959471778319,
+      "gross_revenue_per_1000": 1.900959471778319,
+      "spend_per_1000": 0.06104177970699947,
+      "net_surplus_per_1000": 1.8399176920713194
+    },
+    {
+      "policy": "fixed_2.0",
+      "revenue_per_click": 1.0,
+      "p_threshold": 0.005,
+      "sim_win_rate": 0.41983179598480735,
+      "expected_clicks_per_1000": 34.42737632478089,
+      "gross_revenue_per_1000": 34.42737632478089,
+      "spend_per_1000": 0.8396635919696148,
+      "net_surplus_per_1000": 33.587712732811276
+    },
+    {
+      "policy": "fixed_2.0",
+      "revenue_per_click": 1.0,
+      "p_threshold": 0.01,
+      "sim_win_rate": 0.2677699403147043,
+      "expected_clicks_per_1000": 33.29929175596252,
+      "gross_revenue_per_1000": 33.29929175596252,
+      "spend_per_1000": 0.5355398806294085,
+      "net_surplus_per_1000": 32.76375187533312
+    },
+    {
+      "policy": "fixed_2.0",
+      "revenue_per_click": 1.0,
+      "p_threshold": 0.02,
+      "sim_win_rate": 0.12018448182311449,
+      "expected_clicks_per_1000": 31.221838753146358,
+      "gross_revenue_per_1000": 31.221838753146358,
+      "spend_per_1000": 0.240368963646229,
+      "net_surplus_per_1000": 30.981469789500128
+    },
+    {
+      "policy": "fixed_2.0",
+      "revenue_per_click": 1.0,
+      "p_threshold": 0.05,
+      "sim_win_rate": 0.06829896907216494,
+      "expected_clicks_per_1000": 29.85919859198442,
+      "gross_revenue_per_1000": 29.85919859198442,
+      "spend_per_1000": 0.1365979381443299,
+      "net_surplus_per_1000": 29.722600653840093
+    },
+    {
+      "policy": "fixed_2.0",
+      "revenue_per_click": 1.0,
+      "p_threshold": 0.1,
+      "sim_win_rate": 0.06463646228974498,
+      "expected_clicks_per_1000": 29.591212764971118,
+      "gross_revenue_per_1000": 29.591212764971118,
+      "spend_per_1000": 0.12927292457948997,
+      "net_surplus_per_1000": 29.461939840391626
+    },
+    {
+      "policy": "fixed_2.0",
+      "revenue_per_click": 1.0,
+      "p_threshold": 0.1105,
+      "sim_win_rate": 0.06395822029300054,
+      "expected_clicks_per_1000": 29.520262141974055,
+      "gross_revenue_per_1000": 29.520262141974055,
+      "spend_per_1000": 0.12791644058600107,
+      "net_surplus_per_1000": 29.392345701388056
+    },
+    {
+      "policy": "fixed_2.0",
+      "revenue_per_click": 1.0,
+      "p_threshold": 0.2,
+      "sim_win_rate": 0.05663320672816061,
+      "expected_clicks_per_1000": 28.338597635727123,
+      "gross_revenue_per_1000": 28.338597635727123,
+      "spend_per_1000": 0.11326641345632123,
+      "net_surplus_per_1000": 28.225331222270807
+    },
+    {
+      "policy": "fixed_2.0",
+      "revenue_per_click": 1.0,
+      "p_threshold": 0.335,
+      "sim_win_rate": 0.04537438958220293,
+      "expected_clicks_per_1000": 25.41102407861754,
+      "gross_revenue_per_1000": 25.41102407861754,
+      "spend_per_1000": 0.09074877916440585,
+      "net_surplus_per_1000": 25.32027529945313
+    },
+    {
+      "policy": "fixed_2.0",
+      "revenue_per_click": 1.0,
+      "p_threshold": 0.5,
+      "sim_win_rate": 0.030520889853499728,
+      "expected_clicks_per_1000": 19.00959471778319,
+      "gross_revenue_per_1000": 19.00959471778319,
+      "spend_per_1000": 0.06104177970699947,
+      "net_surplus_per_1000": 18.94855293807619
+    },
+    {
+      "policy": "hierarchical_q80",
+      "revenue_per_click": 0.05,
+      "p_threshold": 0.005,
+      "sim_win_rate": 0.5509359739555073,
+      "expected_clicks_per_1000": 45.0693075408628,
+      "gross_revenue_per_1000": 2.2534653770431397,
+      "spend_per_1000": 2.8910199403147043,
+      "net_surplus_per_1000": -0.6375545632715645
+    },
+    {
+      "policy": "hierarchical_q80",
+      "revenue_per_click": 0.05,
+      "p_threshold": 0.01,
+      "sim_win_rate": 0.36109603906673904,
+      "expected_clicks_per_1000": 43.66106310269553,
+      "gross_revenue_per_1000": 2.1830531551347763,
+      "spend_per_1000": 2.076109468258275,
+      "net_surplus_per_1000": 0.1069436868765016
+    },
+    {
+      "policy": "hierarchical_q80",
+      "revenue_per_click": 0.05,
+      "p_threshold": 0.02,
+      "sim_win_rate": 0.163659793814433,
+      "expected_clicks_per_1000": 40.86081337143366,
+      "gross_revenue_per_1000": 2.043040668571683,
+      "spend_per_1000": 0.9236631850244168,
+      "net_surplus_per_1000": 1.1193774835472663
+    },
+    {
+      "policy": "hierarchical_q80",
+      "revenue_per_click": 0.05,
+      "p_threshold": 0.05,
+      "sim_win_rate": 0.08518719479110147,
+      "expected_clicks_per_1000": 38.77758033966137,
+      "gross_revenue_per_1000": 1.9388790169830687,
+      "spend_per_1000": 0.36229395008138915,
+      "net_surplus_per_1000": 1.5765850669016794
+    },
+    {
+      "policy": "hierarchical_q80",
+      "revenue_per_click": 0.05,
+      "p_threshold": 0.1,
+      "sim_win_rate": 0.08030385241454151,
+      "expected_clicks_per_1000": 38.42801381651036,
+      "gross_revenue_per_1000": 1.9214006908255181,
+      "spend_per_1000": 0.339653147042865,
+      "net_surplus_per_1000": 1.5817475437826531
+    },
+    {
+      "policy": "hierarchical_q80",
+      "revenue_per_click": 0.05,
+      "p_threshold": 0.1105,
+      "sim_win_rate": 0.07955778621812262,
+      "expected_clicks_per_1000": 38.35026147921879,
+      "gross_revenue_per_1000": 1.9175130739609392,
+      "spend_per_1000": 0.33663537710255026,
+      "net_surplus_per_1000": 1.580877696858389
+    },
+    {
+      "policy": "hierarchical_q80",
+      "revenue_per_click": 0.05,
+      "p_threshold": 0.2,
+      "sim_win_rate": 0.07291101465002713,
+      "expected_clicks_per_1000": 37.27324606356863,
+      "gross_revenue_per_1000": 1.8636623031784316,
+      "spend_per_1000": 0.3226071622354857,
+      "net_surplus_per_1000": 1.541055140942946
+    },
+    {
+      "policy": "hierarchical_q80",
+      "revenue_per_click": 0.05,
+      "p_threshold": 0.335,
+      "sim_win_rate": 0.05961747151383614,
+      "expected_clicks_per_1000": 33.74682863849023,
+      "gross_revenue_per_1000": 1.6873414319245112,
+      "spend_per_1000": 0.25412547476939773,
+      "net_surplus_per_1000": 1.4332159571551135
+    },
+    {
+      "policy": "hierarchical_q80",
+      "revenue_per_click": 0.05,
+      "p_threshold": 0.5,
+      "sim_win_rate": 0.03981280520889854,
+      "expected_clicks_per_1000": 25.342915540903434,
+      "gross_revenue_per_1000": 1.2671457770451715,
+      "spend_per_1000": 0.15020252306022794,
+      "net_surplus_per_1000": 1.1169432539849438
+    },
+    {
+      "policy": "hierarchical_q80",
+      "revenue_per_click": 0.1,
+      "p_threshold": 0.005,
+      "sim_win_rate": 0.5509359739555073,
+      "expected_clicks_per_1000": 45.0693075408628,
+      "gross_revenue_per_1000": 4.506930754086279,
+      "spend_per_1000": 2.8910199403147043,
+      "net_surplus_per_1000": 1.6159108137715756
+    },
+    {
+      "policy": "hierarchical_q80",
+      "revenue_per_click": 0.1,
+      "p_threshold": 0.01,
+      "sim_win_rate": 0.36109603906673904,
+      "expected_clicks_per_1000": 43.66106310269553,
+      "gross_revenue_per_1000": 4.3661063102695525,
+      "spend_per_1000": 2.076109468258275,
+      "net_surplus_per_1000": 2.289996842011278
+    },
+    {
+      "policy": "hierarchical_q80",
+      "revenue_per_click": 0.1,
+      "p_threshold": 0.02,
+      "sim_win_rate": 0.163659793814433,
+      "expected_clicks_per_1000": 40.86081337143366,
+      "gross_revenue_per_1000": 4.086081337143366,
+      "spend_per_1000": 0.9236631850244168,
+      "net_surplus_per_1000": 3.1624181521189487
+    },
+    {
+      "policy": "hierarchical_q80",
+      "revenue_per_click": 0.1,
+      "p_threshold": 0.05,
+      "sim_win_rate": 0.08518719479110147,
+      "expected_clicks_per_1000": 38.77758033966137,
+      "gross_revenue_per_1000": 3.8777580339661375,
+      "spend_per_1000": 0.36229395008138915,
+      "net_surplus_per_1000": 3.5154640838847477
+    },
+    {
+      "policy": "hierarchical_q80",
+      "revenue_per_click": 0.1,
+      "p_threshold": 0.1,
+      "sim_win_rate": 0.08030385241454151,
+      "expected_clicks_per_1000": 38.42801381651036,
+      "gross_revenue_per_1000": 3.8428013816510362,
+      "spend_per_1000": 0.339653147042865,
+      "net_surplus_per_1000": 3.503148234608171
+    },
+    {
+      "policy": "hierarchical_q80",
+      "revenue_per_click": 0.1,
+      "p_threshold": 0.1105,
+      "sim_win_rate": 0.07955778621812262,
+      "expected_clicks_per_1000": 38.35026147921879,
+      "gross_revenue_per_1000": 3.8350261479218783,
+      "spend_per_1000": 0.33663537710255026,
+      "net_surplus_per_1000": 3.498390770819328
+    },
+    {
+      "policy": "hierarchical_q80",
+      "revenue_per_click": 0.1,
+      "p_threshold": 0.2,
+      "sim_win_rate": 0.07291101465002713,
+      "expected_clicks_per_1000": 37.27324606356863,
+      "gross_revenue_per_1000": 3.7273246063568632,
+      "spend_per_1000": 0.3226071622354857,
+      "net_surplus_per_1000": 3.4047174441213777
+    },
+    {
+      "policy": "hierarchical_q80",
+      "revenue_per_click": 0.1,
+      "p_threshold": 0.335,
+      "sim_win_rate": 0.05961747151383614,
+      "expected_clicks_per_1000": 33.74682863849023,
+      "gross_revenue_per_1000": 3.3746828638490225,
+      "spend_per_1000": 0.25412547476939773,
+      "net_surplus_per_1000": 3.1205573890796243
+    },
+    {
+      "policy": "hierarchical_q80",
+      "revenue_per_click": 0.1,
+      "p_threshold": 0.5,
+      "sim_win_rate": 0.03981280520889854,
+      "expected_clicks_per_1000": 25.342915540903434,
+      "gross_revenue_per_1000": 2.534291554090343,
+      "spend_per_1000": 0.15020252306022794,
+      "net_surplus_per_1000": 2.384089031030116
+    },
+    {
+      "policy": "hierarchical_q80",
+      "revenue_per_click": 1.0,
+      "p_threshold": 0.005,
+      "sim_win_rate": 0.5509359739555073,
+      "expected_clicks_per_1000": 45.0693075408628,
+      "gross_revenue_per_1000": 45.0693075408628,
+      "spend_per_1000": 2.8910199403147043,
+      "net_surplus_per_1000": 42.17828760054809
+    },
+    {
+      "policy": "hierarchical_q80",
+      "revenue_per_click": 1.0,
+      "p_threshold": 0.01,
+      "sim_win_rate": 0.36109603906673904,
+      "expected_clicks_per_1000": 43.66106310269553,
+      "gross_revenue_per_1000": 43.66106310269553,
+      "spend_per_1000": 2.076109468258275,
+      "net_surplus_per_1000": 41.58495363443725
+    },
+    {
+      "policy": "hierarchical_q80",
+      "revenue_per_click": 1.0,
+      "p_threshold": 0.02,
+      "sim_win_rate": 0.163659793814433,
+      "expected_clicks_per_1000": 40.86081337143366,
+      "gross_revenue_per_1000": 40.86081337143366,
+      "spend_per_1000": 0.9236631850244168,
+      "net_surplus_per_1000": 39.937150186409234
+    },
+    {
+      "policy": "hierarchical_q80",
+      "revenue_per_click": 1.0,
+      "p_threshold": 0.05,
+      "sim_win_rate": 0.08518719479110147,
+      "expected_clicks_per_1000": 38.77758033966137,
+      "gross_revenue_per_1000": 38.77758033966137,
+      "spend_per_1000": 0.36229395008138915,
+      "net_surplus_per_1000": 38.415286389579975
+    },
+    {
+      "policy": "hierarchical_q80",
+      "revenue_per_click": 1.0,
+      "p_threshold": 0.1,
+      "sim_win_rate": 0.08030385241454151,
+      "expected_clicks_per_1000": 38.42801381651036,
+      "gross_revenue_per_1000": 38.42801381651036,
+      "spend_per_1000": 0.339653147042865,
+      "net_surplus_per_1000": 38.08836066946749
+    },
+    {
+      "policy": "hierarchical_q80",
+      "revenue_per_click": 1.0,
+      "p_threshold": 0.1105,
+      "sim_win_rate": 0.07955778621812262,
+      "expected_clicks_per_1000": 38.35026147921879,
+      "gross_revenue_per_1000": 38.35026147921879,
+      "spend_per_1000": 0.33663537710255026,
+      "net_surplus_per_1000": 38.01362610211624
+    },
+    {
+      "policy": "hierarchical_q80",
+      "revenue_per_click": 1.0,
+      "p_threshold": 0.2,
+      "sim_win_rate": 0.07291101465002713,
+      "expected_clicks_per_1000": 37.27324606356863,
+      "gross_revenue_per_1000": 37.27324606356863,
+      "spend_per_1000": 0.3226071622354857,
+      "net_surplus_per_1000": 36.95063890133314
+    },
+    {
+      "policy": "hierarchical_q80",
+      "revenue_per_click": 1.0,
+      "p_threshold": 0.335,
+      "sim_win_rate": 0.05961747151383614,
+      "expected_clicks_per_1000": 33.74682863849023,
+      "gross_revenue_per_1000": 33.74682863849023,
+      "spend_per_1000": 0.25412547476939773,
+      "net_surplus_per_1000": 33.492703163720826
+    },
+    {
+      "policy": "hierarchical_q80",
+      "revenue_per_click": 1.0,
+      "p_threshold": 0.5,
+      "sim_win_rate": 0.03981280520889854,
+      "expected_clicks_per_1000": 25.342915540903434,
+      "gross_revenue_per_1000": 25.342915540903434,
+      "spend_per_1000": 0.15020252306022794,
+      "net_surplus_per_1000": 25.192713017843207
+    }
+  ],
+  "break_even_click_probability": [
+    {
+      "cpm_bid": 0.5,
+      "revenue_per_click": 0.05,
+      "break_even_click_prob": 0.01
+    },
+    {
+      "cpm_bid": 0.5,
+      "revenue_per_click": 0.1,
+      "break_even_click_prob": 0.005
+    },
+    {
+      "cpm_bid": 0.5,
+      "revenue_per_click": 0.5,
+      "break_even_click_prob": 0.001
+    },
+    {
+      "cpm_bid": 0.5,
+      "revenue_per_click": 1.0,
+      "break_even_click_prob": 0.0005
+    },
+    {
+      "cpm_bid": 0.5,
+      "revenue_per_click": 2.0,
+      "break_even_click_prob": 0.00025
+    },
+    {
+      "cpm_bid": 1.0,
+      "revenue_per_click": 0.05,
+      "break_even_click_prob": 0.02
+    },
+    {
+      "cpm_bid": 1.0,
+      "revenue_per_click": 0.1,
+      "break_even_click_prob": 0.01
+    },
+    {
+      "cpm_bid": 1.0,
+      "revenue_per_click": 0.5,
+      "break_even_click_prob": 0.002
+    },
+    {
+      "cpm_bid": 1.0,
+      "revenue_per_click": 1.0,
+      "break_even_click_prob": 0.001
+    },
+    {
+      "cpm_bid": 1.0,
+      "revenue_per_click": 2.0,
+      "break_even_click_prob": 0.0005
+    },
+    {
+      "cpm_bid": 2.0,
+      "revenue_per_click": 0.05,
+      "break_even_click_prob": 0.04
+    },
+    {
+      "cpm_bid": 2.0,
+      "revenue_per_click": 0.1,
+      "break_even_click_prob": 0.02
+    },
+    {
+      "cpm_bid": 2.0,
+      "revenue_per_click": 0.5,
+      "break_even_click_prob": 0.004
+    },
+    {
+      "cpm_bid": 2.0,
+      "revenue_per_click": 1.0,
+      "break_even_click_prob": 0.002
+    },
+    {
+      "cpm_bid": 2.0,
+      "revenue_per_click": 2.0,
+      "break_even_click_prob": 0.001
+    },
+    {
+      "cpm_bid": 3.4,
+      "revenue_per_click": 0.05,
+      "break_even_click_prob": 0.068
+    },
+    {
+      "cpm_bid": 3.4,
+      "revenue_per_click": 0.1,
+      "break_even_click_prob": 0.034
+    },
+    {
+      "cpm_bid": 3.4,
+      "revenue_per_click": 0.5,
+      "break_even_click_prob": 0.0068
+    },
+    {
+      "cpm_bid": 3.4,
+      "revenue_per_click": 1.0,
+      "break_even_click_prob": 0.0034
+    },
+    {
+      "cpm_bid": 3.4,
+      "revenue_per_click": 2.0,
+      "break_even_click_prob": 0.0017
+    },
+    {
+      "cpm_bid": 4.75,
+      "revenue_per_click": 0.05,
+      "break_even_click_prob": 0.095
+    },
+    {
+      "cpm_bid": 4.75,
+      "revenue_per_click": 0.1,
+      "break_even_click_prob": 0.0475
+    },
+    {
+      "cpm_bid": 4.75,
+      "revenue_per_click": 0.5,
+      "break_even_click_prob": 0.0095
+    },
+    {
+      "cpm_bid": 4.75,
+      "revenue_per_click": 1.0,
+      "break_even_click_prob": 0.00475
+    },
+    {
+      "cpm_bid": 4.75,
+      "revenue_per_click": 2.0,
+      "break_even_click_prob": 0.002375
+    }
+  ],
+  "conclusion": "Accuracy/F1 thresholds select on P(click|served), but bid participation should select on expected surplus = P(win|x)*(P(click|x)*R - bid/1000) minus any action/acquisition cost. Under fixed bids, the break-even click probability is bid/(1000*R): at a $2 CPM bid and R=$1 it is 0.002, far below the F1 threshold (~0.11-0.335), so F1-optimal thresholds are not economic thresholds. Calibration errors translate directly into expected-click/revenue bias; report ECE/Brier and economic surplus, not only AP/F1."
+}

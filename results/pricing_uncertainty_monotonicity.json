@@ -1,0 +1,934 @@
+{
+  "scope": "development_only",
+  "protected_rows_used": false,
+  "support_bin_performance": [
+    {
+      "method": "global_q80",
+      "support_type": "slot",
+      "support_bin": "unseen_0",
+      "n": 2518,
+      "q": 0.8,
+      "coverage": 0.8204924543288324,
+      "coverage_gap": 0.0204924543288324,
+      "pinball_loss": 2.396001588562351,
+      "mean_bid": 3.399999999999999,
+      "median_bid": 3.4
+    },
+    {
+      "method": "global_q80",
+      "support_type": "slot",
+      "support_bin": "1-4",
+      "n": 1549,
+      "q": 0.8,
+      "coverage": 0.7643641058747579,
+      "coverage_gap": -0.03563589412524215,
+      "pinball_loss": 3.4691297611362173,
+      "mean_bid": 3.399999999999999,
+      "median_bid": 3.4
+    },
+    {
+      "method": "global_q80",
+      "support_type": "slot",
+      "support_bin": "5-19",
+      "n": 2487,
+      "q": 0.8,
+      "coverage": 0.7768395657418576,
+      "coverage_gap": -0.023160434258142404,
+      "pinball_loss": 2.3300032167269804,
+      "mean_bid": 3.4,
+      "median_bid": 3.4
+    },
+    {
+      "method": "global_q80",
+      "support_type": "slot",
+      "support_bin": "20-99",
+      "n": 3463,
+      "q": 0.8,
+      "coverage": 0.8062373664452787,
+      "coverage_gap": 0.006237366445278614,
+      "pinball_loss": 1.9065007219174128,
+      "mean_bid": 3.399999999999999,
+      "median_bid": 3.4
+    },
+    {
+      "method": "global_q80",
+      "support_type": "slot",
+      "support_bin": "100+",
+      "n": 4727,
+      "q": 0.8,
+      "coverage": 0.8552993441929342,
+      "coverage_gap": 0.05529934419293414,
+      "pinball_loss": 1.6287196953670404,
+      "mean_bid": 3.4,
+      "median_bid": 3.4
+    },
+    {
+      "method": "global_q80",
+      "support_type": "domain",
+      "support_bin": "unseen_0",
+      "n": 57,
+      "q": 0.8,
+      "coverage": 0.43859649122807015,
+      "coverage_gap": -0.3614035087719299,
+      "pinball_loss": 39.74140350877193,
+      "mean_bid": 3.4,
+      "median_bid": 3.4
+    },
+    {
+      "method": "global_q80",
+      "support_type": "domain",
+      "support_bin": "1-4",
+      "n": 199,
+      "q": 0.8,
+      "coverage": 0.5678391959798995,
+      "coverage_gap": -0.23216080402010053,
+      "pinball_loss": 20.346482412060304,
+      "mean_bid": 3.3999999999999986,
+      "median_bid": 3.4
+    },
+    {
+      "method": "global_q80",
+      "support_type": "domain",
+      "support_bin": "5-19",
+      "n": 588,
+      "q": 0.8,
+      "coverage": 0.6581632653061225,
+      "coverage_gap": -0.1418367346938776,
+      "pinball_loss": 7.770846938775511,
+      "mean_bid": 3.3999999999999995,
+      "median_bid": 3.4
+    },
+    {
+      "method": "global_q80",
+      "support_type": "domain",
+      "support_bin": "20-99",
+      "n": 1796,
+      "q": 0.8,
+      "coverage": 0.7422048997772829,
+      "coverage_gap": -0.057795100222717166,
+      "pinball_loss": 3.485859688195991,
+      "mean_bid": 3.3999999999999986,
+      "median_bid": 3.4
+    },
+    {
+      "method": "global_q80",
+      "support_type": "domain",
+      "support_bin": "100+",
+      "n": 12104,
+      "q": 0.8,
+      "coverage": 0.8393093192333113,
+      "coverage_gap": 0.03930931923331127,
+      "pinball_loss": 1.1862714805023133,
+      "mean_bid": 3.3999999999999995,
+      "median_bid": 3.4
+    },
+    {
+      "method": "hierarchical_q80",
+      "support_type": "slot",
+      "support_bin": "unseen_0",
+      "n": 2518,
+      "q": 0.8,
+      "coverage": 0.7605242255758539,
+      "coverage_gap": -0.03947577442414618,
+      "pinball_loss": 2.3433318506751393,
+      "mean_bid": 2.9714011119936456,
+      "median_bid": 2.78
+    },
+    {
+      "method": "hierarchical_q80",
+      "support_type": "slot",
+      "support_bin": "1-4",
+      "n": 1549,
+      "q": 0.8,
+      "coverage": 0.7882504841833441,
+      "coverage_gap": -0.011749515816655953,
+      "pinball_loss": 3.46823034215623,
+      "mean_bid": 4.532933505487411,
+      "median_bid": 3.4
+    },
+    {
+      "method": "hierarchical_q80",
+      "support_type": "slot",
+      "support_bin": "5-19",
+      "n": 2487,
+      "q": 0.8,
+      "coverage": 0.8190591073582629,
+      "coverage_gap": 0.019059107358262883,
+      "pinball_loss": 2.1397341375150782,
+      "mean_bid": 4.530894250100523,
+      "median_bid": 3.4
+    },
+    {
+      "method": "hierarchical_q80",
+      "support_type": "slot",
+      "support_bin": "20-99",
+      "n": 3463,
+      "q": 0.8,
+      "coverage": 0.8212532486283569,
+      "coverage_gap": 0.02125324862835687,
+      "pinball_loss": 0.7746943112907881,
+      "mean_bid": 5.445481374530754,
+      "median_bid": 2.668
+    },
+    {
+      "method": "hierarchical_q80",
+      "support_type": "slot",
+      "support_bin": "100+",
+      "n": 4727,
+      "q": 0.8,
+      "coverage": 0.7996615189337847,
+      "coverage_gap": -0.0003384810662153681,
+      "pinball_loss": 0.8937453776179394,
+      "mean_bid": 5.372943092870743,
+      "median_bid": 1.6920000000000002
+    },
+    {
+      "method": "hierarchical_q80",
+      "support_type": "domain",
+      "support_bin": "unseen_0",
+      "n": 57,
+      "q": 0.8,
+      "coverage": 0.43859649122807015,
+      "coverage_gap": -0.3614035087719299,
+      "pinball_loss": 39.74140350877193,
+      "mean_bid": 3.4,
+      "median_bid": 3.4
+    },
+    {
+      "method": "hierarchical_q80",
+      "support_type": "domain",
+      "support_bin": "1-4",
+      "n": 199,
+      "q": 0.8,
+      "coverage": 0.5678391959798995,
+      "coverage_gap": -0.23216080402010053,
+      "pinball_loss": 20.346482412060304,
+      "mean_bid": 3.3999999999999986,
+      "median_bid": 3.4
+    },
+    {
+      "method": "hierarchical_q80",
+      "support_type": "domain",
+      "support_bin": "5-19",
+      "n": 588,
+      "q": 0.8,
+      "coverage": 0.6581632653061225,
+      "coverage_gap": -0.1418367346938776,
+      "pinball_loss": 7.770846938775511,
+      "mean_bid": 3.3999999999999995,
+      "median_bid": 3.4
+    },
+    {
+      "method": "hierarchical_q80",
+      "support_type": "domain",
+      "support_bin": "20-99",
+      "n": 1796,
+      "q": 0.8,
+      "coverage": 0.8479955456570156,
+      "coverage_gap": 0.04799554565701558,
+      "pinball_loss": 1.3121632516703785,
+      "mean_bid": 9.657781737193766,
+      "median_bid": 3.5770000000000004
+    },
+    {
+      "method": "hierarchical_q80",
+      "support_type": "domain",
+      "support_bin": "100+",
+      "n": 12104,
+      "q": 0.8,
+      "coverage": 0.8054362194315928,
+      "coverage_gap": 0.005436219431592781,
+      "pinball_loss": 0.8477945142101784,
+      "mean_bid": 4.11537210839392,
+      "median_bid": 2.65
+    },
+    {
+      "method": "lightgbm_q80",
+      "support_type": "slot",
+      "support_bin": "unseen_0",
+      "n": 2518,
+      "q": 0.8,
+      "coverage": 0.7458300238284352,
+      "coverage_gap": -0.054169976171564826,
+      "pinball_loss": 1.8084827259133949,
+      "mean_bid": 5.36159303460233,
+      "median_bid": 2.7594939539373335
+    },
+    {
+      "method": "lightgbm_q80",
+      "support_type": "slot",
+      "support_bin": "1-4",
+      "n": 1549,
+      "q": 0.8,
+      "coverage": 0.7863137508069722,
+      "coverage_gap": -0.013686249193027855,
+      "pinball_loss": 2.576101252510616,
+      "mean_bid": 8.127503742445043,
+      "median_bid": 3.0114848196846733
+    },
+    {
+      "method": "lightgbm_q80",
+      "support_type": "slot",
+      "support_bin": "5-19",
+      "n": 2487,
+      "q": 0.8,
+      "coverage": 0.7631684760755931,
+      "coverage_gap": -0.03683152392440692,
+      "pinball_loss": 1.7817069066014715,
+      "mean_bid": 5.390090145964661,
+      "median_bid": 2.802426521944129
+    },
+    {
+      "method": "lightgbm_q80",
+      "support_type": "slot",
+      "support_bin": "20-99",
+      "n": 3463,
+      "q": 0.8,
+      "coverage": 0.7655212243719318,
+      "coverage_gap": -0.034478775628068226,
+      "pinball_loss": 0.9373252835653585,
+      "mean_bid": 4.511127480604088,
+      "median_bid": 2.597213129156676
+    },
+    {
+      "method": "lightgbm_q80",
+      "support_type": "slot",
+      "support_bin": "100+",
+      "n": 4727,
+      "q": 0.8,
+      "coverage": 0.7220224243706368,
+      "coverage_gap": -0.07797757562936325,
+      "pinball_loss": 1.2191077286232577,
+      "mean_bid": 2.614841941906419,
+      "median_bid": 1.3438285363371985
+    },
+    {
+      "method": "lightgbm_q80",
+      "support_type": "domain",
+      "support_bin": "unseen_0",
+      "n": 57,
+      "q": 0.8,
+      "coverage": 0.5964912280701754,
+      "coverage_gap": -0.20350877192982464,
+      "pinball_loss": 25.977269798694056,
+      "mean_bid": 48.01713404403082,
+      "median_bid": 3.8485071926240066
+    },
+    {
+      "method": "lightgbm_q80",
+      "support_type": "domain",
+      "support_bin": "1-4",
+      "n": 199,
+      "q": 0.8,
+      "coverage": 0.7085427135678392,
+      "coverage_gap": -0.09145728643216089,
+      "pinball_loss": 15.035614982593664,
+      "mean_bid": 33.98663686850416,
+      "median_bid": 3.8578582748653614
+    },
+    {
+      "method": "lightgbm_q80",
+      "support_type": "domain",
+      "support_bin": "5-19",
+      "n": 588,
+      "q": 0.8,
+      "coverage": 0.7312925170068028,
+      "coverage_gap": -0.06870748299319729,
+      "pinball_loss": 5.26607021710337,
+      "mean_bid": 15.104079748588369,
+      "median_bid": 3.26751325279228
+    },
+    {
+      "method": "lightgbm_q80",
+      "support_type": "domain",
+      "support_bin": "20-99",
+      "n": 1796,
+      "q": 0.8,
+      "coverage": 0.782293986636971,
+      "coverage_gap": -0.017706013363029016,
+      "pinball_loss": 1.7706793103213077,
+      "mean_bid": 8.55776969563349,
+      "median_bid": 3.078339275394458
+    },
+    {
+      "method": "lightgbm_q80",
+      "support_type": "domain",
+      "support_bin": "100+",
+      "n": 12104,
+      "q": 0.8,
+      "coverage": 0.7475214805023133,
+      "coverage_gap": -0.05247851949768678,
+      "pinball_loss": 0.9281678801916851,
+      "mean_bid": 2.7863739617518144,
+      "median_bid": 2.33815195339666
+    }
+  ],
+  "slot_uncertainty": [
+    {
+      "method": "global_q80",
+      "slot_train_support_bin": "1-4",
+      "n_slots": 945,
+      "n_rows": 1549,
+      "pooled_coverage": 0.7643641058747579,
+      "mean_per_slot_coverage": 0.7372150072150072,
+      "sd_per_slot_coverage": 0.4176914157454981,
+      "mean_binomial_se": 0.02425549686999682,
+      "per_slot_q025": 0.0,
+      "per_slot_q975": 1.0,
+      "slots_within_0_05": 3,
+      "rows_in_undercovered_slots_below_0_70": 440
+    },
+    {
+      "method": "global_q80",
+      "slot_train_support_bin": "100+",
+      "n_slots": 74,
+      "n_rows": 4727,
+      "pooled_coverage": 0.8552993441929342,
+      "mean_per_slot_coverage": 0.8192512719577028,
+      "sd_per_slot_coverage": 0.19616363054610544,
+      "mean_binomial_se": 0.05350794711457382,
+      "per_slot_q025": 0.3110294117647059,
+      "per_slot_q975": 1.0,
+      "slots_within_0_05": 10,
+      "rows_in_undercovered_slots_below_0_70": 934
+    },
+    {
+      "method": "global_q80",
+      "slot_train_support_bin": "20-99",
+      "n_slots": 348,
+      "n_rows": 3463,
+      "pooled_coverage": 0.8062373664452787,
+      "mean_per_slot_coverage": 0.7869267414725203,
+      "sd_per_slot_coverage": 0.27963137344003125,
+      "mean_binomial_se": 0.07703203054844836,
+      "per_slot_q025": 0.0,
+      "per_slot_q975": 1.0,
+      "slots_within_0_05": 28,
+      "rows_in_undercovered_slots_below_0_70": 790
+    },
+    {
+      "method": "global_q80",
+      "slot_train_support_bin": "5-19",
+      "n_slots": 790,
+      "n_rows": 2487,
+      "pooled_coverage": 0.7768395657418576,
+      "mean_per_slot_coverage": 0.7737401896033885,
+      "sd_per_slot_coverage": 0.3459965395137994,
+      "mean_binomial_se": 0.062227924669589256,
+      "per_slot_q025": 0.0,
+      "per_slot_q975": 1.0,
+      "slots_within_0_05": 24,
+      "rows_in_undercovered_slots_below_0_70": 802
+    },
+    {
+      "method": "global_q80",
+      "slot_train_support_bin": "unseen_0",
+      "n_slots": 884,
+      "n_rows": 2518,
+      "pooled_coverage": 0.8204924543288324,
+      "mean_per_slot_coverage": 0.7690260966023313,
+      "sd_per_slot_coverage": 0.3944978165853398,
+      "mean_binomial_se": 0.02337212385608914,
+      "per_slot_q025": 0.0,
+      "per_slot_q975": 1.0,
+      "slots_within_0_05": 27,
+      "rows_in_undercovered_slots_below_0_70": 368
+    },
+    {
+      "method": "hierarchical_q80",
+      "slot_train_support_bin": "1-4",
+      "n_slots": 945,
+      "n_rows": 1549,
+      "pooled_coverage": 0.7882504841833441,
+      "mean_per_slot_coverage": 0.7737477954144621,
+      "sd_per_slot_coverage": 0.3961609057937534,
+      "mean_binomial_se": 0.02295446112674071,
+      "per_slot_q025": 0.0,
+      "per_slot_q975": 1.0,
+      "slots_within_0_05": 7,
+      "rows_in_undercovered_slots_below_0_70": 421
+    },
+    {
+      "method": "hierarchical_q80",
+      "slot_train_support_bin": "100+",
+      "n_slots": 74,
+      "n_rows": 4727,
+      "pooled_coverage": 0.7996615189337847,
+      "mean_per_slot_coverage": 0.821010583709106,
+      "sd_per_slot_coverage": 0.11153305453405689,
+      "mean_binomial_se": 0.06056153803370259,
+      "per_slot_q025": 0.60625,
+      "per_slot_q975": 1.0,
+      "slots_within_0_05": 24,
+      "rows_in_undercovered_slots_below_0_70": 993
+    },
+    {
+      "method": "hierarchical_q80",
+      "slot_train_support_bin": "20-99",
+      "n_slots": 348,
+      "n_rows": 3463,
+      "pooled_coverage": 0.8212532486283569,
+      "mean_per_slot_coverage": 0.8253404347828035,
+      "sd_per_slot_coverage": 0.20732889551209902,
+      "mean_binomial_se": 0.08496342304702907,
+      "per_slot_q025": 0.25,
+      "per_slot_q975": 1.0,
+      "slots_within_0_05": 66,
+      "rows_in_undercovered_slots_below_0_70": 581
+    },
+    {
+      "method": "hierarchical_q80",
+      "slot_train_support_bin": "5-19",
+      "n_slots": 790,
+      "n_rows": 2487,
+      "pooled_coverage": 0.8190591073582629,
+      "mean_per_slot_coverage": 0.810154258828525,
+      "sd_per_slot_coverage": 0.311596904504787,
+      "mean_binomial_se": 0.0640678350167895,
+      "per_slot_q025": 0.0,
+      "per_slot_q975": 1.0,
+      "slots_within_0_05": 45,
+      "rows_in_undercovered_slots_below_0_70": 628
+    },
+    {
+      "method": "hierarchical_q80",
+      "slot_train_support_bin": "unseen_0",
+      "n_slots": 884,
+      "n_rows": 2518,
+      "pooled_coverage": 0.7605242255758539,
+      "mean_per_slot_coverage": 0.759192619366092,
+      "sd_per_slot_coverage": 0.385283909623803,
+      "mean_binomial_se": 0.03538819159630924,
+      "per_slot_q025": 0.0,
+      "per_slot_q975": 1.0,
+      "slots_within_0_05": 31,
+      "rows_in_undercovered_slots_below_0_70": 680
+    },
+    {
+      "method": "lightgbm_q80",
+      "slot_train_support_bin": "1-4",
+      "n_slots": 945,
+      "n_rows": 1549,
+      "pooled_coverage": 0.7863137508069722,
+      "mean_per_slot_coverage": 0.7736568061568062,
+      "sd_per_slot_coverage": 0.39118230490386763,
+      "mean_binomial_se": 0.027744386872371827,
+      "per_slot_q025": 0.0,
+      "per_slot_q975": 1.0,
+      "slots_within_0_05": 6,
+      "rows_in_undercovered_slots_below_0_70": 421
+    },
+    {
+      "method": "lightgbm_q80",
+      "slot_train_support_bin": "100+",
+      "n_slots": 74,
+      "n_rows": 4727,
+      "pooled_coverage": 0.7220224243706368,
+      "mean_per_slot_coverage": 0.7827457169121421,
+      "sd_per_slot_coverage": 0.13000295848069485,
+      "mean_binomial_se": 0.06925023172174562,
+      "per_slot_q025": 0.5343023255813953,
+      "per_slot_q975": 1.0,
+      "slots_within_0_05": 23,
+      "rows_in_undercovered_slots_below_0_70": 1633
+    },
+    {
+      "method": "lightgbm_q80",
+      "slot_train_support_bin": "20-99",
+      "n_slots": 348,
+      "n_rows": 3463,
+      "pooled_coverage": 0.7655212243719318,
+      "mean_per_slot_coverage": 0.756037644361864,
+      "sd_per_slot_coverage": 0.24392132678372394,
+      "mean_binomial_se": 0.10223697905134503,
+      "per_slot_q025": 0.0,
+      "per_slot_q975": 1.0,
+      "slots_within_0_05": 68,
+      "rows_in_undercovered_slots_below_0_70": 1039
+    },
+    {
+      "method": "lightgbm_q80",
+      "slot_train_support_bin": "5-19",
+      "n_slots": 790,
+      "n_rows": 2487,
+      "pooled_coverage": 0.7631684760755931,
+      "mean_per_slot_coverage": 0.7630654289788885,
+      "sd_per_slot_coverage": 0.3271976234119183,
+      "mean_binomial_se": 0.08321399810135267,
+      "per_slot_q025": 0.0,
+      "per_slot_q975": 1.0,
+      "slots_within_0_05": 39,
+      "rows_in_undercovered_slots_below_0_70": 813
+    },
+    {
+      "method": "lightgbm_q80",
+      "slot_train_support_bin": "unseen_0",
+      "n_slots": 884,
+      "n_rows": 2518,
+      "pooled_coverage": 0.7458300238284352,
+      "mean_per_slot_coverage": 0.7556967744899614,
+      "sd_per_slot_coverage": 0.38107387297224654,
+      "mean_binomial_se": 0.04067363560951996,
+      "per_slot_q025": 0.0,
+      "per_slot_q975": 1.0,
+      "slots_within_0_05": 20,
+      "rows_in_undercovered_slots_below_0_70": 862
+    }
+  ],
+  "quantile_grid": [
+    {
+      "q": 0.5,
+      "method": "global",
+      "coverage": 0.5086814975583288,
+      "coverage_gap": 0.00868149755832881,
+      "pinball_loss": 1.620133952794357,
+      "mean_bid": 1.27
+    },
+    {
+      "q": 0.5,
+      "method": "domain",
+      "coverage": 0.4995930548019533,
+      "coverage_gap": -0.00040694519804668206,
+      "pinball_loss": 1.3796578269126427,
+      "mean_bid": 1.7437099837221923
+    },
+    {
+      "q": 0.5,
+      "method": "url_slot",
+      "coverage": 0.48894465545306565,
+      "coverage_gap": -0.011055344546934354,
+      "pinball_loss": 1.3997604110146498,
+      "mean_bid": 1.5915657216494845
+    },
+    {
+      "q": 0.5,
+      "method": "hierarchical",
+      "coverage": 0.5103771025501899,
+      "coverage_gap": 0.010377102550189865,
+      "pinball_loss": 1.3605052902875747,
+      "mean_bid": 1.816798697775366
+    },
+    {
+      "q": 0.5,
+      "method": "lightgbm",
+      "coverage": 0.46310363537710253,
+      "coverage_gap": -0.03689636462289747,
+      "pinball_loss": 1.331289922499116,
+      "mean_bid": 1.7528988558047414
+    },
+    {
+      "q": 0.7,
+      "method": "global",
+      "coverage": 0.7169696147585458,
+      "coverage_gap": 0.01696961475854586,
+      "pinball_loss": 2.0293565518176884,
+      "mean_bid": 2.4000000000000004
+    },
+    {
+      "q": 0.7,
+      "method": "domain",
+      "coverage": 0.7031334780249593,
+      "coverage_gap": 0.0031334780249593353,
+      "pinball_loss": 1.7222140463917528,
+      "mean_bid": 3.0347268719479104
+    },
+    {
+      "q": 0.7,
+      "method": "url_slot",
+      "coverage": 0.6981823114487249,
+      "coverage_gap": -0.0018176885512750651,
+      "pinball_loss": 1.7186137208355943,
+      "mean_bid": 2.773747219207813
+    },
+    {
+      "q": 0.7,
+      "method": "hierarchical",
+      "coverage": 0.7038795442213782,
+      "coverage_gap": 0.0038795442213782616,
+      "pinball_loss": 1.7003500271296799,
+      "mean_bid": 3.077977889310906
+    },
+    {
+      "q": 0.7,
+      "method": "lightgbm",
+      "coverage": 0.6532148670645687,
+      "coverage_gap": -0.046785132935431295,
+      "pinball_loss": 1.6278086241731784,
+      "mean_bid": 2.6112444572593114
+    },
+    {
+      "q": 0.8,
+      "method": "global",
+      "coverage": 0.8150434074877917,
+      "coverage_gap": 0.015043407487791649,
+      "pinball_loss": 2.1366455507325015,
+      "mean_bid": 3.3999999999999995
+    },
+    {
+      "q": 0.8,
+      "method": "domain",
+      "coverage": 0.8004612045577862,
+      "coverage_gap": 0.00046120455778619895,
+      "pinball_loss": 1.6184778350515465,
+      "mean_bid": 4.734748779164406
+    },
+    {
+      "q": 0.8,
+      "method": "url_slot",
+      "coverage": 0.800732501356484,
+      "coverage_gap": 0.00073250135648395,
+      "pinball_loss": 1.635175854584916,
+      "mean_bid": 4.512968258274552
+    },
+    {
+      "q": 0.8,
+      "method": "hierarchical",
+      "coverage": 0.8001220835594139,
+      "coverage_gap": 0.00012208355941389915,
+      "pinball_loss": 1.5939919967444385,
+      "mean_bid": 4.749555073250136
+    },
+    {
+      "q": 0.8,
+      "method": "lightgbm",
+      "coverage": 0.7540016277807922,
+      "coverage_gap": -0.045998372219207884,
+      "pinball_loss": 1.4050863477011668,
+      "mean_bid": 5.136516936218031
+    },
+    {
+      "q": 0.9,
+      "method": "global",
+      "coverage": 0.9080303852414542,
+      "coverage_gap": 0.008030385241454163,
+      "pinball_loss": 2.1122856077048295,
+      "mean_bid": 5.319999999999999
+    },
+    {
+      "q": 0.9,
+      "method": "domain",
+      "coverage": 0.8954150841020075,
+      "coverage_gap": -0.004584915897992481,
+      "pinball_loss": 1.4772152943570265,
+      "mean_bid": 6.456576437873032
+    },
+    {
+      "q": 0.9,
+      "method": "url_slot",
+      "coverage": 0.8974498100922409,
+      "coverage_gap": -0.002550189907759126,
+      "pinball_loss": 1.4994679598480736,
+      "mean_bid": 6.0594483179598475
+    },
+    {
+      "q": 0.9,
+      "method": "hierarchical",
+      "coverage": 0.893176885512751,
+      "coverage_gap": -0.006823114487249038,
+      "pinball_loss": 1.4583590952251761,
+      "mean_bid": 6.31079591698318
+    },
+    {
+      "q": 0.9,
+      "method": "lightgbm",
+      "coverage": 0.8608247422680413,
+      "coverage_gap": -0.039175257731958735,
+      "pinball_loss": 0.9875480159601397,
+      "mean_bid": 7.823874094161765
+    }
+  ],
+  "monotonicity": [
+    {
+      "method": "global",
+      "q_low": 0.5,
+      "q_high": 0.7,
+      "violation_fraction_high_lt_low": 0.0,
+      "max_violation": 0.0,
+      "mean_increment": 1.1299999999999997
+    },
+    {
+      "method": "global",
+      "q_low": 0.7,
+      "q_high": 0.8,
+      "violation_fraction_high_lt_low": 0.0,
+      "max_violation": 0.0,
+      "mean_increment": 1.0
+    },
+    {
+      "method": "global",
+      "q_low": 0.8,
+      "q_high": 0.9,
+      "violation_fraction_high_lt_low": 0.0,
+      "max_violation": 0.0,
+      "mean_increment": 1.9200000000000008
+    },
+    {
+      "method": "domain",
+      "q_low": 0.5,
+      "q_high": 0.7,
+      "violation_fraction_high_lt_low": 0.0,
+      "max_violation": 0.0,
+      "mean_increment": 1.2910168882257187
+    },
+    {
+      "method": "domain",
+      "q_low": 0.7,
+      "q_high": 0.8,
+      "violation_fraction_high_lt_low": 0.0,
+      "max_violation": 0.0,
+      "mean_increment": 1.7000219072164953
+    },
+    {
+      "method": "domain",
+      "q_low": 0.8,
+      "q_high": 0.9,
+      "violation_fraction_high_lt_low": 0.0,
+      "max_violation": 0.0,
+      "mean_increment": 1.721827658708627
+    },
+    {
+      "method": "url_slot",
+      "q_low": 0.5,
+      "q_high": 0.7,
+      "violation_fraction_high_lt_low": 0.0,
+      "max_violation": 0.0,
+      "mean_increment": 1.1821814975583285
+    },
+    {
+      "method": "url_slot",
+      "q_low": 0.7,
+      "q_high": 0.8,
+      "violation_fraction_high_lt_low": 0.0,
+      "max_violation": 0.0,
+      "mean_increment": 1.7392210390667393
+    },
+    {
+      "method": "url_slot",
+      "q_low": 0.8,
+      "q_high": 0.9,
+      "violation_fraction_high_lt_low": 0.0,
+      "max_violation": 0.0,
+      "mean_increment": 1.546480059685296
+    },
+    {
+      "method": "hierarchical",
+      "q_low": 0.5,
+      "q_high": 0.7,
+      "violation_fraction_high_lt_low": 0.0,
+      "max_violation": 0.0,
+      "mean_increment": 1.2611791915355395
+    },
+    {
+      "method": "hierarchical",
+      "q_low": 0.7,
+      "q_high": 0.8,
+      "violation_fraction_high_lt_low": 0.0,
+      "max_violation": 0.0,
+      "mean_increment": 1.6715771839392304
+    },
+    {
+      "method": "hierarchical",
+      "q_low": 0.8,
+      "q_high": 0.9,
+      "violation_fraction_high_lt_low": 0.0,
+      "max_violation": 0.0,
+      "mean_increment": 1.5612408437330438
+    },
+    {
+      "method": "lightgbm",
+      "q_low": 0.5,
+      "q_high": 0.7,
+      "violation_fraction_high_lt_low": 0.045510037981551815,
+      "max_violation": 5.655866371731152,
+      "mean_increment": 0.8583456014545695
+    },
+    {
+      "method": "lightgbm",
+      "q_low": 0.7,
+      "q_high": 0.8,
+      "violation_fraction_high_lt_low": 0.09488605534454693,
+      "max_violation": 12.810087498454035,
+      "mean_increment": 2.525272478958721
+    },
+    {
+      "method": "lightgbm",
+      "q_low": 0.8,
+      "q_high": 0.9,
+      "violation_fraction_high_lt_low": 0.08423765599565926,
+      "max_violation": 43.19013864575061,
+      "mean_increment": 2.6873571579437328
+    }
+  ],
+  "auction_mechanics": {
+    "temporal_all_requests": 29439,
+    "temporal_first_price_threshold_rows": 14744,
+    "temporal_second_price_threshold_rows": 1390,
+    "second_price_wins": 1300,
+    "second_price_clicks": 170,
+    "first_price_threshold_agreement_with_win": 0.9974905046120456,
+    "first_price_bidded_rows_missing_feedback_bid": 0,
+    "first_price_feedback_bid_mean": 3.7628723548562126,
+    "first_price_feedback_bid_q80": 3.2,
+    "first_price_feedback_bid_won_mean": 1.1809647749510763,
+    "first_price_feedback_bid_lost_mean": 5.132350010379905,
+    "limits": "feedback_bid is a first-price threshold proxy on historically participated rows; second-price rows use different win mechanics and are not mixed into replay; historical bid/participation censors counterfactual thresholds."
+  },
+  "shrinkage_grid_sensitivity": {
+    "n_configs": 18,
+    "val_coverage_range": [
+      0.7745540511497958,
+      0.7888100866824271
+    ],
+    "temporal_coverage_range": [
+      0.795849158979924,
+      0.8054801953336951
+    ],
+    "selected": {
+      "min_support": 5,
+      "k": 5.0,
+      "val": {
+        "coverage": 0.7818611648398882,
+        "coverage_gap": -0.018138835160111833,
+        "pinball_loss": 1.4530226714262946
+      },
+      "temporal": {
+        "n": 14744,
+        "q": 0.8,
+        "coverage": 0.8008003255561584,
+        "coverage_gap": 0.0008003255561583877,
+        "pinball_loss": 1.4560032954255708,
+        "mean_bid": 5.316160950442416,
+        "median_bid": 2.7684553111814543
+      },
+      "per_slot_temporal": {
+        "n_supported_slots": 133,
+        "supported_coverage": 0.796746776084408,
+        "supported_per_slot_abs_gap_mean": 0.08220148290862794,
+        "supported_slots_within_0_05": 52,
+        "sparse_rows": 7920,
+        "sparse_coverage": 0.8042929292929293
+      }
+    },
+    "inner_dev_unseen_domain_5seed": {
+      "global_q80": {
+        "coverage_mean": 0.7970578489512048,
+        "coverage_min": 0.7349663196570728,
+        "coverage_max": 0.8562483106586178,
+        "pinball_mean": 1.6538050410710585
+      },
+      "lightgbm_conformal_q80": {
+        "coverage_mean": 0.8046235873525852,
+        "coverage_min": 0.722106552357624,
+        "coverage_max": 0.8901252365077935,
+        "pinball_mean": 1.5173092687773737
+      },
+      "lightgbm_q80": {
+        "coverage_mean": 0.8088362194413643,
+        "coverage_min": 0.729454990814452,
+        "coverage_max": 0.851428056581674,
+        "pinball_mean": 1.5001100224024284
+      }
+    },
+    "note": "coverage can be tuned on val, but unseen-domain cold-start stays unstable and sparse groups have wide sampling uncertainty."
+  }
+}

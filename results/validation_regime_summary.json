@@ -1,0 +1,66 @@
+{
+  "scope": "development_only",
+  "protected_rows_used": false,
+  "definition": {
+    "warm_start": "model sees the row's domain in training; near-future dev_val is same-domain future",
+    "temporal": "chronological future split (dev_temporal) after dev_train/dev_val",
+    "cold_start": "20% dev domains held out from both train and validation; evaluated on future temporal rows from those unseen domains"
+  },
+  "regimes": {
+    "cold_start_temporal_unseen_domains": {
+      "ap": 0.6556420758438187,
+      "log_loss": 0.14142237518980483,
+      "ece": 0.012159370161992004,
+      "brier": 0.04187635012849679,
+      "prevalence": 0.09597102609824275,
+      "n_mean": 1166.5,
+      "n_runs": 2
+    },
+    "temporal_future_trainfit": {
+      "ap": 0.7046173083777975,
+      "log_loss": 0.1408887997901644,
+      "ece": 0.009157805570808935,
+      "brier": 0.04165310409240393,
+      "prevalence": 0.09297971918876755,
+      "n_mean": 6410.0,
+      "n_runs": 1
+    },
+    "warm_start_near_future_val": {
+      "ap": 0.6634966149398523,
+      "log_loss": 0.15573298079977163,
+      "ece": 0.012685414774612344,
+      "brier": 0.046353635813144604,
+      "prevalence": 0.09879518072289156,
+      "n_mean": 5810.0,
+      "n_runs": 1
+    },
+    "warm_start_temporal_seen_domains": {
+      "ap": 0.7045531065351138,
+      "log_loss": 0.13944815062576812,
+      "ece": 0.009247685098240943,
+      "brier": 0.04097840316099138,
+      "prevalence": 0.09218847199355369,
+      "n_mean": 5531.666666666667,
+      "n_runs": 3
+    }
+  },
+  "paired_domain_bootstrap_temporal": {
+    "combined_minus_shopping_only_temporal": {
+      "ap_a": 0.7046173083777975,
+      "ap_b": 0.5126104431372356,
+      "diff_point": 0.19200686524056187,
+      "ci_lo": 0.1556624974345307,
+      "ci_hi": 0.23341019203506785,
+      "n_boot": 200
+    },
+    "combined_minus_minus_shopping_temporal": {
+      "ap_a": 0.7046173083777975,
+      "ap_b": 0.40835575593947,
+      "diff_point": 0.29626155243832747,
+      "ci_lo": 0.26292359679612803,
+      "ci_hi": 0.3278532418648392,
+      "n_boot": 200
+    }
+  },
+  "adaptive_overfitting_note": "dev_temporal was reused across model/feature/challenger trials; treat it as confirmation with selection optimism, not a fresh holdout."
+}

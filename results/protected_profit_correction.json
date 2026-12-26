@@ -1,0 +1,18 @@
+{
+  "source_artifact": "protected_profit_simulation.csv",
+  "source_sha256": "7a5e7e19afa2cb84ebab80e1499b5f4dea938c1ba5772ea2730a830247b4e8c5",
+  "corrected_artifact": "protected_profit_simulation_corrected.csv",
+  "corrected_sha256": "1d38fdcbf5b218e384081b179df9c78bd3cc06a681f30364862b94d5e1210a34",
+  "error": "replay_profit multiplied both per-row gross and cost by 1000 before per-1,000 scaling",
+  "fix": "gross = won*p_click*R USD; cost = won*bid/1000 USD; aggregate /n*1000",
+  "scaling": "spend_per_1000 and gross_revenue_per_1000 divided by 1000; net recomputed as gross - spend",
+  "unchanged": [
+    "predictions",
+    "policies",
+    "sim_win_rate",
+    "expected_clicks_per_1000",
+    "roi",
+    "n"
+  ],
+  "protected_rows_loaded": false
+}

@@ -1,0 +1,129 @@
+{
+  "scope": "development_only_first_price_threshold_rows",
+  "protected_rows_used": false,
+  "selection": {
+    "temporal_requests": 29439,
+    "temporal_bidded": 16134,
+    "temporal_bidded_share": 0.5480485070824417,
+    "temporal_wins": 6410,
+    "temporal_observed_clicks": 596.0,
+    "temporal_observed_ctr_given_win": 0.09297971918876755,
+    "first_price_threshold_rows_used_by_replay": 14744,
+    "replay_share_of_temporal_requests": 0.5008322293556167,
+    "historical_wins_in_replay_rows": 5110,
+    "observed_clicks_per_1000_replay_rows": 28.893109061313076,
+    "model_expected_clicks_per_1000_on_historical_wins": 28.676842938105146,
+    "model_vs_observed_click_ratio_historical_wins": 0.9925149584023998
+  },
+  "counterfactual_assumptions": {
+    "required": [
+      "stable CTR given x and candidate bid (no treatment effect of bid on click)",
+      "independent or correctly modeled win-probability / click latency",
+      "observed feedback_bid proxy equals counterfactual threshold for all candidate bids",
+      "participation and auction-type selection does not alter conditional CTR"
+    ],
+    "pairwise_correlations": {
+      "p_click_blend": {
+        "p_click_blend": 1.0,
+        "feedback_bid": -0.0086,
+        "bid": 0.0891,
+        "won_bid": 0.1292,
+        "conversion": 0.5654
+      },
+      "feedback_bid": {
+        "p_click_blend": -0.0086,
+        "feedback_bid": 1.0,
+        "bid": 0.1209,
+        "won_bid": -0.0714,
+        "conversion": -0.0136
+      },
+      "bid": {
+        "p_click_blend": 0.0891,
+        "feedback_bid": 0.1209,
+        "bid": 1.0,
+        "won_bid": 0.2326,
+        "conversion": 0.1148
+      },
+      "won_bid": {
+        "p_click_blend": 0.1292,
+        "feedback_bid": -0.0714,
+        "bid": 0.2326,
+        "won_bid": 1.0,
+        "conversion": 0.2368
+      },
+      "conversion": {
+        "p_click_blend": 0.5654,
+        "feedback_bid": -0.0136,
+        "bid": 0.1148,
+        "won_bid": 0.2368,
+        "conversion": 1.0
+      }
+    },
+    "p_click_vs_feedback_bid_corr": -0.0086,
+    "feedback_bid_threshold_agreement": 0.9974905046120456,
+    "policy_overlap_is_partial": "overlap metrics above compare candidate-bid wins with historical wins on participated rows; no counterfactual outcomes observed."
+  },
+  "business_economics_R1": {
+    "fixed_0.5": {
+      "net_surplus_per_1000_eligible_rows": 11.416517157334496,
+      "net_surplus_per_1000_all_temporal_requests_if_scaled": 5.7177597393844835,
+      "spend_per_1000_eligible_rows": 0.13554666304937601,
+      "gross_revenue_per_1000_eligible_rows": 11.552063820383871,
+      "break_even_revenue_per_click_usd": 0.011733545205160739,
+      "roi_gross_over_cost": 85.22573378420806,
+      "win_rate": 0.27109332609875203
+    },
+    "fixed_1.0": {
+      "net_surplus_per_1000_eligible_rows": 21.546334864138966,
+      "net_surplus_per_1000_all_temporal_requests_if_scaled": 10.791098924449367,
+      "spend_per_1000_eligible_rows": 0.43746608790016284,
+      "gross_revenue_per_1000_eligible_rows": 21.983800952039125,
+      "break_even_revenue_per_click_usd": 0.01989947456559305,
+      "roi_gross_over_cost": 50.252583137498426,
+      "win_rate": 0.4374660879001628
+    },
+    "fixed_2.0": {
+      "net_surplus_per_1000_eligible_rows": 33.727093584909376,
+      "net_surplus_per_1000_all_temporal_requests_if_scaled": 16.89161546981568,
+      "spend_per_1000_eligible_rows": 1.3100922409115574,
+      "gross_revenue_per_1000_eligible_rows": 35.03718582582094,
+      "break_even_revenue_per_click_usd": 0.03739148022402171,
+      "roi_gross_over_cost": 26.744060251392828,
+      "win_rate": 0.6550461204557786
+    },
+    "global_q80": {
+      "net_surplus_per_1000_eligible_rows": 42.465205215481504,
+      "net_surplus_per_1000_all_temporal_requests_if_scaled": 21.26794339811336,
+      "spend_per_1000_eligible_rows": 2.7711475854584915,
+      "gross_revenue_per_1000_eligible_rows": 45.236352800940004,
+      "break_even_revenue_per_click_usd": 0.06125930615257089,
+      "roi_gross_over_cost": 16.324050381984822,
+      "win_rate": 0.8150434074877917
+    },
+    "hierarchical_q80": {
+      "net_surplus_per_1000_eligible_rows": 41.996500030562686,
+      "net_surplus_per_1000_all_temporal_requests_if_scaled": 21.033200735439934,
+      "spend_per_1000_eligible_rows": 3.748138090070537,
+      "gross_revenue_per_1000_eligible_rows": 45.744638120633226,
+      "break_even_revenue_per_click_usd": 0.08193611850609286,
+      "roi_gross_over_cost": 12.20462987791689,
+      "win_rate": 0.8001220835594139
+    },
+    "lightgbm_q80": {
+      "net_surplus_per_1000_eligible_rows": 40.50855869137209,
+      "net_surplus_per_1000_all_temporal_requests_if_scaled": 20.287991757382724,
+      "spend_per_1000_eligible_rows": 3.393237654071263,
+      "gross_revenue_per_1000_eligible_rows": 43.90179634544335,
+      "break_even_revenue_per_click_usd": 0.07729154468695114,
+      "roi_gross_over_cost": 12.938025809294329,
+      "win_rate": 0.75
+    }
+  },
+  "online_exploration_proposal": [
+    "Log propensity of each candidate bid policy per request (shadow or small randomized exploration traffic).",
+    "Randomize bid-policy assignment within strata (auction type, Shopping, support bucket) with a holdout/serve control.",
+    "Pre-register primary economic metric (net surplus per 1000 requests = realized clicks*R - realized spend) and guardrail metrics (win rate, spend, latency, calibration).",
+    "Use inverse-propensity / doubly robust off-policy estimates and sequential tests; stop on budget or safety guardrails.",
+    "Roll out via shadow -> 5% A/B -> staged ramp with kill switch and daily calibration/drift review."
+  ]
+}

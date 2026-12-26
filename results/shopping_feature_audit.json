@@ -1,0 +1,1245 @@
+{
+  "scope": "development_only",
+  "protected_rows_used": false,
+  "shopping_ablation_models": [
+    {
+      "model": "shopping_only",
+      "n_num": 1,
+      "n_cat": 0,
+      "val_ap": 0.5036515422074599,
+      "val_log_loss": 0.16656527507265395,
+      "val_ece": 0.006147775565470262,
+      "temporal_ap": 0.5126104431372356,
+      "temporal_ap_lift_over_prevalence": 0.419630723948468,
+      "temporal_roc_auc": 0.9159544307538157,
+      "temporal_log_loss": 0.15327716953880732,
+      "temporal_ece": 0.0049222333196094065,
+      "temporal_prevalence": 0.09297971918876755,
+      "shopping_ap": 0.5561277033985582,
+      "shopping_ap_lift_over_prevalence": 0.0,
+      "shopping_roc_auc": 0.5,
+      "shopping_ece": 0.040236586588760725,
+      "shopping_prevalence": 0.5561277033985582,
+      "nonshopping_ap": 0.010296010296010296,
+      "nonshopping_ap_lift_over_prevalence": 0.0,
+      "nonshopping_roc_auc": 0.5,
+      "nonshopping_ece": 0.00138227799209234,
+      "nonshopping_prevalence": 0.010296010296010296
+    },
+    {
+      "model": "shopping_plus_history",
+      "n_num": 14,
+      "n_cat": 0,
+      "val_ap": 0.5346496668868451,
+      "val_log_loss": 0.16475973141718792,
+      "val_ece": 0.009741014846273491,
+      "temporal_ap": 0.5578752154979731,
+      "temporal_ap_lift_over_prevalence": 0.46489549630920557,
+      "temporal_roc_auc": 0.9267261331708003,
+      "temporal_log_loss": 0.15187665360114488,
+      "temporal_ece": 0.00783360945361048,
+      "temporal_prevalence": 0.09297971918876755,
+      "shopping_ap": 0.592112728616524,
+      "shopping_ap_lift_over_prevalence": 0.03598502521796576,
+      "shopping_roc_auc": 0.5464080089370114,
+      "shopping_ece": 0.052664968692614264,
+      "shopping_prevalence": 0.5561277033985582,
+      "nonshopping_ap": 0.03209458719624655,
+      "nonshopping_ap_lift_over_prevalence": 0.021798576900236254,
+      "nonshopping_roc_auc": 0.5879903001512699,
+      "nonshopping_ece": 0.0025391145494498423,
+      "nonshopping_prevalence": 0.010296010296010296
+    },
+    {
+      "model": "shopping_plus_inventory",
+      "n_num": 1,
+      "n_cat": 4,
+      "val_ap": 0.6466551364490126,
+      "val_log_loss": 0.16137056951797638,
+      "val_ece": 0.009830821476314724,
+      "temporal_ap": 0.6604507646504506,
+      "temporal_ap_lift_over_prevalence": 0.567471045461683,
+      "temporal_roc_auc": 0.9414735722382677,
+      "temporal_log_loss": 0.14774261088096532,
+      "temporal_ece": 0.01066388677906326,
+      "temporal_prevalence": 0.09297971918876755,
+      "shopping_ap": 0.7033306950777422,
+      "shopping_ap_lift_over_prevalence": 0.14720299167918394,
+      "shopping_roc_auc": 0.6655173154593108,
+      "shopping_ece": 0.0924578535604629,
+      "shopping_prevalence": 0.5561277033985582,
+      "nonshopping_ap": 0.017657850775339906,
+      "nonshopping_ap_lift_over_prevalence": 0.00736184047932961,
+      "nonshopping_roc_auc": 0.6655509407924418,
+      "nonshopping_ece": 0.003591163740369214,
+      "nonshopping_prevalence": 0.010296010296010296
+    },
+    {
+      "model": "shopping_plus_history_inventory",
+      "n_num": 14,
+      "n_cat": 4,
+      "val_ap": 0.6488687336185341,
+      "val_log_loss": 0.16004653725364584,
+      "val_ece": 0.008773812387572497,
+      "temporal_ap": 0.6675181589743002,
+      "temporal_ap_lift_over_prevalence": 0.5745384397855327,
+      "temporal_roc_auc": 0.942845665288369,
+      "temporal_log_loss": 0.14685293208830516,
+      "temporal_ece": 0.00959301757636888,
+      "temporal_prevalence": 0.09297971918876755,
+      "shopping_ap": 0.709774378723328,
+      "shopping_ap_lift_over_prevalence": 0.15364667532476983,
+      "shopping_roc_auc": 0.666834235627739,
+      "shopping_ece": 0.07805172292219448,
+      "shopping_prevalence": 0.5561277033985582,
+      "nonshopping_ap": 0.01993445408944973,
+      "nonshopping_ap_lift_over_prevalence": 0.009638443793439434,
+      "nonshopping_roc_auc": 0.6803063878347179,
+      "nonshopping_ece": 0.005089050092660334,
+      "nonshopping_prevalence": 0.010296010296010296
+    },
+    {
+      "model": "history_only",
+      "n_num": 13,
+      "n_cat": 0,
+      "val_ap": 0.11129261381207635,
+      "val_log_loss": 0.3204264011789772,
+      "val_ece": 0.012720128938338085,
+      "temporal_ap": 0.10680563163839149,
+      "temporal_ap_lift_over_prevalence": 0.013825912449623945,
+      "temporal_roc_auc": 0.5435583629424924,
+      "temporal_log_loss": 0.3075445052727559,
+      "temporal_ece": 0.0034796665091056016,
+      "temporal_prevalence": 0.09297971918876755,
+      "shopping_ap": 0.5995364394452837,
+      "shopping_ap_lift_over_prevalence": 0.04340873604672546,
+      "shopping_roc_auc": 0.5479762825470482,
+      "shopping_ece": 0.4646439298996433,
+      "shopping_prevalence": 0.5561277033985582,
+      "nonshopping_ap": 0.01750158005231571,
+      "nonshopping_ap_lift_over_prevalence": 0.007205569756305414,
+      "nonshopping_roc_auc": 0.5761176056898702,
+      "nonshopping_ece": 0.07986646232749993,
+      "nonshopping_prevalence": 0.010296010296010296
+    },
+    {
+      "model": "inventory_only",
+      "n_num": 0,
+      "n_cat": 4,
+      "val_ap": 0.18076564580664392,
+      "val_log_loss": 0.31059192190853885,
+      "val_ece": 0.02146058563353722,
+      "temporal_ap": 0.17628998609303836,
+      "temporal_ap_lift_over_prevalence": 0.08331026690427082,
+      "temporal_roc_auc": 0.678074706274833,
+      "temporal_log_loss": 0.2956720474948052,
+      "temporal_ece": 0.022683011650822964,
+      "temporal_prevalence": 0.09297971918876755,
+      "shopping_ap": 0.7094354516784315,
+      "shopping_ap_lift_over_prevalence": 0.15330774827987326,
+      "shopping_roc_auc": 0.6706947666924465,
+      "shopping_ece": 0.4539405250317018,
+      "shopping_prevalence": 0.5561277033985582,
+      "nonshopping_ap": 0.02328923924425444,
+      "nonshopping_ap_lift_over_prevalence": 0.012993228948244144,
+      "nonshopping_roc_auc": 0.6952575568588945,
+      "nonshopping_ece": 0.07708853831430436,
+      "nonshopping_prevalence": 0.010296010296010296
+    },
+    {
+      "model": "context_only",
+      "n_num": 10,
+      "n_cat": 10,
+      "val_ap": 0.15059262626938177,
+      "val_log_loss": 0.3086505486877864,
+      "val_ece": 0.021114343825511403,
+      "temporal_ap": 0.15586286068870436,
+      "temporal_ap_lift_over_prevalence": 0.06288314149993682,
+      "temporal_roc_auc": 0.6671066195228827,
+      "temporal_log_loss": 0.2932686723454161,
+      "temporal_ece": 0.011972005694833695,
+      "temporal_prevalence": 0.09297971918876755,
+      "shopping_ap": 0.6911703015239828,
+      "shopping_ap_lift_over_prevalence": 0.13504259812542463,
+      "shopping_roc_auc": 0.6697280226862594,
+      "shopping_ece": 0.4594240012685403,
+      "shopping_prevalence": 0.5561277033985582,
+      "nonshopping_ap": 0.028338485595193703,
+      "nonshopping_ap_lift_over_prevalence": 0.01804247529918341,
+      "nonshopping_roc_auc": 0.6515286218518617,
+      "nonshopping_ece": 0.0721354896820699,
+      "nonshopping_prevalence": 0.010296010296010296
+    },
+    {
+      "model": "combined_minus_shopping",
+      "n_num": 34,
+      "n_cat": 14,
+      "val_ap": 0.44087820981511167,
+      "val_log_loss": 0.24758619321237818,
+      "val_ece": 0.01753565482450199,
+      "temporal_ap": 0.40835575593947,
+      "temporal_ap_lift_over_prevalence": 0.31537603675070247,
+      "temporal_roc_auc": 0.8281179656603015,
+      "temporal_log_loss": 0.24031306989246998,
+      "temporal_ece": 0.008350240530095088,
+      "temporal_prevalence": 0.09297971918876755,
+      "shopping_ap": 0.6578557035783885,
+      "shopping_ap_lift_over_prevalence": 0.1017280001798303,
+      "shopping_roc_auc": 0.6163530119446593,
+      "shopping_ece": 0.32887105875257105,
+      "shopping_prevalence": 0.5561277033985582,
+      "nonshopping_ap": 0.013665812308939752,
+      "nonshopping_ap_lift_over_prevalence": 0.003369802012929456,
+      "nonshopping_roc_auc": 0.5887483081659192,
+      "nonshopping_ece": 0.05008178222478552,
+      "nonshopping_prevalence": 0.010296010296010296
+    },
+    {
+      "model": "combined",
+      "n_num": 36,
+      "n_cat": 14,
+      "val_ap": 0.6634966149398523,
+      "val_log_loss": 0.15573298079977163,
+      "val_ece": 0.012685414774612344,
+      "temporal_ap": 0.7046173083777975,
+      "temporal_ap_lift_over_prevalence": 0.6116375891890299,
+      "temporal_roc_auc": 0.9471219666484277,
+      "temporal_log_loss": 0.1408887997901644,
+      "temporal_ece": 0.009157805570808935,
+      "temporal_prevalence": 0.09297971918876755,
+      "shopping_ap": 0.7480620208610307,
+      "shopping_ap_lift_over_prevalence": 0.19193431746247247,
+      "shopping_roc_auc": 0.6998925839993125,
+      "shopping_ece": 0.062168189456376984,
+      "shopping_prevalence": 0.5561277033985582,
+      "nonshopping_ap": 0.031690879756987984,
+      "nonshopping_ap_lift_over_prevalence": 0.02139486946097769,
+      "nonshopping_roc_auc": 0.703925718531886,
+      "nonshopping_ece": 0.002314403196376189,
+      "nonshopping_prevalence": 0.010296010296010296
+    }
+  ],
+  "shopping_segment_calibration": [
+    {
+      "model": "shopping_only",
+      "segment": "overall",
+      "n": 6410,
+      "positives": 596,
+      "prevalence": 0.09297971918876755,
+      "ap": 0.5126104431372356,
+      "ap_lift_over_prevalence": 0.419630723948468,
+      "roc_auc": 0.9159544307538157,
+      "ece": 0.0049222333196094065
+    },
+    {
+      "model": "shopping_only",
+      "segment": "Shopping",
+      "n": 971,
+      "positives": 540,
+      "prevalence": 0.5561277033985582,
+      "ap": 0.5561277033985582,
+      "ap_lift_over_prevalence": 0.0,
+      "roc_auc": 0.5,
+      "ece": 0.040236586588760725
+    },
+    {
+      "model": "shopping_only",
+      "segment": "Non-Shopping",
+      "n": 5439,
+      "positives": 56,
+      "prevalence": 0.010296010296010296,
+      "ap": 0.010296010296010296,
+      "ap_lift_over_prevalence": 0.0,
+      "roc_auc": 0.5,
+      "ece": 0.00138227799209234
+    },
+    {
+      "model": "shopping_plus_history",
+      "segment": "overall",
+      "n": 6410,
+      "positives": 596,
+      "prevalence": 0.09297971918876755,
+      "ap": 0.5578752154979731,
+      "ap_lift_over_prevalence": 0.46489549630920557,
+      "roc_auc": 0.9267261331708003,
+      "ece": 0.00783360945361048
+    },
+    {
+      "model": "shopping_plus_history",
+      "segment": "Shopping",
+      "n": 971,
+      "positives": 540,
+      "prevalence": 0.5561277033985582,
+      "ap": 0.592112728616524,
+      "ap_lift_over_prevalence": 0.03598502521796576,
+      "roc_auc": 0.5464080089370114,
+      "ece": 0.052664968692614264
+    },
+    {
+      "model": "shopping_plus_history",
+      "segment": "Non-Shopping",
+      "n": 5439,
+      "positives": 56,
+      "prevalence": 0.010296010296010296,
+      "ap": 0.03209458719624655,
+      "ap_lift_over_prevalence": 0.021798576900236254,
+      "roc_auc": 0.5879903001512699,
+      "ece": 0.0025391145494498423
+    },
+    {
+      "model": "shopping_plus_inventory",
+      "segment": "overall",
+      "n": 6410,
+      "positives": 596,
+      "prevalence": 0.09297971918876755,
+      "ap": 0.6604507646504506,
+      "ap_lift_over_prevalence": 0.567471045461683,
+      "roc_auc": 0.9414735722382677,
+      "ece": 0.01066388677906326
+    },
+    {
+      "model": "shopping_plus_inventory",
+      "segment": "Shopping",
+      "n": 971,
+      "positives": 540,
+      "prevalence": 0.5561277033985582,
+      "ap": 0.7033306950777422,
+      "ap_lift_over_prevalence": 0.14720299167918394,
+      "roc_auc": 0.6655173154593108,
+      "ece": 0.0924578535604629
+    },
+    {
+      "model": "shopping_plus_inventory",
+      "segment": "Non-Shopping",
+      "n": 5439,
+      "positives": 56,
+      "prevalence": 0.010296010296010296,
+      "ap": 0.017657850775339906,
+      "ap_lift_over_prevalence": 0.00736184047932961,
+      "roc_auc": 0.6655509407924418,
+      "ece": 0.003591163740369214
+    },
+    {
+      "model": "shopping_plus_history_inventory",
+      "segment": "overall",
+      "n": 6410,
+      "positives": 596,
+      "prevalence": 0.09297971918876755,
+      "ap": 0.6675181589743002,
+      "ap_lift_over_prevalence": 0.5745384397855327,
+      "roc_auc": 0.942845665288369,
+      "ece": 0.00959301757636888
+    },
+    {
+      "model": "shopping_plus_history_inventory",
+      "segment": "Shopping",
+      "n": 971,
+      "positives": 540,
+      "prevalence": 0.5561277033985582,
+      "ap": 0.709774378723328,
+      "ap_lift_over_prevalence": 0.15364667532476983,
+      "roc_auc": 0.666834235627739,
+      "ece": 0.07805172292219448
+    },
+    {
+      "model": "shopping_plus_history_inventory",
+      "segment": "Non-Shopping",
+      "n": 5439,
+      "positives": 56,
+      "prevalence": 0.010296010296010296,
+      "ap": 0.01993445408944973,
+      "ap_lift_over_prevalence": 0.009638443793439434,
+      "roc_auc": 0.6803063878347179,
+      "ece": 0.005089050092660334
+    },
+    {
+      "model": "history_only",
+      "segment": "overall",
+      "n": 6410,
+      "positives": 596,
+      "prevalence": 0.09297971918876755,
+      "ap": 0.10680563163839149,
+      "ap_lift_over_prevalence": 0.013825912449623945,
+      "roc_auc": 0.5435583629424924,
+      "ece": 0.0034796665091056016
+    },
+    {
+      "model": "history_only",
+      "segment": "Shopping",
+      "n": 971,
+      "positives": 540,
+      "prevalence": 0.5561277033985582,
+      "ap": 0.5995364394452837,
+      "ap_lift_over_prevalence": 0.04340873604672546,
+      "roc_auc": 0.5479762825470482,
+      "ece": 0.4646439298996433
+    },
+    {
+      "model": "history_only",
+      "segment": "Non-Shopping",
+      "n": 5439,
+      "positives": 56,
+      "prevalence": 0.010296010296010296,
+      "ap": 0.01750158005231571,
+      "ap_lift_over_prevalence": 0.007205569756305414,
+      "roc_auc": 0.5761176056898702,
+      "ece": 0.07986646232749993
+    },
+    {
+      "model": "inventory_only",
+      "segment": "overall",
+      "n": 6410,
+      "positives": 596,
+      "prevalence": 0.09297971918876755,
+      "ap": 0.17628998609303836,
+      "ap_lift_over_prevalence": 0.08331026690427082,
+      "roc_auc": 0.678074706274833,
+      "ece": 0.022683011650822964
+    },
+    {
+      "model": "inventory_only",
+      "segment": "Shopping",
+      "n": 971,
+      "positives": 540,
+      "prevalence": 0.5561277033985582,
+      "ap": 0.7094354516784315,
+      "ap_lift_over_prevalence": 0.15330774827987326,
+      "roc_auc": 0.6706947666924465,
+      "ece": 0.4539405250317018
+    },
+    {
+      "model": "inventory_only",
+      "segment": "Non-Shopping",
+      "n": 5439,
+      "positives": 56,
+      "prevalence": 0.010296010296010296,
+      "ap": 0.02328923924425444,
+      "ap_lift_over_prevalence": 0.012993228948244144,
+      "roc_auc": 0.6952575568588945,
+      "ece": 0.07708853831430436
+    },
+    {
+      "model": "context_only",
+      "segment": "overall",
+      "n": 6410,
+      "positives": 596,
+      "prevalence": 0.09297971918876755,
+      "ap": 0.15586286068870436,
+      "ap_lift_over_prevalence": 0.06288314149993682,
+      "roc_auc": 0.6671066195228827,
+      "ece": 0.011972005694833695
+    },
+    {
+      "model": "context_only",
+      "segment": "Shopping",
+      "n": 971,
+      "positives": 540,
+      "prevalence": 0.5561277033985582,
+      "ap": 0.6911703015239828,
+      "ap_lift_over_prevalence": 0.13504259812542463,
+      "roc_auc": 0.6697280226862594,
+      "ece": 0.4594240012685403
+    },
+    {
+      "model": "context_only",
+      "segment": "Non-Shopping",
+      "n": 5439,
+      "positives": 56,
+      "prevalence": 0.010296010296010296,
+      "ap": 0.028338485595193703,
+      "ap_lift_over_prevalence": 0.01804247529918341,
+      "roc_auc": 0.6515286218518617,
+      "ece": 0.0721354896820699
+    },
+    {
+      "model": "combined_minus_shopping",
+      "segment": "overall",
+      "n": 6410,
+      "positives": 596,
+      "prevalence": 0.09297971918876755,
+      "ap": 0.40835575593947,
+      "ap_lift_over_prevalence": 0.31537603675070247,
+      "roc_auc": 0.8281179656603015,
+      "ece": 0.008350240530095088
+    },
+    {
+      "model": "combined_minus_shopping",
+      "segment": "Shopping",
+      "n": 971,
+      "positives": 540,
+      "prevalence": 0.5561277033985582,
+      "ap": 0.6578557035783885,
+      "ap_lift_over_prevalence": 0.1017280001798303,
+      "roc_auc": 0.6163530119446593,
+      "ece": 0.32887105875257105
+    },
+    {
+      "model": "combined_minus_shopping",
+      "segment": "Non-Shopping",
+      "n": 5439,
+      "positives": 56,
+      "prevalence": 0.010296010296010296,
+      "ap": 0.013665812308939752,
+      "ap_lift_over_prevalence": 0.003369802012929456,
+      "roc_auc": 0.5887483081659192,
+      "ece": 0.05008178222478552
+    },
+    {
+      "model": "combined",
+      "segment": "overall",
+      "n": 6410,
+      "positives": 596,
+      "prevalence": 0.09297971918876755,
+      "ap": 0.7046173083777975,
+      "ap_lift_over_prevalence": 0.6116375891890299,
+      "roc_auc": 0.9471219666484277,
+      "ece": 0.009157805570808935
+    },
+    {
+      "model": "combined",
+      "segment": "Shopping",
+      "n": 971,
+      "positives": 540,
+      "prevalence": 0.5561277033985582,
+      "ap": 0.7480620208610307,
+      "ap_lift_over_prevalence": 0.19193431746247247,
+      "roc_auc": 0.6998925839993125,
+      "ece": 0.062168189456376984
+    },
+    {
+      "model": "combined",
+      "segment": "Non-Shopping",
+      "n": 5439,
+      "positives": 56,
+      "prevalence": 0.010296010296010296,
+      "ap": 0.031690879756987984,
+      "ap_lift_over_prevalence": 0.02139486946097769,
+      "roc_auc": 0.703925718531886,
+      "ece": 0.002314403196376189
+    }
+  ],
+  "interest_category_ctr": [
+    {
+      "category": "shopping",
+      "dev_wins_present": 5675,
+      "dev_clicks_present": 3017,
+      "dev_ctr_present": 0.5316299559471366,
+      "dev_ctr_absent": 0.010974946405145106,
+      "temporal_wins_present": 971,
+      "temporal_ctr_present": 0.5561277033985582,
+      "temporal_ctr_absent": 0.010296010296010296
+    },
+    {
+      "category": "travel",
+      "dev_wins_present": 5956,
+      "dev_clicks_present": 323,
+      "dev_ctr_present": 0.05423102753525856,
+      "dev_ctr_absent": 0.0980563089241896,
+      "temporal_wins_present": 1082,
+      "temporal_ctr_present": 0.051756007393715345,
+      "temporal_ctr_absent": 0.10135135135135136
+    },
+    {
+      "category": "gaming",
+      "dev_wins_present": 5877,
+      "dev_clicks_present": 291,
+      "dev_ctr_present": 0.049515058703420115,
+      "dev_ctr_absent": 0.0988373965411742,
+      "temporal_wins_present": 996,
+      "temporal_ctr_present": 0.045180722891566265,
+      "temporal_ctr_absent": 0.10177318064277799
+    },
+    {
+      "category": "auto",
+      "dev_wins_present": 5816,
+      "dev_clicks_present": 261,
+      "dev_ctr_present": 0.04487620357634113,
+      "dev_ctr_absent": 0.09960786834661867,
+      "temporal_wins_present": 1025,
+      "temporal_ctr_present": 0.04390243902439024,
+      "temporal_ctr_absent": 0.10232126276694521
+    },
+    {
+      "category": "sports",
+      "dev_wins_present": 5803,
+      "dev_clicks_present": 322,
+      "dev_ctr_present": 0.05548854041013269,
+      "dev_ctr_absent": 0.09760642570281125,
+      "temporal_wins_present": 980,
+      "temporal_ctr_present": 0.05918367346938776,
+      "temporal_ctr_absent": 0.09907918968692449
+    },
+    {
+      "category": "food",
+      "dev_wins_present": 5880,
+      "dev_clicks_present": 324,
+      "dev_ctr_present": 0.05510204081632653,
+      "dev_ctr_absent": 0.09778407626900283,
+      "temporal_wins_present": 1051,
+      "temporal_ctr_present": 0.06470028544243578,
+      "temporal_ctr_absent": 0.09852584437395036
+    },
+    {
+      "category": "entertainment",
+      "dev_wins_present": 5939,
+      "dev_clicks_present": 320,
+      "dev_ctr_present": 0.05388112476847954,
+      "dev_ctr_absent": 0.09809932556713673,
+      "temporal_wins_present": 1054,
+      "temporal_ctr_present": 0.0730550284629981,
+      "temporal_ctr_absent": 0.09690067214339058
+    },
+    {
+      "category": "beauty",
+      "dev_wins_present": 5827,
+      "dev_clicks_present": 282,
+      "dev_ctr_present": 0.048395400720782564,
+      "dev_ctr_absent": 0.09896787884633934,
+      "temporal_wins_present": 1044,
+      "temporal_ctr_present": 0.05363984674329502,
+      "temporal_ctr_absent": 0.10063361908311591
+    },
+    {
+      "category": "health",
+      "dev_wins_present": 5847,
+      "dev_clicks_present": 324,
+      "dev_ctr_present": 0.055413032324268856,
+      "dev_ctr_absent": 0.09768025481805605,
+      "temporal_wins_present": 1010,
+      "temporal_ctr_present": 0.054455445544554455,
+      "temporal_ctr_absent": 0.10018518518518518
+    },
+    {
+      "category": "news",
+      "dev_wins_present": 5974,
+      "dev_clicks_present": 320,
+      "dev_ctr_present": 0.053565450284566454,
+      "dev_ctr_absent": 0.0982102474639788,
+      "temporal_wins_present": 1005,
+      "temporal_ctr_present": 0.05870646766169154,
+      "temporal_ctr_absent": 0.09935245143385754
+    },
+    {
+      "category": "education",
+      "dev_wins_present": 5820,
+      "dev_clicks_present": 272,
+      "dev_ctr_present": 0.04673539518900344,
+      "dev_ctr_absent": 0.09926706956409927,
+      "temporal_wins_present": 949,
+      "temporal_ctr_present": 0.04952581664910432,
+      "temporal_ctr_absent": 0.10053103827137887
+    },
+    {
+      "category": "finance",
+      "dev_wins_present": 5954,
+      "dev_clicks_present": 321,
+      "dev_ctr_present": 0.05391333557272422,
+      "dev_ctr_absent": 0.09811454768515529,
+      "temporal_wins_present": 1033,
+      "temporal_ctr_present": 0.05421103581800581,
+      "temporal_ctr_absent": 0.1004277478147666
+    }
+  ],
+  "provenance_audit": {
+    "shopping_vs_nonshopping_ctr_dev": {
+      "shopping": 0.5316299559471366,
+      "nonshopping": 0.010974946405145106,
+      "ratio": 48.440323653690555
+    },
+    "shopping_vs_nonshopping_ctr_temporal": {
+      "shopping": 0.5561277033985582,
+      "nonshopping": 0.010296010296010296,
+      "ratio": 54.01390319258497
+    },
+    "hours_shopping_higher": 24,
+    "hours_total": 24,
+    "hourly_ctr_ratio_min": 31.759259259259263,
+    "hourly_ctr_ratio_max": 148.52830188679243,
+    "domains_all_shopping": 79,
+    "domains_all_nonshopping": 647,
+    "domains_mixed": 535,
+    "mixed_domain_wins": 35072,
+    "mixed_domain_segment_ctr": {
+      "0": {
+        "size": 29480,
+        "sum": 326.0,
+        "mean": 0.011058344640434193
+      },
+      "1": {
+        "size": 5592,
+        "sum": 2974.0,
+        "mean": 0.5318311874105865
+      }
+    },
+    "interpretation": "Shopping-associated requests have ~50x CTR in every hour and inside mixed domains, far beyond typical pre-bid interest signal. Pre-bid availability/provenance is unverified; treat cat_shopping as a provenance-risk feature, not a causal/production-safe lift."
+  },
+  "hourly_shopping_ctr": [
+    {
+      "hour": 0,
+      "shopping_ctr": 0.5121293800539084,
+      "nonshopping_ctr": 0.008200675349734683,
+      "shopping_wins": 371,
+      "nonshopping_wins": 2073,
+      "ctr_ratio": 62.4496591089266
+    },
+    {
+      "hour": 1,
+      "shopping_ctr": 0.529113924050633,
+      "nonshopping_ctr": 0.011393514460999123,
+      "shopping_wins": 395,
+      "nonshopping_wins": 2282,
+      "ctr_ratio": 46.43992210321325
+    },
+    {
+      "hour": 2,
+      "shopping_ctr": 0.5037037037037037,
+      "nonshopping_ctr": 0.011647254575707155,
+      "shopping_wins": 405,
+      "nonshopping_wins": 2404,
+      "ctr_ratio": 43.24656084656084
+    },
+    {
+      "hour": 3,
+      "shopping_ctr": 0.5339233038348082,
+      "nonshopping_ctr": 0.010674157303370787,
+      "shopping_wins": 339,
+      "nonshopping_wins": 1780,
+      "ctr_ratio": 50.020183201366244
+    },
+    {
+      "hour": 4,
+      "shopping_ctr": 0.5536332179930796,
+      "nonshopping_ctr": 0.015753424657534248,
+      "shopping_wins": 289,
+      "nonshopping_wins": 1460,
+      "ctr_ratio": 35.143673837821574
+    },
+    {
+      "hour": 5,
+      "shopping_ctr": 0.6102941176470589,
+      "nonshopping_ctr": 0.01476510067114094,
+      "shopping_wins": 136,
+      "nonshopping_wins": 745,
+      "ctr_ratio": 41.33355614973262
+    },
+    {
+      "hour": 6,
+      "shopping_ctr": 0.5596330275229358,
+      "nonshopping_ctr": 0.011472275334608031,
+      "shopping_wins": 109,
+      "nonshopping_wins": 523,
+      "ctr_ratio": 48.781345565749234
+    },
+    {
+      "hour": 7,
+      "shopping_ctr": 0.5538461538461539,
+      "nonshopping_ctr": 0.008152173913043478,
+      "shopping_wins": 65,
+      "nonshopping_wins": 368,
+      "ctr_ratio": 67.93846153846154
+    },
+    {
+      "hour": 8,
+      "shopping_ctr": 0.6037735849056604,
+      "nonshopping_ctr": 0.0040650406504065045,
+      "shopping_wins": 53,
+      "nonshopping_wins": 246,
+      "ctr_ratio": 148.52830188679243
+    },
+    {
+      "hour": 9,
+      "shopping_ctr": 0.3888888888888889,
+      "nonshopping_ctr": 0.012244897959183673,
+      "shopping_wins": 36,
+      "nonshopping_wins": 245,
+      "ctr_ratio": 31.759259259259263
+    },
+    {
+      "hour": 10,
+      "shopping_ctr": 0.5614035087719298,
+      "nonshopping_ctr": 0.013745704467353952,
+      "shopping_wins": 57,
+      "nonshopping_wins": 291,
+      "ctr_ratio": 40.84210526315789
+    },
+    {
+      "hour": 11,
+      "shopping_ctr": 0.5520833333333334,
+      "nonshopping_ctr": 0.013100436681222707,
+      "shopping_wins": 96,
+      "nonshopping_wins": 458,
+      "ctr_ratio": 42.142361111111114
+    },
+    {
+      "hour": 12,
+      "shopping_ctr": 0.4957983193277311,
+      "nonshopping_ctr": 0.009915014164305949,
+      "shopping_wins": 119,
+      "nonshopping_wins": 706,
+      "ctr_ratio": 50.00480192076831
+    },
+    {
+      "hour": 13,
+      "shopping_ctr": 0.5625,
+      "nonshopping_ctr": 0.0076263107721639654,
+      "shopping_wins": 192,
+      "nonshopping_wins": 1049,
+      "ctr_ratio": 73.7578125
+    },
+    {
+      "hour": 14,
+      "shopping_ctr": 0.5,
+      "nonshopping_ctr": 0.0052238805970149255,
+      "shopping_wins": 230,
+      "nonshopping_wins": 1340,
+      "ctr_ratio": 95.71428571428571
+    },
+    {
+      "hour": 15,
+      "shopping_ctr": 0.47761194029850745,
+      "nonshopping_ctr": 0.0091683038637852,
+      "shopping_wins": 268,
+      "nonshopping_wins": 1527,
+      "ctr_ratio": 52.09381663113006
+    },
+    {
+      "hour": 16,
+      "shopping_ctr": 0.5116279069767442,
+      "nonshopping_ctr": 0.016019716574245224,
+      "shopping_wins": 301,
+      "nonshopping_wins": 1623,
+      "ctr_ratio": 31.93738819320215
+    },
+    {
+      "hour": 17,
+      "shopping_ctr": 0.4746268656716418,
+      "nonshopping_ctr": 0.009240246406570842,
+      "shopping_wins": 335,
+      "nonshopping_wins": 1948,
+      "ctr_ratio": 51.365174129353235
+    },
+    {
+      "hour": 18,
+      "shopping_ctr": 0.5619047619047619,
+      "nonshopping_ctr": 0.009714285714285713,
+      "shopping_wins": 315,
+      "nonshopping_wins": 1750,
+      "ctr_ratio": 57.84313725490197
+    },
+    {
+      "hour": 19,
+      "shopping_ctr": 0.5686274509803921,
+      "nonshopping_ctr": 0.014234875444839857,
+      "shopping_wins": 357,
+      "nonshopping_wins": 1686,
+      "ctr_ratio": 39.94607843137255
+    },
+    {
+      "hour": 20,
+      "shopping_ctr": 0.5145631067961165,
+      "nonshopping_ctr": 0.01362088535754824,
+      "shopping_wins": 309,
+      "nonshopping_wins": 1762,
+      "ctr_ratio": 37.77750809061489
+    },
+    {
+      "hour": 21,
+      "shopping_ctr": 0.5165165165165165,
+      "nonshopping_ctr": 0.0069605568445475635,
+      "shopping_wins": 333,
+      "nonshopping_wins": 1724,
+      "ctr_ratio": 74.20620620620622
+    },
+    {
+      "hour": 22,
+      "shopping_ctr": 0.6007462686567164,
+      "nonshopping_ctr": 0.012048192771084338,
+      "shopping_wins": 268,
+      "nonshopping_wins": 1577,
+      "ctr_ratio": 49.86194029850746
+    },
+    {
+      "hour": 23,
+      "shopping_ctr": 0.5622895622895623,
+      "nonshopping_ctr": 0.011862396204033215,
+      "shopping_wins": 297,
+      "nonshopping_wins": 1686,
+      "ctr_ratio": 47.4010101010101
+    }
+  ],
+  "feature_selection": {
+    "baseline_combined_temporal": {
+      "n": 6410,
+      "positives": 596,
+      "prevalence": 0.09297971918876755,
+      "ap": 0.7046173083777975,
+      "ap_lift_over_prevalence": 0.6116375891890299,
+      "roc_auc": 0.9471219666484277,
+      "log_loss": 0.1408887997901644,
+      "ece": 0.009157805570808935
+    },
+    "group_ablation": [
+      {
+        "group_dropped": "shopping_with_interest_count_guard",
+        "n_dropped": 2,
+        "temporal_ap": 0.40835575593947,
+        "delta_ap_vs_combined": -0.29626155243832747,
+        "temporal_log_loss": 0.24031306989246998,
+        "delta_log_loss_vs_combined": 0.09942427010230559,
+        "temporal_ece": 0.008350240530095088,
+        "temporal_roc_auc": 0.8281179656603015
+      },
+      {
+        "group_dropped": "shopping_flag_only_collinearity_check",
+        "n_dropped": 1,
+        "temporal_ap": 0.7086055594976536,
+        "delta_ap_vs_combined": 0.003988251119856123,
+        "temporal_log_loss": 0.14622524994892794,
+        "delta_log_loss_vs_combined": 0.0053364501587635504,
+        "temporal_ece": 0.022258335461330953,
+        "temporal_roc_auc": 0.9473095490403862
+      },
+      {
+        "group_dropped": "timing_viewability",
+        "n_dropped": 10,
+        "temporal_ap": 0.6923149771709677,
+        "delta_ap_vs_combined": -0.012302331206829775,
+        "temporal_log_loss": 0.14493624578832565,
+        "delta_log_loss_vs_combined": 0.004047445998161259,
+        "temporal_ece": 0.00928808984090505,
+        "temporal_roc_auc": 0.9442369494601089
+      },
+      {
+        "group_dropped": "inventory_ids",
+        "n_dropped": 4,
+        "temporal_ap": 0.6432596535361795,
+        "delta_ap_vs_combined": -0.061357654841617926,
+        "temporal_log_loss": 0.14392136468640065,
+        "delta_log_loss_vs_combined": 0.0030325648962362672,
+        "temporal_ece": 0.008527933623212167,
+        "temporal_roc_auc": 0.9402425988645783
+      },
+      {
+        "group_dropped": "device_geo_browser",
+        "n_dropped": 9,
+        "temporal_ap": 0.6831674367384821,
+        "delta_ap_vs_combined": -0.021449871639315332,
+        "temporal_log_loss": 0.14224255216912235,
+        "delta_log_loss_vs_combined": 0.001353752378957962,
+        "temporal_ece": 0.010449100452797348,
+        "temporal_roc_auc": 0.9467043793850991
+      },
+      {
+        "group_dropped": "cookie",
+        "n_dropped": 4,
+        "temporal_ap": 0.7059811750126262,
+        "delta_ap_vs_combined": 0.001363866634828792,
+        "temporal_log_loss": 0.14082680665623382,
+        "delta_log_loss_vs_combined": -6.199313393057126e-05,
+        "temporal_ece": 0.00971363631599471,
+        "temporal_roc_auc": 0.9469225521363613
+      },
+      {
+        "group_dropped": "history_core",
+        "n_dropped": 13,
+        "temporal_ap": 0.707953501130091,
+        "delta_ap_vs_combined": 0.0033361927522935764,
+        "temporal_log_loss": 0.14079075821405437,
+        "delta_log_loss_vs_combined": -9.804157611001396e-05,
+        "temporal_ece": 0.008370872933067952,
+        "temporal_roc_auc": 0.9471101345283197
+      },
+      {
+        "group_dropped": "other_interests",
+        "n_dropped": 11,
+        "temporal_ap": 0.7072776023002014,
+        "delta_ap_vs_combined": 0.0026602939224039668,
+        "temporal_log_loss": 0.1405545405366478,
+        "delta_log_loss_vs_combined": -0.0003342592535166,
+        "temporal_ece": 0.010974921305927365,
+        "temporal_roc_auc": 0.9478769136289862
+      }
+    ],
+    "history_ctr_smoothing": [
+      {
+        "smoothing": "strong_10_100",
+        "pseudo_clicks": 10.0,
+        "pseudo_impressions": 100.0,
+        "temporal_ap": 0.7051424449454143,
+        "temporal_log_loss": 0.14084024919621577,
+        "temporal_ece": 0.009212965416524228,
+        "temporal_roc_auc": 0.9472408650260997
+      },
+      {
+        "smoothing": "weak_0.5_5",
+        "pseudo_clicks": 0.5,
+        "pseudo_impressions": 5.0,
+        "temporal_ap": 0.7051939839646971,
+        "temporal_log_loss": 0.14088723788013807,
+        "temporal_ece": 0.00920240433039411,
+        "temporal_roc_auc": 0.9471704494820419
+      },
+      {
+        "smoothing": "current_2_20",
+        "pseudo_clicks": 2.0,
+        "pseudo_impressions": 20.0,
+        "temporal_ap": 0.7046173083777975,
+        "temporal_log_loss": 0.1408887997901644,
+        "temporal_ece": 0.009157805570808935,
+        "temporal_roc_auc": 0.9471219666484277
+      },
+      {
+        "smoothing": "raw_0_1",
+        "pseudo_clicks": 0.0,
+        "pseudo_impressions": 1.0,
+        "temporal_ap": 0.7045217405840872,
+        "temporal_log_loss": 0.1409106507169967,
+        "temporal_ece": 0.009154924249285936,
+        "temporal_roc_auc": 0.9471095573517291
+      },
+      {
+        "smoothing": "mild_1_10",
+        "pseudo_clicks": 1.0,
+        "pseudo_impressions": 10.0,
+        "temporal_ap": 0.70419046663704,
+        "temporal_log_loss": 0.14091293171265679,
+        "temporal_ece": 0.009135832005621555,
+        "temporal_roc_auc": 0.9471525570077318
+      },
+      {
+        "smoothing": "strong_5_50",
+        "pseudo_clicks": 5.0,
+        "pseudo_impressions": 50.0,
+        "temporal_ap": 0.7043721635203551,
+        "temporal_log_loss": 0.14094608472139897,
+        "temporal_ece": 0.009409071297804612,
+        "temporal_roc_auc": 0.9470850273466269
+      }
+    ],
+    "lr_interaction_test": {
+      "added_features": [
+        "shop_x_hour_sin",
+        "shop_x_hour_cos",
+        "shop_x_hist_ctr",
+        "shop_x_viewability",
+        "shop_x_device_missing"
+      ],
+      "validation": {
+        "n": 5810,
+        "positives": 574,
+        "prevalence": 0.09879518072289156,
+        "ap": 0.6612331001277635,
+        "ap_lift_over_prevalence": 0.5624379194048719,
+        "roc_auc": 0.9428906817715998,
+        "log_loss": 0.15638660715268024,
+        "ece": 0.01408572376101544
+      },
+      "temporal": {
+        "n": 6410,
+        "positives": 596,
+        "prevalence": 0.09297971918876755,
+        "ap": 0.7025528891059541,
+        "ap_lift_over_prevalence": 0.6095731699171866,
+        "roc_auc": 0.9469485250829404,
+        "log_loss": 0.14140295738654374,
+        "ece": 0.010813505414816111
+      },
+      "delta_temporal_ap_vs_combined": -0.0020644192718433096,
+      "delta_temporal_log_loss_vs_combined": 0.0005141575963793499,
+      "delta_temporal_ece_vs_combined": 0.0016556998440071767
+    },
+    "nonlinear_reference_from_existing_models": "CatBoost temporal AP 0.7155 vs LR alpha30 0.7043 on selection-time predictions (results/ctr_model_comparison.csv); nonlinear interactions add ranking but calibration remains the bottleneck.",
+    "interest_count_identity_note": "interest_count equals the sum of the 12 cat_* flags, so dropping only cat_shopping during LR ablation lets the model reconstruct Shopping linearly; meaningful Shopping ablation must drop interest_count too.",
+    "redundancy_top_pairs": [
+      {
+        "feature_a": "cookie_age_zero",
+        "feature_b": "cookie_history_contradiction",
+        "abs_corr": 1.0
+      },
+      {
+        "feature_a": "hist_impressions",
+        "feature_b": "activity_per_day",
+        "abs_corr": 0.9999999999999976
+      },
+      {
+        "feature_a": "cookie_age_log",
+        "feature_b": "cookie_age_zero",
+        "abs_corr": 0.982921104953649
+      },
+      {
+        "feature_a": "cookie_age_log",
+        "feature_b": "cookie_history_contradiction",
+        "abs_corr": 0.982921104953649
+      },
+      {
+        "feature_a": "activity_per_day",
+        "feature_b": "session_depth_clean",
+        "abs_corr": 0.9701571853447823
+      },
+      {
+        "feature_a": "hist_impressions",
+        "feature_b": "session_depth_clean",
+        "abs_corr": 0.9701571853447754
+      },
+      {
+        "feature_a": "hist_clicks",
+        "feature_b": "hist_clicks_log",
+        "abs_corr": 0.9409409819816109
+      },
+      {
+        "feature_a": "has_city",
+        "feature_b": "has_state_code",
+        "abs_corr": 0.8397988169239292
+      },
+      {
+        "feature_a": "hist_clicks_log",
+        "feature_b": "hist_clicks_zero",
+        "abs_corr": 0.8316810442276031
+      },
+      {
+        "feature_a": "hist_ctr_raw",
+        "feature_b": "hist_ctr_smooth",
+        "abs_corr": 0.7855440774874273
+      }
+    ],
+    "dominant_features": [
+      {
+        "feature": "ad_slot",
+        "abs_coef_sum": 11.604140534346687,
+        "share_of_abs_coef": 0.21451735031372166
+      },
+      {
+        "feature": "publisher_properties",
+        "abs_coef_sum": 9.997877079812923,
+        "share_of_abs_coef": 0.18482351998199967
+      },
+      {
+        "feature": "domain",
+        "abs_coef_sum": 9.535326498972532,
+        "share_of_abs_coef": 0.17627268205529062
+      },
+      {
+        "feature": "url",
+        "abs_coef_sum": 7.626514998779165,
+        "share_of_abs_coef": 0.14098586490085718
+      },
+      {
+        "feature": "city",
+        "abs_coef_sum": 3.948812294157818,
+        "share_of_abs_coef": 0.07299883586567357
+      },
+      {
+        "feature": "device_model",
+        "abs_coef_sum": 2.763601893757139,
+        "share_of_abs_coef": 0.05108870870841635
+      },
+      {
+        "feature": "state_code",
+        "abs_coef_sum": 1.781805431566906,
+        "share_of_abs_coef": 0.03293894785425825
+      },
+      {
+        "feature": "cat_shopping",
+        "abs_coef_sum": 1.5049817852032739,
+        "share_of_abs_coef": 0.027821509389398053
+      },
+      {
+        "feature": "viewability_clean",
+        "abs_coef_sum": 0.6432892334884851,
+        "share_of_abs_coef": 0.011892022631477381
+      },
+      {
+        "feature": "browser_family",
+        "abs_coef_sum": 0.6346652899415577,
+        "share_of_abs_coef": 0.011732598026659276
+      }
+    ],
+    "top10_share_of_total_abs_coef": 0.925072039727752,
+    "split_stability": {
+      "n_common_features": 32,
+      "encoded_coef_corr": 0.9532747539973974,
+      "encoded_sign_agreement": 0.75,
+      "feature_importance_corr": 0.9485328143660232,
+      "top_feature_overlap": [
+        "cat_beauty",
+        "cat_shopping",
+        "session_depth_clean",
+        "viewability_clean",
+        "viewability_missing"
+      ]
+    },
+    "unseen_categories": {
+      "domain": {
+        "train_levels": 1061,
+        "temporal_rows_unseen_rate": 0.0187207488299532,
+        "temporal_levels_unseen": 111
+      },
+      "url": {
+        "train_levels": 3432,
+        "temporal_rows_unseen_rate": 0.10358814352574103,
+        "temporal_levels_unseen": 514
+      },
+      "ad_slot": {
+        "train_levels": 2775,
+        "temporal_rows_unseen_rate": 0.1218408736349454,
+        "temporal_levels_unseen": 335
+      },
+      "publisher_properties": {
+        "train_levels": 1123,
+        "temporal_rows_unseen_rate": 0.025897035881435257,
+        "temporal_levels_unseen": 130
+      },
+      "detected_language": {
+        "train_levels": 16,
+        "temporal_rows_unseen_rate": 0.0,
+        "temporal_levels_unseen": 0
+      },
+      "device_type": {
+        "train_levels": 3,
+        "temporal_rows_unseen_rate": 0.00015600624024960998,
+        "temporal_levels_unseen": 1
+      },
+      "device_brand": {
+        "train_levels": 42,
+        "temporal_rows_unseen_rate": 0.0006240249609984399,
+        "temporal_levels_unseen": 4
+      },
+      "device_model": {
+        "train_levels": 585,
+        "temporal_rows_unseen_rate": 0.00795631825273011,
+        "temporal_levels_unseen": 46
+      },
+      "state_code": {
+        "train_levels": 52,
+        "temporal_rows_unseen_rate": 0.0,
+        "temporal_levels_unseen": 0
+      },
+      "city": {
+        "train_levels": 4159,
+        "temporal_rows_unseen_rate": 0.06567862714508581,
+        "temporal_levels_unseen": 367
+      },
+      "postal_code": {
+        "train_levels": 9755,
+        "temporal_rows_unseen_rate": 0.20967238689547582,
+        "temporal_levels_unseen": 1167
+      },
+      "browser_family": {
+        "train_levels": 7,
+        "temporal_rows_unseen_rate": 0.0,
+        "temporal_levels_unseen": 0
+      },
+      "os_family": {
+        "train_levels": 7,
+        "temporal_rows_unseen_rate": 0.0,
+        "temporal_levels_unseen": 0
+      },
+      "auction_type": {
+        "train_levels": 2,
+        "temporal_rows_unseen_rate": 0.0,
+        "temporal_levels_unseen": 0
+      },
+      "any_context_cat_unseen_temporal_rate": 0.39563182527301094
+    }
+  }
+}

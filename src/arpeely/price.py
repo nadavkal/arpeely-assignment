@@ -128,14 +128,17 @@ def replay_profit(frame: pd.DataFrame, p_click: np.ndarray, bid: np.ndarray,
                   revenue_per_click: float) -> dict:
     """Deterministic expected-surplus replay on rows with observed feedback_bid threshold proxy.
 
-    Profit per request (CPM units): win * (1000 * p_click * R_click - bid).
+    Units: ``bid`` and ``feedback_bid`` are CPM (USD per 1,000 impressions); p_click is a
+    probability per won impression; revenue_per_click is USD per click. Per row, expected
+    gross is ``win * p_click * revenue_per_click`` USD and cost is ``win * bid / 1000`` USD.
+    Outputs are USD (or counts) per 1,000 requests.
     """
     y = frame["feedback_bid"].to_numpy(dtype=float)
     won = (np.asarray(bid) >= y).astype(float)
     p = np.asarray(p_click, dtype=float)
     b = np.asarray(bid, dtype=float)
-    gross = won * (1000.0 * p * revenue_per_click)
-    cost = won * b
+    gross = won * p * revenue_per_click
+    cost = won * b / 1000.0
     surplus = gross - cost
     n = max(len(frame), 1)
     return {

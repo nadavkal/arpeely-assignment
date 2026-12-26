@@ -64,10 +64,11 @@ Frozen thresholds applied unchanged (from dev_val). All four beat constant basel
 ## 8. Business evaluation; uncertainty (scenario simulation only)
 
 R=$1.00/click, same 23,513 first-price threshold rows, frozen CTR blend probabilities:
-- global q80 = hierarchical q80: win 0.77, net surplus 46,059.90/1,000 rows, ROI 18.69× gross/cost (gross/cost ratio; cost only on wins).
-- LightGBM q80: win 0.74, net 42,645.17, ROI 15.31×.
-- fixed 1.0: win 0.41, net 22,432.59, ROI 56.18×; fixed 2.0: win 0.61, net 36,689.31, ROI 31.08×.
-- Sensitivity R=$0.50/$2.00 and other policies in `results/protected_profit_simulation.csv`.
+- **Corrected post-remediation** (original `results/protected_profit_simulation.csv` is hash-pinned untouched; deterministic aggregate correction in `results/protected_profit_simulation_corrected.csv` via `scripts/correct_protected_profit.py`; original protected-row replay had a 1000× CPM/USD scaling error):
+- global q80 = hierarchical q80: win 0.77, net surplus $46.06/1,000 rows, ROI 18.69× gross/cost (gross/cost ratio; cost only on wins).
+- LightGBM q80: win 0.74, net $42.65, ROI 15.31×.
+- fixed 1.0: win 0.41, net $22.43, ROI 56.18×; fixed 2.0: win 0.61, net $36.69, ROI 31.08×.
+- Sensitivity R=$0.50/$2.00 and other policies in `results/protected_profit_simulation_corrected.csv`; see `docs/remediation_issue_log.md`.
 - **Limits:** no observed revenue/fees/budgets; feedback_bid proxy/censored; independence of CTR and win-price assumed; row-selection on participation; Shopping probabilities miscalibrated (ECE 0.042–0.067) and Non-Shopping threshold fails; early exposure caveat. Profits are simulated scenarios (evidence class: simulated/assumed), not measured business impact. Directionally positive surplus across policies at R=$1, consistent with dev; magnitude uncertain and requires online validation.
 
 ## 9. Operational evaluation and sustainability
@@ -93,13 +94,13 @@ R=$1.00/click, same 23,513 first-price threshold rows, frozen CTR blend probabil
 - **Scientific verdict: Conditionally accepted.** Frozen finalists valid, load unchanged, beat baseline strongly, discrimination robust under unseen-domain cold start (AP drop ~0.023–0.064, LL +~0.01), overall calibration excellent (<0.01 ECE). Conditions: (i) price methods undercover target on unseen domains (0.74–0.77 vs 0.80) and hierarchical collapses to global — requires cold-start recalibration/conformal or online monitoring; (ii) Shopping segment ECE 0.042–0.067 and Non-Shopping zero-recall at frozen global thresholds require segment-aware calibration/threshold policy; (iii) single split/single day, no nested outer folds; (iv) early v1 full-file aggregate exposure caveat remains.
 - **Business verdict: Conditionally accepted (simulation only).** Positive simulated net surplus at R=$1 under assumptions; no measured profit, no revenue/fees/budgets; requires shadow/online validation with logged propensities and real click value before consequential use.
 - **Risk verdict: Conditional.** Shopping provenance/pre-bid availability unresolved; fairness/segment failure (Non-Shopping misses); early exposure caveat; no legal compliance claim.
-- **Operational verdict: Conditionally accepted.** Serialization/state verified in tests; latency/throughput not benchmarked; VW adapter portability/residual tokenization defects.
+- **Operational verdict: Conditionally accepted.** Serialization/state verified in tests; local dev benchmark added post-remediation (LR CTR ~32.7k rows/s, CatBoost ~20.2k, VW subprocess adapter ~2.65k, LightGBM price ~15.6k, hierarchical price ~109.5k; not a production SLA); VW adapter portability/residual tokenization defects.
 - **Overall: Conditionally accepted** — offline evidence supports a controlled next step (shadow/online validation and segment/cold-start calibration work), not unrestricted deployment. If production criteria demand target coverage ≥0.80 on unseen domains with current artifacts, price track would be **Returned upstream** for cold-start recalibration; eval kept as recorded.
-- **Production validation requirements:** shadow/AB test with logged propensities; online coverage by slot/domain and calibration by segment; Shopping feature provenance audit; segment-specific threshold/cost-sensitive policy; latency/memory benchmark of VW adapter; multi-day/drift monitoring plan. Stages 12–15 intentionally not run per project scope.
+- **Production validation requirements:** shadow/AB test with logged propensities; online coverage by slot/domain and calibration by segment; Shopping feature provenance audit; segment-specific threshold/cost-sensitive policy; production SLA benchmark of VW adapter (local dev benchmark done); multi-day/drift monitoring plan. Stages 12–15 intentionally not run per project scope.
 
 ## 12. Adversarial review
 
-Pending independent `mdlc-reviewer` subagent on this artifact + protected result files + integrity/protocol; reviewer session recorded in `.mdlc` review ledger.
+Passed independent adversarial review (`ses_d4e4775aeffecz7pj38kC54UXX`, recorded in `.mdlc` review ledger; minor items fixed). Post-Stage-11 remediation independently re-reviewed: implementation/compliance review ID 34 PASS and scientific/statistical/economic review ID 35 PASS.
 
 
 ## 13. Post-hoc protected revalidation (user-authorized, 2026-12-26)
@@ -120,3 +121,11 @@ After the original Stage 11 artifacts were locked and hashed, the user explicitl
 - **Q3 no-Shopping ablation:** positive lift on dev (+0.180) and post-hoc protected (+0.234, CI [0.196, 0.266]).
 - **Q4 80% coverage:** unmet on protected (0.7659 hierarchical/global; 0.7398 LightGBM). Dev 222-domain resampling has coverage mean 0.7966, SD 0.0280, 95% range [0.737, 0.845]; protected 0.7659 is at the 14.8th percentile. No honest dev-only recalibration guarantees 0.80 on an unseen-domain sample of this size.
 - **Decision:** stopped protected tuning (`D-005`); these gates require fresh unseen-domain data or acceptance with the documented domain-shift and finite-sample caveats. Original Stage 11 artifacts remain hash-pinned and unchanged.
+
+## 15. Post-Stage-11 remediation (2026-12-26, development-only)
+
+- **Profit unit fix:** `replay_profit` corrected from 1000× CPM/USD error; original protected artifact untouched and hash-pinned (`sha256 7a5e7e19…`); corrected protected aggregates in `results/protected_profit_simulation_corrected.csv` (global/hier $46.06, LightGBM $42.65, fixed 1.0 $22.43, fixed 2.0 $36.69 per 1,000 rows at R=$1). Dev aggregates corrected deterministically from preserved predictions (`scripts/correct_dev_profit.py`).
+- **Development-only audits:** Shopping ablations/provenance, feature selection/collinearity, warm/cold/temporal validation and calibration refit, business thresholds/break-even, pricing support/monotonicity, policy replay selection bias, local production benchmark; details and evidence labels in `docs/remediation_issue_log.md`.
+- **Bonus and MDLC:** bonus ecosystem design expanded (`docs/bonus_ecosystem.md`); missed-error root cause and reusable plugin improvements documented (`docs/mdlc_missed_error_review.md`); reusable business-semantics gate `scripts/verify_business_semantics.py` passes.
+- **Verification:** 19 tests pass; reconciliation passes (23 embedded tables, 4 figures); isolated standalone notebook executes 38 cells with 0 errors; protected artifact hashes 10/10 unchanged; independent remediation reviews PASS (IDs 34/35).
+- **Verdict:** unchanged overall **Conditionally accepted** (offline evidence only); protected Q2 Shopping ECE ≤0.02 and Q4 coverage near 0.80 remain formally unmet for honest dev-selected candidates; not production-ready.

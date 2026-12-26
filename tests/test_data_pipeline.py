@@ -179,7 +179,20 @@ def test_price_quantiles_lightgbm_state_and_profit():
     m = price.quantile_metrics(np.array([1.0, 2.0]), np.array([2.0, 2.0]), 0.8)
     assert m["coverage"] == 1.0
     prof = price.replay_profit(pd.DataFrame({"feedback_bid": [1.0, 3.0]}), np.array([0.1, 0.1]), np.array([2.0, 2.0]), 1.0)
-    assert abs(prof["net_surplus_per_1000"] - 49000.0) < 1e-6
+    assert abs(prof["net_surplus_per_1000"] - 49.0) < 1e-9
+    # Dimensional and theoretical bounds: one guaranteed win at a $2 CPM bid costs $2 per 1,000 requests.
+    one = price.replay_profit(pd.DataFrame({"feedback_bid": [1.0]}), np.array([0.0]), np.array([2.0]), 1.0)
+    assert abs(one["spend_per_1000"] - 2.0) < 1e-9
+    assert abs(one["net_surplus_per_1000"] + 2.0) < 1e-9
+    assert abs(one["gross_revenue_per_1000"]) < 1e-9
+    prof2 = price.replay_profit(pd.DataFrame({"feedback_bid": [1.0, 3.0]}), np.array([0.1, 0.1]), np.array([2.0, 2.0]), 2.0)
+    assert abs(prof2["gross_revenue_per_1000"] - 100.0) < 1e-9
+    assert abs(prof2["spend_per_1000"] - 1.0) < 1e-9
+    assert abs(prof2["net_surplus_per_1000"] - (prof2["gross_revenue_per_1000"] - prof2["spend_per_1000"])) < 1e-9
+    assert 0.0 <= prof2["sim_win_rate"] <= 1.0
+    assert prof2["expected_clicks_per_1000"] <= 1000.0 * prof2["sim_win_rate"]
+    assert prof2["roi"] == pytest.approx(prof2["gross_revenue_per_1000"] / prof2["spend_per_1000"])
+    assert prof2["net_surplus_per_1000"] >= -prof2["spend_per_1000"]
     # LightGBM bundle carries its own category state and can predict unseen categories.
     from arpeely import data as d
     fp = price.fp_threshold_rows(SPLIT[SPLIT["split"] == "dev_train"].head(4000))
@@ -232,7 +245,7 @@ def test_embedded_summary_reconciles_to_sources_and_figures():
     sys.path.insert(0, str(ROOT / "scripts"))
     from check_summary_reconciliation import check
     out = check()
-    assert out["tables"] == 14 and out["figures"] == 3
+    assert out["tables"] == 23 and out["figures"] == 4
 
 
 def test_notebook_embeds_summary_and_standalone_guard():
@@ -249,7 +262,7 @@ def test_notebook_embeds_summary_and_standalone_guard():
     embedded = json.loads(ast.literal_eval(literal))
     on_disk = json.loads((ROOT / "results" / "assignment_summary.json").read_text())
     assert embedded == on_disk
-    assert len(embedded["embedded"]["tables"]) == 14 and len(embedded["embedded"]["figures"]) == 3
+    assert len(embedded["embedded"]["tables"]) == 23 and len(embedded["embedded"]["figures"]) == 4
 
 
 def test_protected_challenger_revalidation_recorded():
@@ -272,6 +285,37 @@ def test_domain_shift_diagnostics_and_unmet_protected_gates():
     p = json.loads((ROOT / "results" / "protected_challenger_metrics.json").read_text())
     assert p["gates"]["ece_shopping_le_0_02"] is False
     assert p["gates"]["q4_coverage_within_1pp"] is False
+
+def test_remediation_audits_and_business_semantics():
+    shop = json.loads((ROOT / "results" / "shopping_feature_audit.json").read_text())
+    assert shop["scope"] == "development_only" and shop["protected_rows_used"] is False
+    prov = shop["provenance_audit"]
+    assert prov["shopping_vs_nonshopping_ctr_temporal"]["ratio"] > 20
+    assert prov["hours_shopping_higher"] == prov["hours_total"] == 24
+    assert prov["domains_mixed"] > 0 and prov["mixed_domain_segment_ctr"]["1"]["mean"] > 10 * prov["mixed_domain_segment_ctr"]["0"]["mean"]
+    groups = pd.read_csv(ROOT / "results" / "feature_group_ablation.csv").set_index("group_dropped")
+    assert groups.loc["shopping_with_interest_count_guard", "delta_ap_vs_combined"] < -0.2
+    # Keeping interest_count lets LR reconstruct the dropped flag via a linear identity.
+    assert groups.loc["shopping_flag_only_collinearity_check", "delta_ap_vs_combined"] > -0.05
+    val = json.loads((ROOT / "results" / "validation_regime_summary.json").read_text())
+    assert val["scope"] == "development_only" and "cold_start" in " ".join(val["regimes"])
+    mono = pd.read_csv(ROOT / "results" / "pricing_quantile_monotonicity.csv")
+    assert mono[mono["method"] == "hierarchical"]["violation_fraction_high_lt_low"].max() == 0
+    assert mono[mono["method"] == "lightgbm"]["violation_fraction_high_lt_low"].max() > 0
+    pol = pd.read_csv(ROOT / "results" / "policy_replay_summary.csv")
+    r1 = pol[pol["revenue_per_click"] == 1.0]
+    assert (r1["breakeven_revenue_per_click"] > 0).all() and (r1["breakeven_revenue_per_click"] < 1).all()
+    diag = json.loads((ROOT / "results" / "policy_replay_diagnostics.json").read_text())
+    assert 0 < diag["selection"]["replay_share_of_temporal_requests"] < 1
+    assert diag["protected_rows_used"] is False
+    bench = pd.read_csv(ROOT / "results" / "production_benchmark.csv")
+    assert (bench["throughput_rows_per_s"] > 0).all() and (bench["median_latency_s"] > 0).all()
+    corr = json.loads((ROOT / "results" / "protected_profit_correction.json").read_text())
+    assert corr["protected_rows_loaded"] is False and corr["corrected_artifact"] == "protected_profit_simulation_corrected.csv"
+    assert (ROOT / "docs" / "bonus_ecosystem.md").exists()
+    assert (ROOT / "docs" / "mdlc_missed_error_review.md").exists()
+    assert json.loads((ROOT / "results" / "business_semantics_check.json").read_text())["status"] == "pass"
+
 
 def test_tracking_and_lr_lineage():
     from arpeely import tracking

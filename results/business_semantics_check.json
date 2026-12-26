@@ -1,0 +1,12 @@
+{
+  "status": "pass",
+  "checks": {
+    "known_answer_oracles": true,
+    "dev_identities_and_bounds": true,
+    "dev_roi_identity": true,
+    "protected_original_pinned_correction_valid": true,
+    "break_even_and_summary_reconciliation": true,
+    "development_audit_scope": true
+  },
+  "protected_rows_loaded": false
+}
