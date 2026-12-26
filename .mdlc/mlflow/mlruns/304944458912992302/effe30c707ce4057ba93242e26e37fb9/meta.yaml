@@ -1,0 +1,14 @@
+artifact_uri: file:///Users/nadav-macbook/repos/arpeely-assignment/.mdlc/mlflow/mlruns/304944458912992302/effe30c707ce4057ba93242e26e37fb9/artifacts
+end_time: 1798276720801
+entry_point_name: ''
+experiment_id: '304944458912992302'
+lifecycle_stage: active
+run_id: effe30c707ce4057ba93242e26e37fb9
+run_name: freeze_finalists_trainval
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1798276720790
+status: 3
+tags: []
+user_id: nadav-macbook

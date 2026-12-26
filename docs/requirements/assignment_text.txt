@@ -1,0 +1,188 @@
+✦
+✦
+✦
+✦
+A ARPEELY
+SENIOR DATA SCIENTIST · HOME ASSIGNMENT
+Arpeely Take-Home
+Assignment.
+Hello and thank you for taking the time to complete the task below.
+The questions are compiled to both pique your interest and help us evaluate your
+strengths in different areas.
+Please complete these questions independently. You may use AI tools, including generative
+AI coding assistants, to help solve the assignment. However, the submitted work should
+reflect your own understanding, and you should be prepared to explain your reasoning,
+code, and decisions. Please do not use outside human review of your final results.
+We'd like to see your code. Please provide it as a single Jupyter notebook that includes both
+final answers and the code.
+In addition, please attach a concise exercise summary that presents your findings,
+methodology, and main recommendations. The summary can be in any clear format; it
+can be a slide deck, or any document.
+01 · BACKGROUND
+Assignment
+Please read sections 2.1, 2.2 (pages 8-11), 3.1 (pages 17-18 excluding 3.1.1) in this RTB manual as a
+concise introduction to the RTB world. Other parts of this manual may be helpful as well but are not
+mandatory (you can ignore the math stuff).
+RTB MANUAL
+https://arxiv.org/pdf/1610.03013
+DATASET · GOOGLE DRIVE
+https://drive.google.com/file/d/1lnSCbMK5YJtp3kGYO
+_
+VIXoggGCyumfRT/view?
+usp=sharing
+02 · THE DATA
+✦
+✦
+✦
+✦
+Dataset
+This dataset is a small subset of user impressions. Each row describes a request/impression of an
+ad to a user, along with user properties and bidding participation info.
+COLUMN DESCRIPTION
+time time of the impression
+user
+_
+id unique identifier of a user (obfuscated)
+domain domain (obfuscated)
+url url (obfuscated)
+ad
+_
+slot ad slot identifier (specific advertisement placement in a webpage)
+(obfuscated)
+country country code (ISO)
+postal
+_
+code postal code
+state
+_
+code state code
+city city
+user
+_
+agent user agent
+cookie
+_
+age
+_
+seconds the time in seconds since the user
+_
+id was created
+user
+_
+history JSON string containing: past
+_
+30d
+_
+impressions, past
+_
+30d
+_
+clicks,
+top_
+categories, and last
+_
+seen
+_
+days_ago.
+detected
+_
+language detected user language
+device
+_
+type the type of device on which the ad will be shown
+device
+_
+brand device brand
+device
+_
+model device model
+screen
+_
+orientation the screen orientation of the device when the ad request is sent
+publisher
+_properties properties of the publisher (obfuscated)
+is
+_
+wifi wifi indicator
+viewability an estimate of the likelihood that this slot will be viewable by the user.
+-1
+indicates that viewability could not be estimated.
+session
+_
+depth total number of impressions served to this user in the browsing session, plus
+1. -1 indicates that session
+_
+depth could not be estimated.
+auction
+_
+type type of the auction
+bidded indicates whether we participated in the auction or not
+bid the bid we placed (in CPM)
+won
+_
+bid indicator whether or not we won the auction
+feedback
+_
+bid in a first price auction: when won, it's the 2nd highest bid in the auction.
+When lost, it's the winning bid. In a second price auction, it's the winning bid
+(in CPM).
+✦
+✦
+✦
+✦
+COLUMN DESCRIPTION
+conversion whether the user clicked or not
+✦
+✦
+✦
+✦
+03 · THE TASK
+Questions
+BONUS · NOT MANDATORY
+It is just a glimpse to some of our challenges.
+Assume there is an entity named Bidder which all it does is bidding, that is, for each request
+(impression) it returns a bid, i.e. float number greater than zero, or ignores the request. The
+number of Bidders can be one or more and each Bidder can have its own pricing and
+bidding strategy. For example, Bidder A can have a fixed pricing method, i.e. returns the
+same bid for each request, whereas Bidder B is more selective - it has a differential pricing
+method and will bid only when certain conditions are satisfied, for example, on previously
+known urls only.
+You have been asked to design a bidding ecosystem for a completely new activity. It is up
+to you to decide what are the strategies for each Bidder, and possible interactions
+between them. Some of the core issues you may want to address are exploration,
+exploitation and/or pricing - but it is not mandatory.
+How would you design such a system that will allow a synergy between different bidders?
+Can you think of components* which are crucial for such an ecosystem?
+*You do not need to elaborate on the implementation of these components, but rather their functionality.
+Please summarize the main characteristics of the dataset. Feel free to add
+visualizations as well.
+01
+Let'
+s say we're interested in predicting the click-through rate to use in our bidding
+logic. What are the most promising features for this task at hand? The expected
+outcome for this question is to code and explain the selection process, and provide
+a final set of features.
+02
+Suppose we want to add new user-level features to the bidding system. Using the
+user
+_
+history column, suggest useful features, then include code that parses
+user
+_
+history and creates at least one of them.
+Note: For convenience in this exercise, user
+_
+history is included directly in the impressions
+table. In a real world setting, historical user-level data is stored separately.
+03
+You
+'
+ve been asked to provide a way where we can guess (pre bid) the bid that will
+allow us to win X% of the time for every given url & ad slot. Given this dataset, how
+would you solve it? Please add a code implementation.
+04
+✦
+✦
+✦
+✦
+Good luck!

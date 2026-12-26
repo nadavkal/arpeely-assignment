@@ -1,0 +1,14 @@
+artifact_uri: file:///Users/nadav-macbook/repos/arpeely-assignment/.mdlc/mlflow/mlruns/883864853580972850/42460d3db19f4931b0813c54867f822a/artifacts
+end_time: 1798274828026
+entry_point_name: ''
+experiment_id: '883864853580972850'
+lifecycle_stage: active
+run_id: 42460d3db19f4931b0813c54867f822a
+run_name: feature_trial__context_only__alpha0.1
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1798274828019
+status: 3
+tags: []
+user_id: nadav-macbook

@@ -1,0 +1,9 @@
+artifact_location: file:///Users/nadav-macbook/repos/arpeely-assignment/.mdlc/mlflow/mlruns/430858527421533512
+creation_time: 1798275753268
+effective_trace_archival_retention: null
+experiment_id: '430858527421533512'
+last_update_time: 1798275753268
+lifecycle_stage: active
+name: arpeely-price-profit
+trace_location: null
+workspace: default

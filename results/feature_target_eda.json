@@ -1,0 +1,295 @@
+{
+  "n_train_requests": 137379,
+  "n_train_wins": 24708,
+  "train_ctr": 0.08863525983487129,
+  "numeric_univariate_wins": {
+    "hist_impressions": {
+      "pearson": -0.04727798537851688,
+      "univariate_auc": 0.4851752793604792,
+      "missing_rate_wins": 0.0
+    },
+    "hist_clicks": {
+      "pearson": -0.001982861002430727,
+      "univariate_auc": 0.49774950207261887,
+      "missing_rate_wins": 0.0
+    },
+    "hist_ctr_raw": {
+      "pearson": 0.011470311231568601,
+      "univariate_auc": 0.5085271914381229,
+      "missing_rate_wins": 0.0
+    },
+    "hist_ctr_smooth": {
+      "pearson": 0.010660454698637616,
+      "univariate_auc": 0.5146100572611418,
+      "missing_rate_wins": 0.0
+    },
+    "last_seen_days_ago": {
+      "pearson": -0.0010815839223808725,
+      "univariate_auc": 0.4988771844016415,
+      "missing_rate_wins": 0.0
+    },
+    "interest_count": {
+      "pearson": -0.008999517331612002,
+      "univariate_auc": 0.49186628373607555,
+      "missing_rate_wins": 0.0
+    },
+    "cookie_age_seconds": {
+      "pearson": 0.015328012436377884,
+      "univariate_auc": 0.5170675737441504,
+      "missing_rate_wins": 0.0
+    },
+    "viewability_clean": {
+      "pearson": 0.1281612464753532,
+      "univariate_auc": 0.5965632552550695,
+      "missing_rate_wins": 0.05564999190545572
+    },
+    "session_depth_clean": {
+      "pearson": -0.10244983220530317,
+      "univariate_auc": 0.4067648141598031,
+      "missing_rate_wins": 0.635785980249312
+    },
+    "is_wifi": {
+      "pearson": -0.028684653646991933,
+      "univariate_auc": 0.48731778656222663,
+      "missing_rate_wins": 0.0
+    },
+    "hour_sin": {
+      "pearson": 0.01875516589132094,
+      "univariate_auc": 0.5209364623978139,
+      "missing_rate_wins": 0.0
+    },
+    "hour_cos": {
+      "pearson": 0.0015777191087918262,
+      "univariate_auc": 0.4996237307465038,
+      "missing_rate_wins": 0.0
+    }
+  },
+  "categorical_ctr": {
+    "cat_shopping": {
+      "0": {
+        "wins": 20937,
+        "clicks": 227,
+        "ctr": 0.010842049959402016
+      },
+      "1": {
+        "wins": 3771,
+        "clicks": 1963,
+        "ctr": 0.5205515778308141
+      }
+    },
+    "device_type": {
+      "HIGHEND_PHONE": {
+        "wins": 12210,
+        "clicks": 1313,
+        "ctr": 0.10753480753480754
+      },
+      "PERSONAL_COMPUTER": {
+        "wins": 11840,
+        "clicks": 792,
+        "ctr": 0.06689189189189189
+      },
+      "TABLET": {
+        "wins": 658,
+        "clicks": 85,
+        "ctr": 0.12917933130699089
+      }
+    },
+    "auction_type": {
+      "FIRST_PRICE": {
+        "wins": 20510,
+        "clicks": 1722,
+        "ctr": 0.08395904436860069
+      },
+      "SECOND_PRICE": {
+        "wins": 4198,
+        "clicks": 468,
+        "ctr": 0.11148165793234874
+      }
+    },
+    "detected_language": {
+      "en": {
+        "wins": 24549,
+        "clicks": 2167,
+        "ctr": 0.08827243472239195
+      },
+      "es": {
+        "wins": 100,
+        "clicks": 18,
+        "ctr": 0.18
+      },
+      "MISSING": {
+        "wins": 25,
+        "clicks": 2,
+        "ctr": 0.08
+      },
+      "ja": {
+        "wins": 8,
+        "clicks": 1,
+        "ctr": 0.125
+      },
+      "ko": {
+        "wins": 6,
+        "clicks": 2,
+        "ctr": 0.3333333333333333
+      },
+      "id": {
+        "wins": 4,
+        "clicks": 0,
+        "ctr": 0.0
+      },
+      "fr": {
+        "wins": 3,
+        "clicks": 0,
+        "ctr": 0.0
+      },
+      "pt": {
+        "wins": 3,
+        "clicks": 0,
+        "ctr": 0.0
+      },
+      "da": {
+        "wins": 2,
+        "clicks": 0,
+        "ctr": 0.0
+      },
+      "zh_CN": {
+        "wins": 2,
+        "clicks": 0,
+        "ctr": 0.0
+      },
+      "hr": {
+        "wins": 1,
+        "clicks": 0,
+        "ctr": 0.0
+      },
+      "it": {
+        "wins": 1,
+        "clicks": 0,
+        "ctr": 0.0
+      },
+      "nl": {
+        "wins": 1,
+        "clicks": 0,
+        "ctr": 0.0
+      },
+      "no": {
+        "wins": 1,
+        "clicks": 0,
+        "ctr": 0.0
+      },
+      "sk": {
+        "wins": 1,
+        "clicks": 0,
+        "ctr": 0.0
+      }
+    },
+    "browser_family": {
+      "chrome": {
+        "wins": 12989,
+        "clicks": 1200,
+        "ctr": 0.09238586496266071
+      },
+      "safari": {
+        "wins": 3852,
+        "clicks": 357,
+        "ctr": 0.0926791277258567
+      },
+      "other": {
+        "wins": 3660,
+        "clicks": 371,
+        "ctr": 0.10136612021857923
+      },
+      "edge": {
+        "wins": 3014,
+        "clicks": 203,
+        "ctr": 0.06735235567352356
+      },
+      "firefox": {
+        "wins": 994,
+        "clicks": 55,
+        "ctr": 0.05533199195171026
+      },
+      "ie": {
+        "wins": 170,
+        "clicks": 0,
+        "ctr": 0.0
+      },
+      "opera": {
+        "wins": 29,
+        "clicks": 4,
+        "ctr": 0.13793103448275862
+      }
+    },
+    "os_family": {
+      "windows": {
+        "wins": 9195,
+        "clicks": 583,
+        "ctr": 0.06340402392604677
+      },
+      "ios": {
+        "wins": 6860,
+        "clicks": 634,
+        "ctr": 0.09241982507288629
+      },
+      "android": {
+        "wins": 6006,
+        "clicks": 763,
+        "ctr": 0.12703962703962704
+      },
+      "macos": {
+        "wins": 2426,
+        "clicks": 198,
+        "ctr": 0.08161582852431987
+      },
+      "chromeos": {
+        "wins": 143,
+        "clicks": 9,
+        "ctr": 0.06293706293706294
+      },
+      "linux": {
+        "wins": 71,
+        "clicks": 2,
+        "ctr": 0.028169014084507043
+      },
+      "other": {
+        "wins": 7,
+        "clicks": 1,
+        "ctr": 0.14285714285714285
+      }
+    }
+  },
+  "missingness_signal": {
+    "device_brand": {
+      "ctr_missing": 0.0669198312236287,
+      "ctr_present": 0.10864831233473324,
+      "missing_rate": 0.4796017484215639
+    },
+    "device_model": {
+      "ctr_missing": 0.06699291258859265,
+      "ctr_present": 0.10858742999377723,
+      "missing_rate": 0.47968269386433543
+    },
+    "postal_code": {
+      "ctr_missing": 0.09383318544809229,
+      "ctr_present": 0.08747524752475247,
+      "missing_rate": 0.1824510280071232
+    },
+    "city": {
+      "ctr_missing": 0.07065217391304347,
+      "ctr_present": 0.08947635993899339,
+      "missing_rate": 0.044681884409907724
+    },
+    "state_code": {
+      "ctr_missing": 0.057034220532319393,
+      "ctr_present": 0.08967766210961997,
+      "missing_rate": 0.03193297717338514
+    }
+  },
+  "_meta": {
+    "scope": "dev_train wins only (n=24708); protected_test target never profiled",
+    "producer": "agent:stage07-producer",
+    "version": "v2",
+    "raw_sha256": "7a435eaebbc957385e0bc2b9f0198f7215cfb3c837098bb313b5ea05e408c43c",
+    "timestamp": "2026-12-26"
+  }
+}

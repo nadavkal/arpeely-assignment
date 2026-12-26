@@ -1,0 +1,64 @@
+{
+  "alpha": 30.0,
+  "patience": 3,
+  "baseline_val_log_loss": 0.15573298079977163,
+  "baseline_val_ap": 0.6634966149398523,
+  "best_removed_checkpoint_val_log_loss": 0.153839529205778,
+  "final_val_log_loss": 0.153839529205778,
+  "final_val_ap": 0.6753579435372064,
+  "final_n_num": 18,
+  "final_n_cat": 8,
+  "removed_groups": [
+    "hour",
+    "other_interests",
+    "geo_text",
+    "device",
+    "hist_ctr",
+    "recency_breadth"
+  ],
+  "recovery": [
+    {
+      "group": "hour",
+      "val_log_loss_readd": 0.1546484707855405,
+      "val_ap_readd": 0.6755599127657526,
+      "retained_val_log_loss_before": 0.153839529205778,
+      "reintroduced": false
+    },
+    {
+      "group": "other_interests",
+      "val_log_loss_readd": 0.15445938766347148,
+      "val_ap_readd": 0.6765329177361168,
+      "retained_val_log_loss_before": 0.153839529205778,
+      "reintroduced": false
+    },
+    {
+      "group": "geo_text",
+      "val_log_loss_readd": 0.15421135513015702,
+      "val_ap_readd": 0.6666774032039254,
+      "retained_val_log_loss_before": 0.153839529205778,
+      "reintroduced": false
+    },
+    {
+      "group": "device",
+      "val_log_loss_readd": 0.15408426806132897,
+      "val_ap_readd": 0.6705099595378732,
+      "retained_val_log_loss_before": 0.153839529205778,
+      "reintroduced": false
+    },
+    {
+      "group": "hist_ctr",
+      "val_log_loss_readd": 0.15399068902193672,
+      "val_ap_readd": 0.671798117961529,
+      "retained_val_log_loss_before": 0.153839529205778,
+      "reintroduced": false
+    },
+    {
+      "group": "recency_breadth",
+      "val_log_loss_readd": 0.15385032789123426,
+      "val_ap_readd": 0.6751938746701229,
+      "retained_val_log_loss_before": 0.153839529205778,
+      "reintroduced": false
+    }
+  ],
+  "n_steps": 15
+}

@@ -1,0 +1,9 @@
+artifact_location: file:///Users/nadav-macbook/repos/arpeely-assignment/.mdlc/mlflow/mlruns/883864853580972850
+creation_time: 1798274823994
+effective_trace_archival_retention: null
+experiment_id: '883864853580972850'
+last_update_time: 1798274823994
+lifecycle_stage: active
+name: arpeely-ctr
+trace_location: null
+workspace: default

@@ -1,0 +1,292 @@
+{
+  "scope": "development_only",
+  "protected_rows_used": false,
+  "ctr": {
+    "scope": "development_only",
+    "protected_rows_used": false,
+    "calibrator": {
+      "method": "per_segment_isotonic_recency_weighted",
+      "fit_split": "dev_val",
+      "half_life_hours": 4.0,
+      "rank_nudge_eps": 0.0001,
+      "segment_models": {
+        "0": {
+          "n_fit": 4877,
+          "positives_fit": 60,
+          "x_thresholds": [
+            0.00012625727605579062,
+            0.0008891923888686852,
+            0.0008894953819109013,
+            0.003092397968250911,
+            0.003093128656033445,
+            0.004022204675566306,
+            0.00402679304874529,
+            0.009604958878415167,
+            0.009605968735979053,
+            0.011629457166469369,
+            0.011632785547674496,
+            0.019718784626312172,
+            0.019718965452952965,
+            0.023603237593833613,
+            0.0236251872769955,
+            0.028573741965046556,
+            0.02858092248835974,
+            0.05421043545382593,
+            0.054989159141522595,
+            0.07538730090630327
+          ],
+          "y_thresholds": [
+            0.0,
+            0.0,
+            0.0007092879709198706,
+            0.0007092879709198706,
+            0.002686200999750337,
+            0.002686200999750337,
+            0.006248528965149225,
+            0.006248528965149225,
+            0.00877216070215269,
+            0.00877216070215269,
+            0.020153214469052157,
+            0.020153214469052157,
+            0.0307633684882184,
+            0.0307633684882184,
+            0.04646403363317654,
+            0.04646403363317654,
+            0.05883813162213074,
+            0.05883813162213074,
+            0.1832659679085088,
+            0.1832659679085088
+          ]
+        },
+        "1": {
+          "n_fit": 933,
+          "positives_fit": 514,
+          "x_thresholds": [
+            0.008351197358228628,
+            0.02556340051392441,
+            0.0377165263628305,
+            0.10780674441642332,
+            0.11081923992656158,
+            0.3345774174051733,
+            0.33678278888048163,
+            0.4294628109476181,
+            0.4296206080746626,
+            0.4481020844826948,
+            0.448216214238282,
+            0.5070395685819098,
+            0.507207113087023,
+            0.5720615080281128,
+            0.5735209722549257,
+            0.6172636246646201,
+            0.6172753005570236,
+            0.627734680521128,
+            0.6279694836752666,
+            0.6977855232890209,
+            0.6985836621384991,
+            0.7073383591187204,
+            0.7088124801833268,
+            0.7192433495565377,
+            0.7205934379191504,
+            0.8188193026581292,
+            0.8223004334587909,
+            0.8955875017423138
+          ],
+          "y_thresholds": [
+            0.0,
+            0.0,
+            0.06792975999359091,
+            0.06792975999359091,
+            0.3536119491813902,
+            0.3536119491813902,
+            0.4282095283999234,
+            0.4282095283999234,
+            0.46641260799473605,
+            0.46641260799473605,
+            0.5198087094860602,
+            0.5198087094860602,
+            0.5512082900580377,
+            0.5512082900580377,
+            0.5787621561879807,
+            0.5787621561879807,
+            0.7104797858714621,
+            0.7104797858714621,
+            0.7299175477277123,
+            0.7299175477277123,
+            0.7626080762530676,
+            0.7626080762530676,
+            0.7733558974260999,
+            0.7733558974260999,
+            0.8531539565013418,
+            0.8531539565013418,
+            1.0,
+            1.0
+          ]
+        }
+      }
+    },
+    "raw_blend_temporal": {
+      "temporal_ap": 0.7247490069143813,
+      "temporal_roc_auc": 0.9504874833484553,
+      "temporal_log_loss": 0.13930469854178892,
+      "temporal_ece": 0.010548848477079141,
+      "temporal_ece_shopping": 0.05866440844545,
+      "temporal_ece_nonshopping": 0.0047923205749514945
+    },
+    "calibrated_blend_temporal": {
+      "temporal_ap": 0.7247490945904821,
+      "temporal_roc_auc": 0.9504946980558384,
+      "temporal_log_loss": 0.1378693199360883,
+      "temporal_ece": 0.006337164364590671,
+      "temporal_ece_shopping": 0.019890636927841394,
+      "temporal_ece_nonshopping": 0.005724053264107316
+    },
+    "thresholds": {
+      "selection_split": "dev_val",
+      "shopping_global_f1": 0.33503123770388266,
+      "nonshopping_segment_f1": 0.046466874814493894,
+      "policy": "Shopping uses global max-F1 threshold; Non-Shopping uses its segment max-F1 threshold"
+    },
+    "segment_policy_temporal": {
+      "overall": {
+        "precision": 0.4593698175787728,
+        "recall": 0.9295302013422819,
+        "f1": 0.6148723640399556,
+        "tp": 554,
+        "fp": 652,
+        "fn": 42,
+        "tn": 5162
+      },
+      "shopping": {
+        "precision": 0.5764705882352941,
+        "recall": 0.9981481481481481,
+        "f1": 0.7308474576271187,
+        "tp": 539,
+        "fp": 396,
+        "fn": 1,
+        "tn": 35,
+        "threshold": 0.33503123770388266
+      },
+      "nonshopping": {
+        "precision": 0.055350553505535055,
+        "recall": 0.26785714285714285,
+        "f1": 0.09174311926605505,
+        "tp": 15,
+        "fp": 256,
+        "fn": 41,
+        "tn": 5127,
+        "threshold": 0.046466874814493894
+      }
+    },
+    "paired_bootstrap_blend_minus_lr_temporal": {
+      "ap_a": 0.7247490069143813,
+      "ap_b": 0.7042577563940461,
+      "diff_point": 0.02049125052033518,
+      "diff_mean": 0.020716036109809183,
+      "ci_lo": 0.006508528002082068,
+      "ci_hi": 0.03851792636514447,
+      "n_boot": 300
+    }
+  },
+  "q3_no_shopping_ablation": {
+    "scope": "development_only",
+    "protected_rows_used": false,
+    "comparison": "LR alpha=5 context_only (no user history/interests) vs minus_shopping (adds user history + non-Shopping interest features, Shopping removed)",
+    "models": {
+      "context_only": {
+        "val_log_loss": 0.2966350635464064,
+        "val_ap": 0.2390556424935296,
+        "temporal_ap": 0.23501085125993523,
+        "temporal_roc_auc": 0.7282750731282741,
+        "temporal_log_loss": 0.28231079850507923
+      },
+      "minus_shopping": {
+        "val_log_loss": 0.24548572159006166,
+        "val_ap": 0.45725719851886004,
+        "temporal_ap": 0.4150579051578538,
+        "temporal_roc_auc": 0.8334121179379558,
+        "temporal_log_loss": 0.23873237987763524
+      }
+    },
+    "paired_bootstrap_minus_shopping_minus_context_only_temporal_ap": {
+      "ap_a": 0.4150579051578538,
+      "ap_b": 0.23501085125993523,
+      "diff_point": 0.18004705389791856,
+      "diff_mean": 0.1804679209839182,
+      "ci_lo": 0.14439957097071984,
+      "ci_hi": 0.21623690128242304,
+      "n_boot": 300
+    }
+  },
+  "q4_price": {
+    "scope": "development_only",
+    "protected_rows_used": false,
+    "q": 0.8,
+    "selection_rule": "min val pinball_loss among configs with |val coverage - q| <= 0.02",
+    "selected": {
+      "min_support": 5,
+      "k": 5.0,
+      "val": {
+        "coverage": 0.7818611648398882,
+        "coverage_gap": -0.018138835160111833,
+        "pinball_loss": 1.4530226714262946
+      },
+      "temporal": {
+        "n": 14744,
+        "q": 0.8,
+        "coverage": 0.8008003255561584,
+        "coverage_gap": 0.0008003255561583877,
+        "pinball_loss": 1.4560032954255708,
+        "mean_bid": 5.316160950442416,
+        "median_bid": 2.7684553111814543
+      },
+      "per_slot_temporal": {
+        "n_supported_slots": 133,
+        "supported_coverage": 0.796746776084408,
+        "supported_per_slot_abs_gap_mean": 0.08220148290862794,
+        "supported_slots_within_0_05": 52,
+        "sparse_rows": 7920,
+        "sparse_coverage": 0.8042929292929293
+      }
+    },
+    "baseline_hard_hierarchy_min_support20_temporal": {
+      "n": 14744,
+      "q": 0.8,
+      "coverage": 0.8001220835594139,
+      "coverage_gap": 0.00012208355941389915,
+      "pinball_loss": 1.5939919967444385,
+      "mean_bid": 4.749555073250136,
+      "median_bid": 2.78
+    },
+    "inner_dev_unseen_domain_5seed": {
+      "global_q80": {
+        "coverage_mean": 0.7970578489512048,
+        "coverage_min": 0.7349663196570728,
+        "coverage_max": 0.8562483106586178,
+        "pinball_mean": 1.6538050410710585
+      },
+      "lightgbm_conformal_q80": {
+        "coverage_mean": 0.8046235873525852,
+        "coverage_min": 0.722106552357624,
+        "coverage_max": 0.8901252365077935,
+        "pinball_mean": 1.5173092687773737
+      },
+      "lightgbm_q80": {
+        "coverage_mean": 0.8088362194413643,
+        "coverage_min": 0.729454990814452,
+        "coverage_max": 0.851428056581674,
+        "pinball_mean": 1.5001100224024284
+      }
+    },
+    "grid_size": 18
+  },
+  "penalized_composite_dev_temporal": 0.6122214184440146,
+  "hard_gates_dev_temporal": {
+    "ctr_ap_ge_0_70": true,
+    "ctr_paired_ci_lower_gt_0": true,
+    "ece_overall_le_0_01": true,
+    "ece_shopping_le_0_02": true,
+    "nonshopping_recall_gt_0": true,
+    "q3_ablation_positive_lift": true,
+    "q4_pooled_coverage_near_0_80": true
+  }
+}

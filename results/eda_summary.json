@@ -1,0 +1,480 @@
+{
+  "split_meta": {
+    "seed": 42,
+    "protected_domain_frac": 0.2,
+    "time_fracs": [
+      0.7,
+      0.15,
+      0.15
+    ],
+    "n_domains_total": 8636,
+    "n_domains_protected": 1727,
+    "n_rows": 249232,
+    "split_counts": {
+      "dev_train": 137379,
+      "protected_test": 52976,
+      "dev_temporal": 29439,
+      "dev_val": 29438
+    },
+    "split_time_ranges": {
+      "dev_train": [
+        "2021-02-01 00:00:00.122461+00:00",
+        "2021-02-01 17:55:30.898277+00:00"
+      ],
+      "protected_test": [
+        "2021-02-01 00:00:02.197979+00:00",
+        "2021-02-01 23:59:59.927888+00:00"
+      ],
+      "dev_val": [
+        "2021-02-01 17:55:30.927178+00:00",
+        "2021-02-01 20:44:51.752311+00:00"
+      ],
+      "dev_temporal": [
+        "2021-02-01 20:44:51.954748+00:00",
+        "2021-02-01 23:59:59.756513+00:00"
+      ]
+    },
+    "protected_test_path": "data/processed/protected_test.csv",
+    "protected_test_sha256": "6429b189326835f7509b0b7153af21692d86ebff5112110749619c0a1bbbc96e"
+  },
+  "raw_profile": {
+    "rows": 249232,
+    "columns": 27,
+    "raw_columns": 27,
+    "time_min": "2021-02-01 00:00:00.122461+00:00",
+    "time_max": "2021-02-01 23:59:59.927888+00:00",
+    "unique_user_id": 249232,
+    "constant_columns": [
+      "country",
+      "screen_orientation"
+    ],
+    "missing_rate_full_schema_non_outcome": {},
+    "outcome_columns_excluded_from_full_profile": [
+      "bidded",
+      "bid",
+      "won_bid",
+      "feedback_bid",
+      "conversion"
+    ]
+  },
+  "funnel_dev": {
+    "requests": 196256,
+    "bidded": 98836,
+    "participation_rate": 0.5036075330180988,
+    "wins": 36928,
+    "win_rate_given_bidded": 0.3736290420494557,
+    "clicks": 3360,
+    "ctr_given_win": 0.09098786828422877,
+    "wins_share_all_requests": 0.18816240013044186,
+    "structural_missing": {
+      "bidded_0_feedback_missing": 1.0,
+      "bidded_0_conversion_missing": 1.0,
+      "lost_bid_conversion_zero_rate": 1.0
+    },
+    "by_auction": {
+      "FIRST_PRICE": {
+        "requests": 178562,
+        "bidded": 91358,
+        "wins": 30082,
+        "win_rate": 0.3292760349394689,
+        "clicks": 2572,
+        "ctr_given_win": 0.08549963433282362
+      },
+      "SECOND_PRICE": {
+        "requests": 17694,
+        "bidded": 7478,
+        "wins": 6846,
+        "win_rate": 0.9154854239101364,
+        "clicks": 788,
+        "ctr_given_win": 0.11510371019573473
+      }
+    }
+  },
+  "numeric_summary_dev": {
+    "bid": {
+      "count": 98836,
+      "mean": 4.3856839969747865,
+      "std": 22.500462621723024,
+      "min": 0.06,
+      "p25": 0.30655600000000005,
+      "median": 0.7304035,
+      "p75": 1.7892,
+      "p95": 10.916653499999999,
+      "max": 700.0
+    },
+    "feedback_bid": {
+      "count": 98834,
+      "mean": 4.902482338486756,
+      "std": 26.725234867422508,
+      "min": 0.01,
+      "p25": 0.48,
+      "median": 1.39,
+      "p75": 3.21,
+      "p95": 15.0,
+      "max": 1243.75
+    },
+    "viewability": {
+      "count": 196256,
+      "mean": 56.44558128159139,
+      "std": 32.644950787895056,
+      "min": -1.0,
+      "p25": 31.0,
+      "median": 66.0,
+      "p75": 84.0,
+      "p95": 96.0,
+      "max": 100.0
+    },
+    "session_depth": {
+      "count": 196256,
+      "mean": 10.639939670634273,
+      "std": 39.64926732440956,
+      "min": -1.0,
+      "p25": -1.0,
+      "median": -1.0,
+      "p75": 1.0,
+      "p95": 61.0,
+      "max": 303.0
+    },
+    "cookie_age_seconds": {
+      "count": 196256,
+      "mean": 8891181.774824718,
+      "std": 14350612.221548896,
+      "min": 0.0,
+      "p25": 0.0,
+      "median": 259200.0,
+      "p75": 12960000.0,
+      "p95": 44064000.0,
+      "max": 62208000.0
+    }
+  },
+  "user_history_summary_dev": {
+    "past_30d_impressions": {
+      "min": 1.0,
+      "median": 42.0,
+      "mean": 50.20722933311593,
+      "p95": 114.0,
+      "max": 380.0
+    },
+    "past_30d_clicks": {
+      "min": 0.0,
+      "median": 1.0,
+      "mean": 1.8809463150171204,
+      "p95": 7.0,
+      "max": 10.0
+    },
+    "last_seen_days_ago": {
+      "min": 0.0,
+      "median": 15.0,
+      "mean": 15.00800485080711,
+      "p95": 29.0,
+      "max": 30.0
+    },
+    "interest_count": {
+      "min": 1.0,
+      "median": 2.0,
+      "mean": 1.8989432170226643,
+      "p95": 3.0,
+      "max": 3.0
+    }
+  },
+  "cookie_age_zero_rate_dev": 0.4622380971791945,
+  "category_prevalence_dev": {
+    "shopping": 0.16295043208870047,
+    "travel": 0.159735243763248,
+    "gaming": 0.15897093592043046,
+    "auto": 0.15828815424751344,
+    "sports": 0.1573404125224197,
+    "food": 0.15723850481004403,
+    "entertainment": 0.1574321294635578,
+    "beauty": 0.15778371107125388,
+    "health": 0.1571518832545247,
+    "news": 0.1574932740909832,
+    "education": 0.15720793249633133,
+    "finance": 0.15735060329365727
+  },
+  "missingness_dev": {
+    "session_depth_clean": 0.581740176096527,
+    "feedback_bid": 0.49640265775313874,
+    "conversion": 0.4963924669819012,
+    "bid": 0.4963924669819012,
+    "won_bid": 0.4963924669819012,
+    "viewability_clean": 0.06458910810370129
+  },
+  "concentration_dev": {
+    "user_id": {
+      "distinct": 196256,
+      "singleton_share_values": 1.0,
+      "top10_row_share": 5.09538561878363e-05,
+      "max_rows": 1
+    },
+    "domain": {
+      "distinct": 6909,
+      "singleton_share_values": 0.47850629613547546,
+      "top10_row_share": 0.2850256807435187,
+      "max_rows": 13111
+    },
+    "url": {
+      "distinct": 34851,
+      "singleton_share_values": 0.7272675102579553,
+      "top10_row_share": 0.1684840208706995,
+      "max_rows": 13108
+    },
+    "ad_slot": {
+      "distinct": 26835,
+      "singleton_share_values": 0.687013228991988,
+      "top10_row_share": 0.10556110386434045,
+      "max_rows": 4675
+    },
+    "publisher_properties": {
+      "distinct": 5621,
+      "singleton_share_values": 0.5112969222558263,
+      "top10_row_share": 0.324698353171368,
+      "max_rows": 15015
+    },
+    "user_agent": {
+      "distinct": 17814,
+      "singleton_share_values": 0.6491523520826317,
+      "top10_row_share": 0.3681925648133051,
+      "max_rows": 29779
+    },
+    "url_ad_slot_pair": {
+      "distinct": 56177,
+      "singleton_share": 0.7786104633568899,
+      "pairs_with_20plus_requests": 1318
+    },
+    "click_share_top10_domains": 0.3080357142857143
+  },
+  "entity_weighting_dev": {
+    "n_domains_with_wins": 1261,
+    "record_weighted_ctr": 0.09098786828422877,
+    "entity_weighted_ctr_mean": 0.09772099536672368,
+    "entity_weighted_ctr_median": 0.0,
+    "entity_weighted_ctr_p90": 0.30952380952380953,
+    "effective_domains_request_weighted": 53.83947726389966,
+    "effective_domains_click_weighted": 62.25516146109052,
+    "click_share_top10_domains": 0.3080357142857143,
+    "click_share_top1_domain": 0.07172619047619047,
+    "domains_with_single_win_share": 0.31800158604282314
+  },
+  "first_price_feedback_profile_dev": {
+    "n": 91356,
+    "mean": 3.5409753053986606,
+    "min": 0.01,
+    "p25": 0.45,
+    "median": 1.28,
+    "p75": 2.8,
+    "p95": 7.9925,
+    "max": 1243.75
+  },
+  "shopping_diagnostic_dev": {
+    "wins_segments": {
+      "shopping_present": {
+        "wins": 5675,
+        "clicks": 3017,
+        "ctr": 0.5316299559471366
+      },
+      "shopping_absent": {
+        "wins": 31253,
+        "clicks": 343,
+        "ctr": 0.010974946405145106
+      }
+    },
+    "request_presence_rate": 0.16295043208870047,
+    "participation_rate_present": 0.332801751094434,
+    "participation_rate_absent": 0.5368587012101586,
+    "win_rate_given_bidded_present": 0.5332143192708823,
+    "win_rate_given_bidded_absent": 0.35437052827321897,
+    "click_share_from_shopping": 0.8979166666666667
+  },
+  "hourly_ctr_dev": {
+    "0": {
+      "wins": 2444,
+      "clicks": 207,
+      "ctr": 0.08469721767594109
+    },
+    "1": {
+      "wins": 2677,
+      "clicks": 235,
+      "ctr": 0.08778483376914456
+    },
+    "2": {
+      "wins": 2809,
+      "clicks": 232,
+      "ctr": 0.08259166963332147
+    },
+    "3": {
+      "wins": 2119,
+      "clicks": 200,
+      "ctr": 0.09438414346389806
+    },
+    "4": {
+      "wins": 1749,
+      "clicks": 183,
+      "ctr": 0.10463121783876501
+    },
+    "5": {
+      "wins": 881,
+      "clicks": 94,
+      "ctr": 0.10669693530079455
+    },
+    "6": {
+      "wins": 632,
+      "clicks": 67,
+      "ctr": 0.1060126582278481
+    },
+    "7": {
+      "wins": 433,
+      "clicks": 39,
+      "ctr": 0.09006928406466513
+    },
+    "8": {
+      "wins": 299,
+      "clicks": 33,
+      "ctr": 0.11036789297658862
+    },
+    "9": {
+      "wins": 281,
+      "clicks": 17,
+      "ctr": 0.060498220640569395
+    },
+    "10": {
+      "wins": 348,
+      "clicks": 36,
+      "ctr": 0.10344827586206896
+    },
+    "11": {
+      "wins": 554,
+      "clicks": 59,
+      "ctr": 0.10649819494584838
+    },
+    "12": {
+      "wins": 825,
+      "clicks": 66,
+      "ctr": 0.08
+    },
+    "13": {
+      "wins": 1241,
+      "clicks": 116,
+      "ctr": 0.09347300564061241
+    },
+    "14": {
+      "wins": 1570,
+      "clicks": 122,
+      "ctr": 0.07770700636942675
+    },
+    "15": {
+      "wins": 1795,
+      "clicks": 142,
+      "ctr": 0.07910863509749304
+    },
+    "16": {
+      "wins": 1924,
+      "clicks": 180,
+      "ctr": 0.09355509355509356
+    },
+    "17": {
+      "wins": 2283,
+      "clicks": 177,
+      "ctr": 0.07752956636005257
+    },
+    "18": {
+      "wins": 2065,
+      "clicks": 194,
+      "ctr": 0.09394673123486683
+    },
+    "19": {
+      "wins": 2043,
+      "clicks": 227,
+      "ctr": 0.1111111111111111
+    },
+    "20": {
+      "wins": 2071,
+      "clicks": 183,
+      "ctr": 0.08836310960888459
+    },
+    "21": {
+      "wins": 2057,
+      "clicks": 184,
+      "ctr": 0.08945065629557608
+    },
+    "22": {
+      "wins": 1845,
+      "clicks": 180,
+      "ctr": 0.0975609756097561
+    },
+    "23": {
+      "wins": 1983,
+      "clicks": 187,
+      "ctr": 0.09430156328794756
+    }
+  },
+  "shopping_ctr_consistency_hours": {
+    "hours_shopping_higher": 24,
+    "hours_total": 24
+  },
+  "device_ctr_dev": {
+    "GAME_CONSOLE": {
+      "wins": 1,
+      "ctr": 0.0
+    },
+    "HIGHEND_PHONE": {
+      "wins": 16587,
+      "ctr": 0.11038765298125038
+    },
+    "PERSONAL_COMPUTER": {
+      "wins": 19451,
+      "ctr": 0.07274690247288057
+    },
+    "TABLET": {
+      "wins": 889,
+      "ctr": 0.12823397075365578
+    }
+  },
+  "shopping_by_device_dev": {
+    "GAME_CONSOLE": {
+      "shopping_wins": 0,
+      "shopping_ctr": null,
+      "nonshopping_ctr": 0.0
+    },
+    "HIGHEND_PHONE": {
+      "shopping_wins": 2816,
+      "shopping_ctr": 0.5884232954545454,
+      "nonshopping_ctr": 0.012635247984895796
+    },
+    "PERSONAL_COMPUTER": {
+      "shopping_wins": 2689,
+      "shopping_ctr": 0.46671625139457046,
+      "nonshopping_ctr": 0.00954540031022551
+    },
+    "TABLET": {
+      "shopping_wins": 170,
+      "shopping_ctr": 0.6176470588235294,
+      "nonshopping_ctr": 0.012517385257301807
+    }
+  },
+  "shopping_by_auction_dev": {
+    "FIRST_PRICE": {
+      "shopping_wins": 4482,
+      "shopping_ctr": 0.5160642570281124,
+      "nonshopping_ctr": 0.0101171875
+    },
+    "SECOND_PRICE": {
+      "shopping_wins": 1193,
+      "shopping_ctr": 0.5901089689857502,
+      "nonshopping_ctr": 0.014859366707942686
+    }
+  },
+  "integrity_checks_dev": {
+    "user_id_unique_rate": 1.0,
+    "cookie_age_zero_rate": 0.4622380971791945,
+    "cookie_age_zero_with_history_rate": 1.0,
+    "hist_clicks_max": 10.0,
+    "hist_impressions_min": 1.0,
+    "category_prevalence_min": 0.1571518832545247,
+    "category_prevalence_max": 0.16295043208870047,
+    "feedback_missing_nonbidded_only_rate": 1.0,
+    "hist_impressions_zero_rows_dev": 0,
+    "cookie_age_zero_contrast_note": "all dev rows have hist_impressions >= 1, so zero-age with stored history rate 1.0 has no non-zero-age contrast population without history",
+    "first_price_bid_ge_feedback_win_agreement": 0.9976027847103639
+  }
+}

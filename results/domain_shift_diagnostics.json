@@ -1,0 +1,156 @@
+{
+  "scope": "development_only_diagnostics",
+  "protected_rows_loaded": false,
+  "inner_domain_holdout": {
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "split": "60/20/20 random domain holdout within dev",
+    "mean": {
+      "combined_a30": {
+        "ap": 0.6005143220893161,
+        "log_loss": 0.14661797330467527,
+        "ece": 0.008330061502262592,
+        "ece_shopping": 0.054301485852700636,
+        "ece_nonshopping": 0.004926961754930847
+      },
+      "reduced_a30": {
+        "ap": 0.6081724390948166,
+        "log_loss": 0.14585557514942538,
+        "ece": 0.0072374548007899065,
+        "ece_shopping": 0.05047248347607732,
+        "ece_nonshopping": 0.0043756131022242815
+      },
+      "reduced_a5": {
+        "ap": 0.6379260141369741,
+        "log_loss": 0.14455468516640196,
+        "ece": 0.008082780676358215,
+        "ece_shopping": 0.05549049567391987,
+        "ece_nonshopping": 0.004148822880648384
+      }
+    },
+    "per_seed": [
+      {
+        "seed": 42,
+        "config": "combined_a30",
+        "ap": 0.5551800054610498,
+        "log_loss": 0.14934171081453865,
+        "ece": 0.010313876151349637,
+        "ece_shopping": 0.05568908722942029,
+        "ece_nonshopping": 0.006641935658242971
+      },
+      {
+        "seed": 42,
+        "config": "reduced_a30",
+        "ap": 0.5638025408981692,
+        "log_loss": 0.1481960372607606,
+        "ece": 0.008586732497427599,
+        "ece_shopping": 0.04953156959921674,
+        "ece_nonshopping": 0.004460029411445424
+      },
+      {
+        "seed": 42,
+        "config": "reduced_a5",
+        "ap": 0.5895407355564842,
+        "log_loss": 0.14841505451184864,
+        "ece": 0.01072711520136921,
+        "ece_shopping": 0.06338326656513436,
+        "ece_nonshopping": 0.005347065439886837
+      },
+      {
+        "seed": 43,
+        "config": "combined_a30",
+        "ap": 0.6716817743710056,
+        "log_loss": 0.15329902372859308,
+        "ece": 0.004391030987314762,
+        "ece_shopping": 0.03623136213815556,
+        "ece_nonshopping": 0.004235158310627521
+      },
+      {
+        "seed": 43,
+        "config": "reduced_a30",
+        "ap": 0.6771246477051331,
+        "log_loss": 0.15304377612452666,
+        "ece": 0.004994973506800901,
+        "ece_shopping": 0.041940020590364745,
+        "ece_nonshopping": 0.004780378346181461
+      },
+      {
+        "seed": 43,
+        "config": "reduced_a5",
+        "ap": 0.7202052908946284,
+        "log_loss": 0.1496550024034594,
+        "ece": 0.004699955923915626,
+        "ece_shopping": 0.03848140450558024,
+        "ece_nonshopping": 0.004437936045778947
+      },
+      {
+        "seed": 44,
+        "config": "combined_a30",
+        "ap": 0.5746811864358929,
+        "log_loss": 0.13721318537089403,
+        "ece": 0.010285277368123376,
+        "ece_shopping": 0.07098400819052604,
+        "ece_nonshopping": 0.0039037912959220466
+      },
+      {
+        "seed": 44,
+        "config": "reduced_a30",
+        "ap": 0.583590128681147,
+        "log_loss": 0.13632691206298883,
+        "ece": 0.00813065839814122,
+        "ece_shopping": 0.059945860238650464,
+        "ece_nonshopping": 0.0038864315490459607
+      },
+      {
+        "seed": 44,
+        "config": "reduced_a5",
+        "ap": 0.6040320159598102,
+        "log_loss": 0.13559399858389787,
+        "ece": 0.008821270903789811,
+        "ece_shopping": 0.06460681595104502,
+        "ece_nonshopping": 0.0026614671562793686
+      }
+    ]
+  },
+  "q4_domain_bootstrap": {
+    "scope": "dev_only_domain_resampling",
+    "global_q80": 3.38,
+    "dev_rows": 91356,
+    "dev_domains": 812,
+    "draw_domains": 222,
+    "draws": 2000,
+    "sampling": "without replacement",
+    "coverage_mean": 0.7966426466778952,
+    "coverage_sd": 0.027967520736665714,
+    "coverage_q025": 0.7373863355140935,
+    "coverage_q975": 0.8445302549023174,
+    "coverage_min": 0.7009289781240635,
+    "coverage_max": 0.8696889226100152,
+    "protected_observed_coverage_from_existing_json": 0.7658741972525837,
+    "prob_dev_draw_at_or_below_protected": 0.148
+  },
+  "ece_noise_floor": {
+    "scope": "dev_temporal_shopping_predictions_resampled_to_protected_n",
+    "n_draw": 1575,
+    "draws": 1000,
+    "models": {
+      "p_logistic_regression": {
+        "ece_mean": 0.03002390509960856,
+        "ece_median": 0.029669350301612545,
+        "ece_q10": 0.021158024754254535,
+        "ece_q90": 0.039639779072775924,
+        "prob_ece_le_0_02": 0.065
+      },
+      "p_blend": {
+        "ece_mean": 0.029263730737896062,
+        "ece_median": 0.028725443910767666,
+        "ece_q10": 0.020172328303762376,
+        "ece_q90": 0.03887741266086557,
+        "prob_ece_le_0_02": 0.094
+      }
+    }
+  }
+}

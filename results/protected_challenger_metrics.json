@@ -1,0 +1,161 @@
+{
+  "scope": "protected_test_post_hoc_revalidation",
+  "authorization": "User explicitly authorized revalidation on spent holdout (exercise).",
+  "original_stage11_artifacts_untouched": true,
+  "thresholds_fit_on": "dev_val with finalist predictions",
+  "thresholds": {
+    "shopping_global_f1": 0.390478629819931,
+    "nonshopping_segment_f1": 0.1616310847445509
+  },
+  "segments": {
+    "shopping": {
+      "n": 1575,
+      "positives": 913,
+      "prevalence": 0.5796825396825397,
+      "roc_auc": 0.7058732044354291,
+      "ap": 0.7291930839344661,
+      "log_loss": 0.5997346074068015,
+      "brier": 0.2046415933399675,
+      "threshold": 0.390478629819931,
+      "precision": 0.6530014641288433,
+      "recall": 0.976998904709748,
+      "f1": 0.782799473453269,
+      "tp": 892,
+      "fp": 474,
+      "fn": 21,
+      "tn": 188
+    },
+    "nonshopping": {
+      "n": 8059,
+      "positives": 95,
+      "prevalence": 0.01178806303511602,
+      "roc_auc": 0.7099804382880859,
+      "ap": 0.028176892346520155,
+      "log_loss": 0.0667587714058127,
+      "brier": 0.01195748604708676,
+      "threshold": 0.1616310847445509,
+      "precision": 0.044444444444444446,
+      "recall": 0.021052631578947368,
+      "f1": 0.02857142857142857,
+      "tp": 2,
+      "fp": 43,
+      "fn": 93,
+      "tn": 7921
+    }
+  },
+  "global_single_threshold": {
+    "precision": 0.6530014641288433,
+    "recall": 0.8849206349206349,
+    "f1": 0.7514743049705139,
+    "tp": 892,
+    "fp": 474,
+    "fn": 116,
+    "tn": 8152
+  },
+  "segment_policy": {
+    "precision": 0.6335931963146705,
+    "recall": 0.8869047619047619,
+    "f1": 0.7391484084332369,
+    "tp": 894,
+    "fp": 517,
+    "fn": 114,
+    "tn": 8109
+  },
+  "ctr": {
+    "raw_blend": {
+      "ap": 0.6888905078135114,
+      "ece": 0.007283420981331481,
+      "ece_shopping": 0.06166733610109465,
+      "ece_nonshopping": 0.0036513338455538905
+    },
+    "calibrated_blend": {
+      "ap": 0.6886531465235488,
+      "roc_auc": 0.9465895833563348,
+      "log_loss": 0.1538915243331074,
+      "ece": 0.01046795513583139,
+      "ece_shopping": 0.07078106584767686,
+      "ece_nonshopping": 0.011453697581044532
+    },
+    "lr": {
+      "ap": 0.6912391538681709,
+      "ece": 0.005370697151814478
+    }
+  },
+  "paired_bootstrap_blend_minus_lr": {
+    "ap": {
+      "mean": -0.0011701919119013503,
+      "lo": -0.016068797378206046,
+      "hi": 0.016544066735899452
+    },
+    "log_loss": {
+      "mean": -0.00017212251401785498,
+      "lo": -0.0020414325529791036,
+      "hi": 0.002183743226145498
+    }
+  },
+  "h1": 0.11049045888462589,
+  "q4": {
+    "shrunk_hierarchy_min_support5_k5_trainval": {
+      "n": 23513,
+      "q": 0.8,
+      "coverage": 0.7658741972525837,
+      "coverage_gap": -0.03412580274741639,
+      "pinball_loss": 2.1775352358269893,
+      "mean_bid": 3.3999999999999995,
+      "median_bid": 3.4
+    },
+    "global_q80_trainval": {
+      "n": 23513,
+      "q": 0.8,
+      "coverage": 0.7658741972525837,
+      "coverage_gap": -0.03412580274741639,
+      "pinball_loss": 2.1775352358269893,
+      "mean_bid": 3.3999999999999995,
+      "median_bid": 3.4
+    },
+    "per_slot": {
+      "n_supported_slots": 193,
+      "supported_coverage": 0.8013937282229965,
+      "supported_per_slot_abs_gap_mean": 0.2062783978615664,
+      "supported_slots_within_0_05": 31,
+      "sparse_rows": 10024,
+      "sparse_coverage": 0.7180766161213089
+    }
+  },
+  "q3_no_shopping_ablation": {
+    "models": {
+      "context_only": {
+        "ap": 0.19710044331758472,
+        "roc_auc": 0.7019632989411856,
+        "log_loss": 0.30814875791307306
+      },
+      "minus_shopping": {
+        "ap": 0.43355593585696384,
+        "roc_auc": 0.8390163643322697,
+        "log_loss": 0.2542111018259788
+      }
+    },
+    "paired_bootstrap_minus_shopping_minus_context_only": {
+      "ap": {
+        "mean": 0.23385324166530908,
+        "lo": 0.19614533679744262,
+        "hi": 0.2655107311327915
+      },
+      "log_loss": {
+        "mean": -0.053917550675739584,
+        "lo": -0.0760862471033394,
+        "hi": -0.032365653156289795
+      }
+    }
+  },
+  "penalized_composite_protected": 0.29674900563979356,
+  "gates": {
+    "ctr_ap_ge_0_70": false,
+    "paired_ci_lower_gt_0": false,
+    "ece_overall_le_0_01": false,
+    "ece_shopping_le_0_02": false,
+    "nonshopping_recall_gt_0": true,
+    "q3_lift_positive": true,
+    "q4_coverage_within_1pp": false
+  }
+}

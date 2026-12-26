@@ -1,0 +1,20 @@
+{
+  "q_grid": [
+    0.5,
+    0.7,
+    0.8,
+    0.9
+  ],
+  "main_q": 0.8,
+  "min_support": 20,
+  "revenue_per_click_scenarios": [
+    0.5,
+    1.0,
+    2.0
+  ],
+  "validation_selected_q": {
+    "hierarchical_q": 0.5,
+    "lightgbm_quantile_q": 0.9
+  },
+  "notes": "Deterministic replay on first-price participated temporal rows with observed feedback_bid; not measured profit; no second-price mixing; independent CTR/price assumption; value_aware uses modeled win prob approx q."
+}

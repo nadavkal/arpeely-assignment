@@ -1,0 +1,162 @@
+[
+  {
+    "feature": "cat_shopping",
+    "importance": 41.22885786334188
+  },
+  {
+    "feature": "viewability_clean",
+    "importance": 16.88625751576006
+  },
+  {
+    "feature": "publisher_properties",
+    "importance": 9.476275116321064
+  },
+  {
+    "feature": "ad_slot",
+    "importance": 5.741349802248314
+  },
+  {
+    "feature": "domain",
+    "importance": 3.861924103805507
+  },
+  {
+    "feature": "browser_family",
+    "importance": 2.091529510947591
+  },
+  {
+    "feature": "url",
+    "importance": 2.027852924213225
+  },
+  {
+    "feature": "device_brand",
+    "importance": 1.8598721280241952
+  },
+  {
+    "feature": "hour_sin",
+    "importance": 1.8027816080133028
+  },
+  {
+    "feature": "device_model",
+    "importance": 1.440164520251322
+  },
+  {
+    "feature": "session_depth_clean",
+    "importance": 1.2665824604361668
+  },
+  {
+    "feature": "auction_type",
+    "importance": 1.1559927326962678
+  },
+  {
+    "feature": "os_family",
+    "importance": 0.983902319393064
+  },
+  {
+    "feature": "city",
+    "importance": 0.945004279044293
+  },
+  {
+    "feature": "cookie_age_days",
+    "importance": 0.8554278891991857
+  },
+  {
+    "feature": "viewability_missing",
+    "importance": 0.7855682092265432
+  },
+  {
+    "feature": "hist_ctr_raw",
+    "importance": 0.7854108608026003
+  },
+  {
+    "feature": "hour_cos",
+    "importance": 0.7494933116790445
+  },
+  {
+    "feature": "state_code",
+    "importance": 0.6809043899735802
+  },
+  {
+    "feature": "hist_impressions_log",
+    "importance": 0.6087640331893552
+  },
+  {
+    "feature": "activity_per_day",
+    "importance": 0.5569035154739912
+  },
+  {
+    "feature": "hist_impressions",
+    "importance": 0.4978883531302402
+  },
+  {
+    "feature": "cat_beauty",
+    "importance": 0.47625733751668425
+  },
+  {
+    "feature": "detected_language",
+    "importance": 0.4459579087519474
+  },
+  {
+    "feature": "last_seen_days_ago",
+    "importance": 0.4297489954667455
+  },
+  {
+    "feature": "hist_ctr_smooth",
+    "importance": 0.4246924485642996
+  },
+  {
+    "feature": "cookie_age_log",
+    "importance": 0.3736568221121678
+  },
+  {
+    "feature": "device_type",
+    "importance": 0.34544248759304924
+  },
+  {
+    "feature": "has_state_code",
+    "importance": 0.1873702433781026
+  },
+  {
+    "feature": "interest_count",
+    "importance": 0.1805121132652294
+  },
+  {
+    "feature": "hist_clicks",
+    "importance": 0.16898373126213115
+  },
+  {
+    "feature": "hist_clicks_log",
+    "importance": 0.15301947570829422
+  },
+  {
+    "feature": "cat_health",
+    "importance": 0.15099266120385335
+  },
+  {
+    "feature": "is_wifi",
+    "importance": 0.13203455897465968
+  },
+  {
+    "feature": "has_postal_code",
+    "importance": 0.11139442016698643
+  },
+  {
+    "feature": "cat_education",
+    "importance": 0.06360396709142692
+  },
+  {
+    "feature": "has_city",
+    "importance": 0.031486880767547895
+  },
+  {
+    "feature": "cat_auto",
+    "importance": 0.01982647364205012
+  },
+  {
+    "feature": "hist_clicks_zero",
+    "importance": 0.0113609114044809
+  },
+  {
+    "feature": "postal_code",
+    "importance": 0.004951115959588713
+  }
+]

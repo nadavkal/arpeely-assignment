@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arpeely RTB | Research and development report</title>
+  <style>
+    :root { color-scheme: light; --ink: #132840; --muted: #455b71; --blue: #164e83; --paper: #f1f6fa; --line: #cbd7e1; --amber: #92500e; }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: white; font: 1rem/1.6 system-ui, sans-serif; }
+    .wrap { width: min(68rem, 100% - 2rem); margin-inline: auto; }
+    .masthead { background: var(--ink); color: white; padding: clamp(2rem, 7vw, 5rem) 0 2rem; border-bottom: .4rem solid #6fb8ed; }
+    .masthead p { color: #dbe9f5; }
+    h1, h2 { font-family: Georgia, serif; line-height: 1.12; }
+    h1 { margin: .3em 0; font-size: clamp(2.35rem, 6vw, 4.4rem); max-width: 18ch; }
+    h2 { font-size: clamp(1.65rem, 4vw, 2.5rem); margin: 0 0 .6em; }
+    h3 { line-height: 1.3; margin-top: 1.65rem; }
+    p, li { max-width: 77ch; }
+    a { color: var(--blue); text-underline-offset: .18em; }
+    a:focus-visible, [tabindex]:focus-visible { outline: 3px solid #1975bc; outline-offset: 3px; }
+    nav { border-bottom: 1px solid var(--line); background: var(--paper); }
+    nav ul { display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; list-style: none; padding: .8rem 0; margin-block: 0; max-width: none; }
+    section { padding-block: 2.25rem; border-bottom: 1px solid var(--line); }
+    .lead { font-size: 1.18rem; }
+    .answer { background: var(--paper); border-left: .25rem solid var(--blue); padding: .8rem 1rem; }
+    .limit { border-left-color: var(--amber); background: #fff6e9; }
+    figure { margin: 1.5rem 0; }
+    img { display: block; max-width: 100%; height: auto; border: 1px solid var(--line); }
+    figcaption, .note { color: var(--muted); font-size: .9rem; }
+    .table-scroll { overflow-x: auto; margin-block: 1rem; }
+    table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+    caption { text-align: left; font-weight: 700; padding-bottom: .5rem; }
+    th, td { border-bottom: 1px solid var(--line); padding: .45rem .65rem; text-align: right; }
+    thead { background: var(--paper); }
+    th:first-child { text-align: left; }
+    pre { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--paper); padding: 1rem; }
+    code { font-size: .9em; }
+    footer { padding: 1rem 0 2rem; color: var(--muted); }
+    @media print {
+      .wrap { width: 100%; }
+      .masthead { padding: 0 0 1rem; color: var(--ink); background: white; }
+      .masthead p { color: var(--muted); }
+      nav { display: none; }
+      section { padding: 1rem 0; }
+      h2, h3 { break-after: avoid; }
+      figure, tr, pre { break-inside: avoid; }
+      .table-scroll { overflow: visible; }
+    }
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <p>Arpeely senior data scientist assignment</p>
+      <h1>From auction data to bidding decisions</h1>
+      <p class="lead">Offline research on click prediction, win-price estimation, and expected bidding surplus.</p>
+    </div>
+  </header>
+  <nav aria-label="Report contents">
+    <ul class="wrap">
+      <li><a href="#summary">Summary</a></li><li><a href="#process">Research process</a></li>
+      <li><a href="#q1">Q1. Dataset</a></li><li><a href="#q2">Q2. CTR features</a></li>
+      <li><a href="#q3">Q3. User history</a></li><li><a href="#q4">Q4. Win-rate bids</a></li>
+      <li><a href="#replay">Profit replay</a></li><li><a href="#recommendations">Recommendations</a></li>
+    </ul>
+  </nav>
+  <main class="wrap">
+    <section id="summary">
+      <h2>Executive summary</h2>
+      <p class="lead">On the provided 249,232-request sample, CTR is concentrated in Shopping interest and win-price coverage is governed by inventory support. Empirical quantiles match the 80% target on supported inventory; on unseen domains they have no local lookup and fall back to the global q80. Profit replay is a scenario model of that trade-off.</p>
+      <ul>
+        <li><strong>CTR:</strong> Frozen models reached 0.664–0.691 average precision (AP) against a 0.105 constant baseline. LR and the LR+CatBoost blend are statistically tied, so model choice should follow calibration and operating simplicity, not leaderboard noise.</li>
+        <li><strong>Price:</strong> Hierarchical q80 reached 80.01% proxy coverage on temporal development, but 76.59% on unseen domains because every row fell back to global q80; LightGBM covered 73.98%. This is a cold-start calibration result, not a hidden leak.</li>
+        <li><strong>Business:</strong> Replay showed positive modeled surplus at an assumed $1 per click. It is a scenario bound, not measured profit or causal lift.</li>
+      </ul>
+      <p class="answer"><strong>Bottom line:</strong> the offline analysis is complete and gives clear next tests. Production use needs verified Shopping feature timing, segment-specific thresholds, and cold-start price recalibration on fresh data.</p>
+    </section>
+
+    <section id="process">
+      <h2>How the analysis was validated</h2>
+      <figure>
+        <img src="figures/final-pipeline.png" width="2560" height="1440" alt="Auction requests split by domain. Development features feed parallel click and price models, joined in profit replay. Frozen models and the reserved holdout meet only in the approved final evaluation.">
+        <figcaption>From raw requests to the final decision. <a href="docs/final-pipeline.md">Editable diagram and text labels</a>.</figcaption>
+      </figure>
+      <ol>
+        <li><strong>Define the decisions.</strong> Use predicted click probability to value served impressions and an estimated price quantile to target auction coverage. Treat the preparation brief as exploratory evidence.</li>
+        <li><strong>Partition before development.</strong> Reserve 20% of domains (seed 42; 52,976 requests across 1,727 domains). Split the other domains chronologically into training (137,379), validation (29,438) and temporal development confirmation (29,439). Use validation for model and threshold choices; treat temporal development comparisons as exploratory.</li>
+        <li><strong>Develop and challenge.</strong> Build request-time features, compare model families and feature ablations, and check class weighting, calibration, segment errors, rolling time folds and shuffled labels. Fit price models only on eligible first-price rows. Compare bids in an offline replay.</li>
+        <li><strong>Freeze and test.</strong> Refit finalists on development train plus validation, keep thresholds and model files fixed, and run pipeline tests plus calibration, domain-bootstrap, rolling-fold and shuffled-label checks. Independent review corrected issues including feature normalization, price-state serialization and the CatBoost tree count.</li>
+        <li><strong>Hold out unseen domains once.</strong> Score the frozen finalists once on the 20% domain holdout; do not use it for tuning or post-hoc winner selection. The notebook summarizes the saved holdout artifacts without rescoring.</li>
+      </ol>
+      <p class="answer limit"><strong>Evaluation boundary.</strong> Early full-file aggregate counts were inspected before the holdout was locked and are kept as a caveat. The holdout spans one day, so it is a cold-start check within this sample, not a guarantee about future traffic.</p>
+      <p class="note">Evidence: <a href="MDLC_ASSESSMENT.md">stage and review history</a>, <a href="docs/stages/11_evaluation.md">protected evaluation</a>, and <a href="results/finalists_hash_verification.txt">artifact verification</a>.</p>
+    </section>
+
+    <section id="q1">
+      <h2>Q1. What are the main characteristics of the dataset?</h2>
+      <p class="answer">The file contains <strong>249,232 requests, 27 columns and 8,636 domain groups</strong> (including a missing-domain group) from 1 February 2021 UTC. It covers one day of US traffic, with sparse inventory and labels observed through the historical bidding policy.</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Auction funnel">
+        <table>
+          <caption>Auction funnel by evaluation partition</caption>
+          <thead><tr><th scope="col">Partition</th><th scope="col">Requests</th><th scope="col">Bid placed</th><th scope="col">Wins</th><th scope="col">Clicks</th><th scope="col">CTR on wins</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Development</th><td>196,256</td><td>98,836</td><td>36,928</td><td>3,360</td><td>9.10%</td></tr>
+            <tr><th scope="row">Protected unseen domains</th><td>52,976</td><td>25,316</td><td>9,634</td><td>1,008</td><td>10.46%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul>
+        <li><strong>Click labels depend on serving.</strong> CTR uses wins only. A lost bid has no observed counterfactual click and is excluded from CTR training. Development first-price auctions accounted for 178,562 requests; second-price auctions accounted for 17,694 and have different pricing mechanics.</li>
+        <li><strong>Inventory is long-tailed.</strong> The top 10 development domains account for 28.5% of requests; 77.9% of 56,177 URL-slot pairs occur once. A reliable fallback is essential.</li>
+        <li><strong>Missingness and odd values matter.</strong> In development, device brand/model were missing on about 48% of requests; device-missing CTR was 6.69% versus 10.86% otherwise. Viewability and session depth used <code>-1</code> sentinels on 6.46% and 58.17% of rows. Zero cookie age coexisted with positive stored history on 46.22% of development rows; on wins, that contradiction flag had similar CTR to other wins (8.84% versus 9.36%), so it is a provenance warning rather than the Shopping gap driver. These patterns warrant a data provenance check.</li>
+        <li><strong>Little longitudinal evidence.</strong> The 249,232 user IDs in the file are unique. The embedded history is useful, but there is no repeated-user panel to validate how it updates over time.</li>
+      </ul>
+      <p class="note">Evidence: <a href="results/eda_summary.json">development EDA</a> and <a href="results/split_meta.json">split metadata</a>. The protected device-brand missingness value was computed after sentinel fill and is not used here.</p>
+    </section>
+
+    <section id="q2">
+      <h2>Q2. Which features should predict CTR?</h2>
+      <p class="answer">Use a shared model with <strong>interest identity plus inventory, device and request context</strong>, supported by numeric user history. Shopping is the strongest dependency; use it only after its point-in-time availability is verified.</p>
+      <p>Feature selection compared groups with logistic regression, choosing regularization by validation log loss and checking ranking on the later development slice (6,410 served impressions, 596 clicks). Backward elimination and rolling time folds acted as checks. A Shopping-only logistic regression already reached 0.5126 temporal AP; removing Shopping dropped the combined model's temporal AP from 0.7043 to 0.4148, and history numerics alone achieved 0.1078. The raw user-agent variant improved AP in that comparison, but the final configuration used derived browser and OS families instead.</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="CTR feature ablations">
+        <table>
+          <caption>Feature-group comparison: development only</caption>
+          <thead><tr><th scope="col">Logistic regression inputs</th><th scope="col">Validation log loss</th><th scope="col">Temporal AP</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Combined + raw user agent</th><td>0.1552</td><td>0.7196</td></tr>
+            <tr><th scope="row">Combined (retained)</th><td>0.1559</td><td>0.7043</td></tr>
+            <tr><th scope="row">Combined without Shopping</th><td>0.2457</td><td>0.4148</td></tr>
+            <tr><th scope="row">Combined without any interests</th><td>0.2967</td><td>0.2342</td></tr>
+            <tr><th scope="row">Context only</th><td>0.2967</td><td>0.2350</td></tr>
+            <tr><th scope="row">User numerics only</th><td>0.3203</td><td>0.1078</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>Final feature set</h3>
+      <ul>
+        <li><strong>User and interests:</strong> Counts and log counts for past impressions and clicks, raw and smoothed history CTR, zero-click flag, recency, daily activity, interest count, 12 individual interest flags, and cookie-age transforms and contradiction flags.</li>
+        <li><strong>Inventory:</strong> Domain, URL, ad slot, publisher properties and auction type.</li>
+        <li><strong>Request context:</strong> Cleaned viewability and session depth with missing flags, cyclical hour, Wi‑Fi, geography and presence flags, language, device type/brand/model, browser family and OS family.</li>
+      </ul>
+      <p>Exclude bid, participation, win, auction feedback and click outcomes from inputs, along with user ID, raw timestamp and constant fields. Fit learned preprocessing on development training data. Removing viewability and session depth together still gave 0.7036 temporal AP for the best tested validation configuration in that sensitivity run. A shuffled-label check returned 0.0800 AP, consistent with a lack of useful signal in that control; it cannot verify upstream feature timing.</p>
+      <h3>Model comparison and operating behavior</h3>
+      <p>Logistic regression, CatBoost and a project-specific Vowpal Wabbit FTRL implementation were trained and compared with a 50/50 LR–CatBoost blend. The selection-time blend led validation log loss (0.1543) and temporal AP (0.7247); the frozen refit reached 0.7346 AP on the same temporal development slice. Development isotonic calibration modestly improved blend log loss (0.1393 to 0.1374). Protected metrics below use the frozen models and global thresholds.</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Protected CTR results">
+        <table>
+          <caption>Protected CTR results on 9,634 served impressions</caption>
+          <thead><tr><th scope="col">Frozen model</th><th scope="col">ROC-AUC</th><th scope="col">AP</th><th scope="col">Log loss</th><th scope="col">Calibration error (ECE)</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Logistic regression</th><td>0.9477</td><td>0.6912</td><td>0.1481</td><td>0.0054</td></tr>
+            <tr><th scope="row">CatBoost</th><td>0.9434</td><td>0.6637</td><td>0.1495</td><td>0.0066</td></tr>
+            <tr><th scope="row">Vowpal Wabbit</th><td>0.9435</td><td>0.6688</td><td>0.1532</td><td>0.0090</td></tr>
+            <tr><th scope="row">50/50 blend</th><td>0.9470</td><td>0.6889</td><td>0.1480</td><td>0.0073</td></tr>
+            <tr><th scope="row">Constant prevalence baseline</th><td>—</td><td>0.1046</td><td>—</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Uncertainty was substantial. The protected domain bootstrap estimated blend AP at 0.6714 (95% interval 0.5030–0.7688). The paired blend-minus-CatBoost AP difference was +0.0179 (95% interval −0.0179 to +0.0454), so the apparent advantage is inconclusive.</p>
+      <p><strong>Model choice:</strong> start with logistic regression as the production baseline, not the blend. Protected AP is slightly higher for LR (0.6912 vs 0.6889), ECE is better (0.0054 vs 0.0073), and the AP difference is unresolved. LR also has one model, lower latency and a smaller drift surface; add the blend only if fresh data shows a stable log-loss or calibration gain.</p>
+      <p><strong>Segment performance changes the decision.</strong> Development Shopping CTR was 53.16% versus 1.10% elsewhere. Shared CatBoost reached 0.0517 Non-Shopping temporal AP versus roughly 0.016–0.022 for specialists; class weighting helped LR’s thresholded F1 in one setting without a meaningful ranking improvement. On protected data, Shopping CTR was 57.97% versus 1.18% for Non-Shopping. The blend’s Shopping ECE was 0.0617 despite overall ECE of 0.0073. All frozen global thresholds gave zero Non-Shopping recall. Keep shared models as the starting point; test segment-specific calibration and decision thresholds on new development data.</p>
+      <p><strong>Development-only challenger.</strong> Fit per-segment recency-weighted isotonic calibration on dev_val (4-hour half-life) and set Shopping at the global max-F1 threshold (0.3350) and Non-Shopping at its own max-F1 threshold (0.0465). On dev_temporal: AP 0.7247, overall ECE 0.0063, Shopping ECE 0.0199, Non-Shopping ECE 0.0057, Non-Shopping recall 0.268 (15 TP / 256 FP / 41 FN). Overall F1 trades down to 0.615 from 0.704 at the single global threshold. The paired blend−LR AP difference is +0.0205, domain-bootstrap 95% CI [0.0065, 0.0385]. Post-hoc protected revalidation (user-authorized; separate from frozen Stage 11 artifacts) did not reproduce the calibration gain: overall ECE 0.0105, Shopping ECE 0.0708, AP 0.6887, Non-Shopping recall 0.021 (2 TP / 43 FP / 93 FN). Frozen protected calibration remains as reported above. Dev-only domain-holdout diagnostics show mean unseen-domain Shopping ECE ≥0.050 across configs and a finite-sample ECE floor at n=1,575 of mean 0.029 with P(ECE≤0.02)=6.5%–9.4% even for perfectly calibrated probabilities; protected Shopping ECE ≤0.02 remains formally unmet.</p>
+      <p class="note">Implementation: <a href="scripts/run_ctr_experiments.py">model and feature experiments</a>, <a href="scripts/run_challenger_experiments.py">dev challenger</a>, <a href="scripts/feature_selection_backward.py">backward selection</a>, <a href="src/arpeely/vw_adapter.py">VW adapter</a>, <a href="results/assignment_summary.json">single-source summary JSON</a>, and <a href="results/protected_ctr_domain_bootstrap.json">protected uncertainty</a>.</p>
+    </section>
+
+    <section id="q3">
+      <h2>Q3. What user-history features should we add?</h2>
+      <p class="answer">Parse the stored JSON into <strong>interest flags, exposure and click counts, smoothed historical CTR, and recency</strong>. Interest identity carried more signal than counts alone; preserve counts to give CTR and activity features context.</p>
+      <p>The implementation also creates log counts, impressions per day (30-day count divided by 30), a zero-click flag and interest count. The fixed CTR prior adds two clicks per 20 impressions, reducing extreme estimates at low exposure. The following excerpt shows the transformation for a valid history record.</p>
+      <pre><code>import json
+
+history = json.loads(user_history)
+impressions = history["past_30d_impressions"]
+clicks = history["past_30d_clicks"]
+features = {
+    "hist_ctr_smooth": (clicks + 2.0) / (impressions + 20.0),
+    "last_seen_days_ago": history["last_seen_days_ago"],
+    "cat_shopping": int("shopping" in history["top_categories"]),
+}</code></pre>
+      <p>Zero-age cookies with existing history, observed click counts capped at 10, near-uniform category frequencies and 100% unique user IDs are reasons to verify what generated the data. Working hypothesis: synthetic or misjoined profile history, rather than organic cookie behavior; verify source lineage and the as-of join before using these fields. If Shopping/user history is unavailable, the context-only LR fallback reaches temporal AP 0.235 / AUC 0.729, versus 0.704 / 0.947 combined. In the no-Shopping ablation, adding user-history and non-Shopping interest features still gives positive lift over context-only (temporal AP 0.235 → 0.415; paired bootstrap lift +0.180, 95% CI [0.144, 0.216]); post-hoc protected revalidation also shows positive lift (AP 0.197 → 0.434, bootstrap +0.234 [0.196, 0.266]). For live use, build an as-of history join that excludes the current impression and any late-arriving outcomes. With longitudinal logs, test recency-weighted counts and category-specific behavior on fresh time windows.</p>
+      <p class="note">Implementation: <a href="src/arpeely/data.py#L92">request-time feature builder</a> and <a href="results/feature_catalog.json">feature catalog</a>.</p>
+    </section>
+
+    <section id="q4">
+      <h2>Q4. How should we bid to win X% for each URL and ad slot?</h2>
+      <p class="answer">Estimate the <strong>Xth percentile of the first-price clearing-price proxy</strong> for a URL-slot pair. Use a fallback where data are sparse, then measure aggregate and per-slot coverage. The available data cannot guarantee X% for every pair.</p>
+      <p>Set <code>q = X / 100</code>. Fit empirical quantiles on historical first-price auctions with <code>bidded = 1</code> and observed <code>feedback_bid</code>. That field is the second-highest bid on wins and the winning bid on losses; the development rule <code>bid &gt;= feedback_bid</code> agreed with recorded wins in 99.76% of eligible rows. It remains a noisy, participation-selected threshold proxy. Second-price results were analyzed separately.</p>
+      <p>At request time, return the first available quantile from <strong>(URL, ad slot), URL, domain, then global</strong>. Require at least 20 fitting rows per local key. The implementation below uses the tested fitting and prediction functions; <code>requests</code> need only request-time keys for this policy.</p>
+      <pre><code>from arpeely.price import fit_group_quantiles, hierarchical_predict
+
+q = target_win_percent / 100
+keys = {"url_slot": ["url", "ad_slot"], "url": ["url"], "domain": ["domain"]}
+models = {
+    level: fit_group_quantiles(eligible_train, columns, q, min_support=20)
+    for level, columns in keys.items()
+}
+models["global"] = {"global": float(eligible_train["feedback_bid"].quantile(q))}
+bids = hierarchical_predict(requests, models, q)</code></pre>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Win-price results">
+        <table>
+          <caption>Proxy coverage and pinball loss at the pre-specified 80% target</caption>
+          <thead><tr><th scope="col">Method</th><th scope="col">Development temporal coverage</th><th scope="col">Development pinball</th><th scope="col">Protected coverage</th><th scope="col">Protected pinball</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Fixed bid 2.0</th><td>65.50%</td><td>2.2114</td><td>60.99%*</td><td>—</td></tr>
+            <tr><th scope="row">Global q80</th><td>81.50%</td><td>2.1366</td><td>76.59%</td><td>2.1775</td></tr>
+            <tr><th scope="row">URL-slot q80</th><td>80.07%</td><td>1.6352</td><td>—</td><td>—</td></tr>
+            <tr><th scope="row">Hierarchical q80</th><td>80.01%</td><td>1.5940</td><td>76.59%</td><td>2.1775</td></tr>
+            <tr><th scope="row">LightGBM q80</th><td>75.00%</td><td>1.4910</td><td>73.98%</td><td>1.9846</td></tr>
+            <tr><th scope="row">Support-shrunk hierarchy q80 (dev challenger)</th><td>80.08%</td><td>1.4560</td><td>76.59% (revalidation)</td><td>2.1775</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Development numbers use the selection-time models (14,744 rows); protected numbers use frozen policies (23,513 rows). *Fixed-bid protected coverage is from replay on the same rows. Pinball is the asymmetric error for the chosen quantile; lower is better, but lower loss does not guarantee target coverage. The dev challenger selects min_support 5, k=5 on dev_val by minimum pinball among configs within 2 coverage points of q; its supported per-slot temporal coverage is 0.797 with mean abs gap 0.082 (52/133 slots within 0.05).</p>
+      <p>In temporal development, 133 URL-slot pairs had at least 20 evaluation rows. Hierarchical pooled coverage across those pairs was 79.5%, with a mean absolute per-slot gap of 8.5 percentage points. On protected domains, no local lookup matched: hierarchical and global were identical, falling 3.41 points short. LightGBM was 6.02 points short despite lower pinball. Even among the 193 supported protected evaluation pairs, only 31 were within five percentage points of the target under the hierarchical/global policy. A separate five-seed development-only cold-start check averaged 0.797 coverage (range 0.735–0.856) for global q80, 0.795 (0.730–0.853) for support-shrunk device quantiles, and 0.821 (0.732–0.917) for a calibration multiplier with worse pinball loss; no simple fix was stable across domain draws. LightGBM conformal averaged 0.805 but ranged 0.722–0.890. A 2,000-draw resampling of 222 dev domains gives global-q80 coverage mean 0.7966 (SD 0.0280, 95% range 0.737–0.845), placing protected 0.7659 at the 14.8th percentile; protected Q4 coverage near 0.80 remains formally unmet for dev-selected candidates. Treat unseen or low-support inventory as a separate policy: use a conservative buffer or lower nominal quantile, or decline to bid when support is insufficient. Recalibrate on fresh cold-start data and monitor coverage by slot and support level before using it to make a win-rate commitment.</p>
+      <p class="note">Implementation and evidence: <a href="src/arpeely/price.py">quantile fitting, fallback and replay</a>, <a href="scripts/run_challenger_experiments.py">dev challenger</a>, <a href="results/assignment_summary.json">single-source summary JSON</a>, <a href="results/win_price_quantile_results.csv">development quantile sweep</a>, and <a href="results/protected_price_per_slot.json">protected per-slot results</a>.</p>
+    </section>
+
+    <section id="replay">
+      <h2>Profit replay and bonus ecosystem design</h2>
+      <p>The replay marks a win when the bid clears the recorded threshold proxy, adds expected click value on those wins and subtracts the first-price bid cost. In CPM units, the per-row expression is <code>win × (1000 × predicted CTR × click value − bid CPM)</code>; averaging gives modeled surplus per 1,000 eligible requests. Only historically participated first-price rows are replayed.</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Protected profit scenarios">
+        <table>
+          <caption>Protected replay at $1 per click, 23,513 eligible rows</caption>
+          <thead><tr><th scope="col">Policy</th><th scope="col">Replay win rate</th><th scope="col">Modeled net / 1,000</th><th scope="col">Gross value / cost</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Hierarchical / global q80</th><td>76.59%</td><td>46,059.90</td><td>18.69×</td></tr>
+            <tr><th scope="row">LightGBM q80</th><td>73.98%</td><td>42,645.17</td><td>15.31×</td></tr>
+            <tr><th scope="row">Fixed bid 1.0</th><td>40.65%</td><td>22,432.59</td><td>56.18×</td></tr>
+            <tr><th scope="row">Fixed bid 2.0</th><td>60.99%</td><td>36,689.31</td><td>31.08×</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The low fixed bid had the highest gross-to-cost ratio, but lower total modeled surplus than either q80 policy. A value-aware quantile-grid policy achieved about 46,940 modeled net per 1,000 on temporal development, versus 41,997 for the hierarchy; this was exploratory and treated the selected quantile as an approximate win probability. It was not promoted on protected data.</p>
+      <p class="answer limit"><strong>Scenario evidence only.</strong> Results depend on the assumed click value, estimated CTR, selected auction rows and threshold proxy. There are no observed revenue, fee or budget inputs, and the replay assumes estimated CTR transfers to its simulated wins. Sensitivity scenarios cover $0.50, $1 and $2 per click.</p>
+      <h3>Bonus: how bidders could work together</h3>
+      <p>Use a shared point-in-time feature service and let fixed-price, value-aware and cold-start bidders propose prices. A single arbiter submits at most one eligible bid, enforcing budget and pacing while retaining a conservative fallback. Assign controlled exploration traffic, log propensities and delayed outcomes, and use that feedback to evaluate challengers. Track calibration and coverage by segment and inventory, and keep explicit rollback controls. This is a proposed design.</p>
+      <p class="note">Evidence: <a href="results/profit_simulation.csv">development replay</a> and <a href="results/protected_profit_simulation.csv">protected sensitivity scenarios</a>.</p>
+    </section>
+
+    <section id="recommendations">
+      <h2>Conclusions and recommendations</h2>
+      <ol>
+        <li><strong>Audit request-time features first.</strong> Trace Shopping, viewability and session depth back to their sources; verify freshness and point-in-time availability. Keep a fallback without unverified features and report its performance.</li>
+        <li><strong>Fix the segment decision rule.</strong> Start with one shared LR baseline, report both segments, and validate segment-specific calibration and cost-sensitive thresholds on new data; add the blend only if it shows a stable gain. Judge success using recall, precision, calibration and value together, as well as overall ranking.</li>
+        <li><strong>Recalibrate cold-start prices.</strong> Test a separate unseen-domain calibration scheme and a conservative fallback, including declining to bid when URL-slot support is low. Measure coverage and uncertainty by URL-slot support level; require evidence of target attainment before making an 80% commitment.</li>
+        <li><strong>Validate economics and serving.</strong> Collect multiple days of data, actual spend and click value, policy propensities, budgets and fees. Benchmark feature and scoring latency. Shadow new policies first, then run a controlled online test with pacing, spend and rollback controls.</li>
+      </ol>
+      <h3>Reproducibility</h3>
+      <p>Start with the <a href="Arpeely_Home_Assignment.ipynb">executable assignment notebook</a>, <a href="REPORT.md">technical report and run order</a>, and <a href="models/finalists_meta.json">frozen model manifest</a>. The notebook auto-locates the project root, runs development checks, and displays saved protected-test summaries without rescoring protected rows. Development scripts cover preparation, CTR experiments, diagnostics, price and replay, finalist fitting and verification. Runs were tracked in local MLflow-compatible logs. The separate protected evaluation is preserved as recorded; it need not be rerun to inspect these findings.</p>
+    </section>
+  </main>
+  <footer class="wrap"><a href="Senior_DS_Home_Assignment_site.pdf">Original assignment</a> · <a href="SUMMARY.md">Project summary</a> · <a href="README.md">Repository overview</a></footer>
+</body>
+</html>

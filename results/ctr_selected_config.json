@@ -1,0 +1,81 @@
+{
+  "lr_alpha": 30.0,
+  "catboost": {
+    "iterations": 500,
+    "learning_rate": 0.05,
+    "depth": 6,
+    "best_iteration": 200,
+    "positive_weight": 1.0
+  },
+  "vw": {
+    "ftrl_alpha": 0.02,
+    "interactions": [],
+    "l2": 0.0001,
+    "ftrl": true,
+    "bit_precision": 22,
+    "hash_all": true,
+    "passes": 10,
+    "positive_weight": 1.0,
+    "l1": 0.0
+  },
+  "blend_model": "blend_lr_cat",
+  "feature_sets": {
+    "combined": {
+      "num": [
+        "hist_impressions",
+        "hist_clicks",
+        "hist_impressions_log",
+        "hist_clicks_log",
+        "hist_ctr_raw",
+        "hist_ctr_smooth",
+        "hist_clicks_zero",
+        "last_seen_days_ago",
+        "activity_per_day",
+        "interest_count",
+        "cookie_age_days",
+        "cookie_age_log",
+        "cookie_age_zero",
+        "cookie_history_contradiction",
+        "viewability_clean",
+        "viewability_missing",
+        "session_depth_clean",
+        "session_depth_missing",
+        "hour_sin",
+        "hour_cos",
+        "is_wifi",
+        "has_postal_code",
+        "has_city",
+        "has_state_code",
+        "cat_shopping",
+        "cat_travel",
+        "cat_gaming",
+        "cat_auto",
+        "cat_sports",
+        "cat_food",
+        "cat_entertainment",
+        "cat_beauty",
+        "cat_health",
+        "cat_news",
+        "cat_education",
+        "cat_finance"
+      ],
+      "cat": [
+        "domain",
+        "url",
+        "ad_slot",
+        "publisher_properties",
+        "detected_language",
+        "device_type",
+        "device_brand",
+        "device_model",
+        "state_code",
+        "city",
+        "postal_code",
+        "browser_family",
+        "os_family",
+        "auction_type"
+      ]
+    }
+  },
+  "selected_by": "development validation log loss; temporal confirmation only"
+}

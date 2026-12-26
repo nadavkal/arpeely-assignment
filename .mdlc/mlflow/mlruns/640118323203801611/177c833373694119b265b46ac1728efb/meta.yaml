@@ -1,0 +1,14 @@
+artifact_uri: file:///Users/nadav-macbook/repos/arpeely-assignment/.mdlc/mlflow/mlruns/640118323203801611/177c833373694119b265b46ac1728efb/artifacts
+end_time: 1798277132448
+entry_point_name: ''
+experiment_id: '640118323203801611'
+lifecycle_stage: active
+run_id: 177c833373694119b265b46ac1728efb
+run_name: rolling_origin_folds
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1798277132436
+status: 3
+tags: []
+user_id: nadav-macbook

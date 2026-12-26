@@ -1,0 +1,151 @@
+{
+  "trained_on": "dev_train + dev_val only (protected_test never read)",
+  "split_meta": {
+    "seed": 42,
+    "protected_domain_frac": 0.2,
+    "time_fracs": [
+      0.7,
+      0.15,
+      0.15
+    ],
+    "n_domains_total": 8636,
+    "n_domains_protected": 1727,
+    "n_rows": 249232,
+    "split_counts": {
+      "dev_train": 137379,
+      "protected_test": 52976,
+      "dev_temporal": 29439,
+      "dev_val": 29438
+    },
+    "split_time_ranges": {
+      "dev_train": [
+        "2021-02-01 00:00:00.122461+00:00",
+        "2021-02-01 17:55:30.898277+00:00"
+      ],
+      "protected_test": [
+        "2021-02-01 00:00:02.197979+00:00",
+        "2021-02-01 23:59:59.927888+00:00"
+      ],
+      "dev_val": [
+        "2021-02-01 17:55:30.927178+00:00",
+        "2021-02-01 20:44:51.752311+00:00"
+      ],
+      "dev_temporal": [
+        "2021-02-01 20:44:51.954748+00:00",
+        "2021-02-01 23:59:59.756513+00:00"
+      ]
+    }
+  },
+  "ctr": {
+    "feature_config": {
+      "num": [
+        "hist_impressions",
+        "hist_clicks",
+        "hist_impressions_log",
+        "hist_clicks_log",
+        "hist_ctr_raw",
+        "hist_ctr_smooth",
+        "hist_clicks_zero",
+        "last_seen_days_ago",
+        "activity_per_day",
+        "interest_count",
+        "cookie_age_days",
+        "cookie_age_log",
+        "cookie_age_zero",
+        "cookie_history_contradiction",
+        "viewability_clean",
+        "viewability_missing",
+        "session_depth_clean",
+        "session_depth_missing",
+        "hour_sin",
+        "hour_cos",
+        "is_wifi",
+        "has_postal_code",
+        "has_city",
+        "has_state_code",
+        "cat_shopping",
+        "cat_travel",
+        "cat_gaming",
+        "cat_auto",
+        "cat_sports",
+        "cat_food",
+        "cat_entertainment",
+        "cat_beauty",
+        "cat_health",
+        "cat_news",
+        "cat_education",
+        "cat_finance"
+      ],
+      "cat": [
+        "domain",
+        "url",
+        "ad_slot",
+        "publisher_properties",
+        "detected_language",
+        "device_type",
+        "device_brand",
+        "device_model",
+        "state_code",
+        "city",
+        "postal_code",
+        "browser_family",
+        "os_family",
+        "auction_type"
+      ]
+    },
+    "lr_alpha": 30.0,
+    "catboost": {
+      "iterations": 500,
+      "learning_rate": 0.05,
+      "depth": 6,
+      "best_iteration": 200,
+      "positive_weight": 1.0,
+      "frozen_iterations": 200,
+      "early_stopping_in_final_refit": false
+    },
+    "probability_calibration": "raw probabilities (no calibrator frozen); isotonic reported diagnostic only",
+    "threshold_transfer_note": "thresholds selected on dev_val using train-fit selection models; applied unchanged to train+val-refit finalists",
+    "vw": {
+      "ftrl_alpha": 0.02,
+      "interactions": [],
+      "l2": 0.0001,
+      "ftrl": true,
+      "bit_precision": 22,
+      "hash_all": true,
+      "passes": 10,
+      "positive_weight": 1.0,
+      "l1": 0.0
+    },
+    "blend_model": "blend_lr_cat",
+    "thresholds": {
+      "logistic_regression": 0.151615950462181,
+      "catboost": 0.2443328075538811,
+      "vowpal_wabbit": 0.2775324726842119,
+      "blend": 0.11049045888462589
+    },
+    "model_files": [
+      "final_lr.joblib",
+      "final_catboost.cbm",
+      "final_vw.vw",
+      "final_vw_adapter.joblib"
+    ]
+  },
+  "price": {
+    "q": 0.8,
+    "q_selection": "q=0.8 fixed business coverage target, not val-selected",
+    "second_price_status": "reported separately in results; not a frozen finalist",
+    "min_support": 20,
+    "model_files": [
+      "final_price_hierarchical_q80.joblib",
+      "final_price_lightgbm_q80.joblib"
+    ]
+  },
+  "artifact_hashes": {
+    "final_catboost.cbm": "92626143ea22264b6c0f4bbff6063e62a2efcf7705fddca54581675a88b91797",
+    "final_lr.joblib": "0ca1e2dbbea4b82011080d2c472fcdba7ff824771f44246eeae62bcee916eafb",
+    "final_price_hierarchical_q80.joblib": "9a4f8d72f4129855c3b36c95e7eacbd93b01d540208bcf75c7cdf036dbeae0a1",
+    "final_price_lightgbm_q80.joblib": "99b5b9c2c8d8e5f8dc3bfd2f282ef72356675d4f1d3813567aeaabaadd0fbcb3",
+    "final_vw.vw": "88746862d69b0cf9b3d549771e4e3fcbfbe831d3697fd71b8cf9100948b50a34",
+    "final_vw_adapter.joblib": "083e42fba09ef971ec0657ab728d96bf4e89344ce0cf90a0720875da667b5117"
+  }
+}

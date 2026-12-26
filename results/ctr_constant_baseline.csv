@@ -1,0 +1,2 @@
+model,val_log_loss,val_roc_auc,val_ap,val_brier,val_ece,threshold,temporal_log_loss,temporal_roc_auc,temporal_ap,temporal_brier,temporal_ece,temporal_precision,temporal_recall,temporal_f1,temporal_n,temporal_positives,feature_set,model_family
+constant_prior,0.3230457059651325,0.5,0.09879518072289156,0.0891379169812736,0.010159920888020285,0.08863525983487129,0.3094932762139163,0.5,0.09297971918876755,0.08435336533542315,0.0043444593538962545,0.09297971918876755,1.0,0.17013988010276906,6410,596,none,dummy_prior

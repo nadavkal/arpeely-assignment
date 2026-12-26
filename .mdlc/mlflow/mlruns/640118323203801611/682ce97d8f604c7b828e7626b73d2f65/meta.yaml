@@ -1,0 +1,14 @@
+artifact_uri: file:///Users/nadav-macbook/repos/arpeely-assignment/.mdlc/mlflow/mlruns/640118323203801611/682ce97d8f604c7b828e7626b73d2f65/artifacts
+end_time: 1798275585024
+entry_point_name: ''
+experiment_id: '640118323203801611'
+lifecycle_stage: active
+run_id: 682ce97d8f604c7b828e7626b73d2f65
+run_name: calibration__logistic_regression
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1798275585016
+status: 3
+tags: []
+user_id: nadav-macbook

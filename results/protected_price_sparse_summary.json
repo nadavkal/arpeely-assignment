@@ -1,0 +1,20 @@
+{
+  "global_q80": {
+    "n_supported_slots": 193,
+    "supported_coverage": 0.8013937282229965,
+    "sparse_rows": 10024,
+    "sparse_coverage": 0.7180766161213089
+  },
+  "hierarchical_q80": {
+    "n_supported_slots": 193,
+    "supported_coverage": 0.8013937282229965,
+    "sparse_rows": 10024,
+    "sparse_coverage": 0.7180766161213089
+  },
+  "lightgbm_q80": {
+    "n_supported_slots": 193,
+    "supported_coverage": 0.7626213952109125,
+    "sparse_rows": 10024,
+    "sparse_coverage": 0.708998403830806
+  }
+}

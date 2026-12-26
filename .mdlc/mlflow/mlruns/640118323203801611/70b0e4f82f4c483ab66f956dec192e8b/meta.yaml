@@ -1,0 +1,14 @@
+artifact_uri: file:///Users/nadav-macbook/repos/arpeely-assignment/.mdlc/mlflow/mlruns/640118323203801611/70b0e4f82f4c483ab66f956dec192e8b/artifacts
+end_time: 1798275438381
+entry_point_name: ''
+experiment_id: '640118323203801611'
+lifecycle_stage: active
+run_id: 70b0e4f82f4c483ab66f956dec192e8b
+run_name: calibration__vowpal_wabbit
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1798275438350
+status: 3
+tags: []
+user_id: nadav-macbook

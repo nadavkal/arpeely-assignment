@@ -1,0 +1,38 @@
+{
+  "seed": 42,
+  "protected_domain_frac": 0.2,
+  "time_fracs": [
+    0.7,
+    0.15,
+    0.15
+  ],
+  "n_domains_total": 8636,
+  "n_domains_protected": 1727,
+  "n_rows": 249232,
+  "split_counts": {
+    "dev_train": 137379,
+    "protected_test": 52976,
+    "dev_temporal": 29439,
+    "dev_val": 29438
+  },
+  "split_time_ranges": {
+    "dev_train": [
+      "2021-02-01 00:00:00.122461+00:00",
+      "2021-02-01 17:55:30.898277+00:00"
+    ],
+    "protected_test": [
+      "2021-02-01 00:00:02.197979+00:00",
+      "2021-02-01 23:59:59.927888+00:00"
+    ],
+    "dev_val": [
+      "2021-02-01 17:55:30.927178+00:00",
+      "2021-02-01 20:44:51.752311+00:00"
+    ],
+    "dev_temporal": [
+      "2021-02-01 20:44:51.954748+00:00",
+      "2021-02-01 23:59:59.756513+00:00"
+    ]
+  },
+  "protected_test_path": "data/processed/protected_test.csv",
+  "protected_test_sha256": "6429b189326835f7509b0b7153af21692d86ebff5112110749619c0a1bbbc96e"
+}

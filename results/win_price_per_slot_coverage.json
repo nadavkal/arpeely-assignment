@@ -1,0 +1,2441 @@
+{
+  "hierarchical_q": {
+    "target_q": 0.8,
+    "min_rows": 20,
+    "n_supported_slots": 133,
+    "supported_rows": 6824,
+    "supported_coverage": 0.7949882766705745,
+    "supported_per_slot_coverage_mean": 0.7967956676503096,
+    "supported_per_slot_coverage_median": 0.8032786885245902,
+    "supported_per_slot_abs_gap_mean": 0.08540677416517731,
+    "supported_slots_within_0_05": 52,
+    "sparse_rows": 7920,
+    "sparse_coverage": 0.8045454545454546,
+    "per_slot": [
+      {
+        "url": "007e5317865a2c8a56440c0610a34ee4",
+        "ad_slot": "7ec67d0a77688cbde4e078d6b428c896",
+        "n": 34,
+        "coverage": 0.7941176470588235
+      },
+      {
+        "url": "03e530effb70b83b1dc087b71207b311",
+        "ad_slot": "701557d8aab7be426a256bd8080da0e8",
+        "n": 24,
+        "coverage": 0.5416666666666666
+      },
+      {
+        "url": "0844e9949331956c9a73bfa95d74c194",
+        "ad_slot": "b72f582e031620e00cdd552e161f03df",
+        "n": 78,
+        "coverage": 0.8974358974358975
+      },
+      {
+        "url": "09c3951ce91e36e10285a925924e9cf3",
+        "ad_slot": "14ab9bd1bf30d0a6c8d14376d406a2a1",
+        "n": 21,
+        "coverage": 0.9523809523809523
+      },
+      {
+        "url": "109b2bdd2c1ca60eb8ddded4261db93a",
+        "ad_slot": "15ce2207a9f4335fc6372388b56afb67",
+        "n": 90,
+        "coverage": 0.7444444444444445
+      },
+      {
+        "url": "109b2bdd2c1ca60eb8ddded4261db93a",
+        "ad_slot": "5892101770c813feb1b2d5aa3411c5f2",
+        "n": 63,
+        "coverage": 0.7936507936507936
+      },
+      {
+        "url": "137ee79403be024070dbf9d31e729331",
+        "ad_slot": "3cca0e535f9eb923ab65cb4f56aada9e",
+        "n": 28,
+        "coverage": 0.8571428571428571
+      },
+      {
+        "url": "18c2e1839890f79c6d9417b380f98c44",
+        "ad_slot": "f961cd8e459de74494d579199b8a23fd",
+        "n": 33,
+        "coverage": 0.9393939393939394
+      },
+      {
+        "url": "1c52ad4ceafd7a12b52a2be49f69c8d9",
+        "ad_slot": "b72f582e031620e00cdd552e161f03df",
+        "n": 96,
+        "coverage": 0.8854166666666666
+      },
+      {
+        "url": "229d17733b90832e2350a76ef9542fc6",
+        "ad_slot": "d12d479efa1a020bf871b6120bc29a5f",
+        "n": 21,
+        "coverage": 0.9047619047619048
+      },
+      {
+        "url": "22afaee6a6562ab551bf240c2ded26e6",
+        "ad_slot": "bebb24fa06523995e6a0a68a73eabe5c",
+        "n": 28,
+        "coverage": 0.9285714285714286
+      },
+      {
+        "url": "22c9570889c3e1f88bf42af5754a906b",
+        "ad_slot": "b5ff55764d369601b83c7bf39014b371",
+        "n": 44,
+        "coverage": 0.8181818181818182
+      },
+      {
+        "url": "276a59c3ea18b39863c70436469a06bb",
+        "ad_slot": "8ae72e04cb481ac2a7ab730bfa313937",
+        "n": 26,
+        "coverage": 0.9230769230769231
+      },
+      {
+        "url": "2e14f82f96a3732eff1cf251d434bd3e",
+        "ad_slot": "e593211fa5a63fa219c6f3e268daf009",
+        "n": 117,
+        "coverage": 0.8888888888888888
+      },
+      {
+        "url": "30b6aec303ebac86b647285578fb433b",
+        "ad_slot": "931d0bd4431471f743950e1d9d6c9708",
+        "n": 28,
+        "coverage": 0.7857142857142857
+      },
+      {
+        "url": "32b8a669e1282f378fcd9979fc79b05c",
+        "ad_slot": "a9a4e45100a17a8ba72b4a472bde6be8",
+        "n": 44,
+        "coverage": 0.5
+      },
+      {
+        "url": "347787d250deda7e64c8ec85688431cd",
+        "ad_slot": "447be426adae1b0f96e779337c193f9e",
+        "n": 212,
+        "coverage": 0.8254716981132075
+      },
+      {
+        "url": "347787d250deda7e64c8ec85688431cd",
+        "ad_slot": "cf566bfb3813d744397494d415f4800d",
+        "n": 258,
+        "coverage": 0.813953488372093
+      },
+      {
+        "url": "36d39a45a5547f25996174ada1b86633",
+        "ad_slot": "1fba9ddfc4385a57a4ddedefb19d978c",
+        "n": 26,
+        "coverage": 0.7692307692307693
+      },
+      {
+        "url": "36d39a45a5547f25996174ada1b86633",
+        "ad_slot": "d848d548d36ad0caae79819a166cbb94",
+        "n": 27,
+        "coverage": 0.8148148148148148
+      },
+      {
+        "url": "397e7b5f783622e1305c940ad348bd76",
+        "ad_slot": "2ad0a271fc53f9f0e65149dd1b174b69",
+        "n": 24,
+        "coverage": 0.8333333333333334
+      },
+      {
+        "url": "40e7c1cd4f684c267dde6264133138de",
+        "ad_slot": "9a0db6cae1062c43d1a656fd039885bf",
+        "n": 46,
+        "coverage": 0.8913043478260869
+      },
+      {
+        "url": "4269714e4ed606c158c63cf78b353860",
+        "ad_slot": "adfc17a80c01d8476981ad751f67f6f8",
+        "n": 21,
+        "coverage": 0.8095238095238095
+      },
+      {
+        "url": "4dec7f4920860b90b3460b3fb3bd63a7",
+        "ad_slot": "cfebec6d013411729e9cc1225535f388",
+        "n": 26,
+        "coverage": 0.8846153846153846
+      },
+      {
+        "url": "4e2c5ba76c2b3f00271488cc11df9502",
+        "ad_slot": "a77efd858fcfa199927c9a867c71aea1",
+        "n": 22,
+        "coverage": 0.7727272727272727
+      },
+      {
+        "url": "4fc3d6dcfd3995825728c0913c941ce2",
+        "ad_slot": "79121fcecdd3caeb4a6d707da21cde92",
+        "n": 28,
+        "coverage": 0.7142857142857143
+      },
+      {
+        "url": "5044938a284155ab039f83ce3a688a39",
+        "ad_slot": "2b206b147db7aa30b99b8407c4118d82",
+        "n": 21,
+        "coverage": 0.6190476190476191
+      },
+      {
+        "url": "54886b299a9a0066148f009609acc076",
+        "ad_slot": "9276fa053e03670e1dbc07262941495c",
+        "n": 37,
+        "coverage": 0.972972972972973
+      },
+      {
+        "url": "54886b299a9a0066148f009609acc076",
+        "ad_slot": "af7e70bd6ff2acf66de3795f6e1b0864",
+        "n": 44,
+        "coverage": 0.7954545454545454
+      },
+      {
+        "url": "54886b299a9a0066148f009609acc076",
+        "ad_slot": "f7d89dde50f4d23e4a684a6c7900e883",
+        "n": 38,
+        "coverage": 0.6842105263157895
+      },
+      {
+        "url": "56dd74941f101509057fd15beb4b0cab",
+        "ad_slot": "9fc85e7a55a7eaa9ec870a987defe285",
+        "n": 535,
+        "coverage": 0.6747663551401869
+      },
+      {
+        "url": "590d7f919696ac40bb567a7cac1b26e2",
+        "ad_slot": "7fa17b3ef4b1f10019f3e8eb3c03c0f3",
+        "n": 29,
+        "coverage": 0.7586206896551724
+      },
+      {
+        "url": "60e4fe1353138cf9d9b67c6e427ae507",
+        "ad_slot": "2ad0a271fc53f9f0e65149dd1b174b69",
+        "n": 21,
+        "coverage": 0.8095238095238095
+      },
+      {
+        "url": "64f6f7fa4b35d329307f828dbb30b910",
+        "ad_slot": "f2198a1a650eb488e6538af99007e63a",
+        "n": 64,
+        "coverage": 0.703125
+      },
+      {
+        "url": "6712358060334b39ba5268b08250865f",
+        "ad_slot": "6fdd8fd9c86fd7e61b0cf82d4452ff3c",
+        "n": 26,
+        "coverage": 0.8461538461538461
+      },
+      {
+        "url": "6724b30f82ca419ae6652252d4cb1908",
+        "ad_slot": "3f03e284ed4be9ddddcabf8cb92c9403",
+        "n": 32,
+        "coverage": 0.84375
+      },
+      {
+        "url": "679d7e07b7090dcfe3395d3ce92be659",
+        "ad_slot": "54f53570859390c008666046caae12aa",
+        "n": 20,
+        "coverage": 1.0
+      },
+      {
+        "url": "68f1891d293daf9693ad2f96f542eb46",
+        "ad_slot": "f4b50e84c2ea1e5dffad4892d77a7411",
+        "n": 58,
+        "coverage": 0.7931034482758621
+      },
+      {
+        "url": "6c4ba5254a4cf36cce00f7ee9ce1c9a5",
+        "ad_slot": "5892101770c813feb1b2d5aa3411c5f2",
+        "n": 27,
+        "coverage": 0.7777777777777778
+      },
+      {
+        "url": "6f42bc8309262f0410052052bddd0a4e",
+        "ad_slot": "00f422b1731536285160f44a55faa8d4",
+        "n": 25,
+        "coverage": 0.76
+      },
+      {
+        "url": "6f42bc8309262f0410052052bddd0a4e",
+        "ad_slot": "09b1a3b955fca685f67368db26c1ffdf",
+        "n": 51,
+        "coverage": 0.8235294117647058
+      },
+      {
+        "url": "6f42bc8309262f0410052052bddd0a4e",
+        "ad_slot": "173a911c54e6b4cf18561f5075db4f06",
+        "n": 20,
+        "coverage": 0.85
+      },
+      {
+        "url": "6f42bc8309262f0410052052bddd0a4e",
+        "ad_slot": "26dfc16a93cb7398b82c98a020ac06cd",
+        "n": 24,
+        "coverage": 0.75
+      },
+      {
+        "url": "6f42bc8309262f0410052052bddd0a4e",
+        "ad_slot": "2912462a7b191d8c1ea36a5f4aecd605",
+        "n": 23,
+        "coverage": 0.782608695652174
+      },
+      {
+        "url": "6f42bc8309262f0410052052bddd0a4e",
+        "ad_slot": "2dec94733a24ab8514eba29d3150dc1f",
+        "n": 186,
+        "coverage": 0.7795698924731183
+      },
+      {
+        "url": "6f42bc8309262f0410052052bddd0a4e",
+        "ad_slot": "2ecc07267d27b17d98505fb0a1206b2f",
+        "n": 24,
+        "coverage": 0.75
+      },
+      {
+        "url": "6f42bc8309262f0410052052bddd0a4e",
+        "ad_slot": "2f89a007db4bcaed56af83d858562a7d",
+        "n": 21,
+        "coverage": 0.8095238095238095
+      },
+      {
+        "url": "6f42bc8309262f0410052052bddd0a4e",
+        "ad_slot": "37fd272a3439a9dc3d2180b7d0a0282f",
+        "n": 40,
+        "coverage": 0.65
+      },
+      {
+        "url": "6f42bc8309262f0410052052bddd0a4e",
+        "ad_slot": "399a735ddd9cfeaa53a514ff0f5f12ad",
+        "n": 20,
+        "coverage": 0.6
+      },
+      {
+        "url": "6f42bc8309262f0410052052bddd0a4e",
+        "ad_slot": "4b17f9ba5a794c6bde18201e668e8885",
+        "n": 24,
+        "coverage": 0.625
+      },
+      {
+        "url": "6f42bc8309262f0410052052bddd0a4e",
+        "ad_slot": "6b2396da7c68864c8288124b8112c200",
+        "n": 26,
+        "coverage": 0.8846153846153846
+      },
+      {
+        "url": "6f42bc8309262f0410052052bddd0a4e",
+        "ad_slot": "728c676956b38ad815fad193f2c69c68",
+        "n": 61,
+        "coverage": 0.7540983606557377
+      },
+      {
+        "url": "6f42bc8309262f0410052052bddd0a4e",
+        "ad_slot": "7d84ac69b29cc56c927da58eadb28b98",
+        "n": 21,
+        "coverage": 0.8095238095238095
+      },
+      {
+        "url": "6f42bc8309262f0410052052bddd0a4e",
+        "ad_slot": "832edf24cffa212d4948e10c0dc89b6e",
+        "n": 28,
+        "coverage": 0.6428571428571429
+      },
+      {
+        "url": "6f42bc8309262f0410052052bddd0a4e",
+        "ad_slot": "8e11e6351e376d1438742883bddbc12b",
+        "n": 28,
+        "coverage": 0.7857142857142857
+      },
+      {
+        "url": "6f42bc8309262f0410052052bddd0a4e",
+        "ad_slot": "9f627593ecb94bd7504f6fbca325ca36",
+        "n": 28,
+        "coverage": 0.7857142857142857
+      },
+      {
+        "url": "6f42bc8309262f0410052052bddd0a4e",
+        "ad_slot": "a71bde6c1ff724371bd8457f6c27180f",
+        "n": 22,
+        "coverage": 0.8636363636363636
+      },
+      {
+        "url": "6f42bc8309262f0410052052bddd0a4e",
+        "ad_slot": "aab4ed5d16e2b523f2e85e631b630919",
+        "n": 30,
+        "coverage": 0.7
+      },
+      {
+        "url": "6f42bc8309262f0410052052bddd0a4e",
+        "ad_slot": "bc453ac78981c48ee3604cff041749ee",
+        "n": 49,
+        "coverage": 0.7346938775510204
+      },
+      {
+        "url": "6f42bc8309262f0410052052bddd0a4e",
+        "ad_slot": "c91aa60e6b71ed78639999eb9d2462db",
+        "n": 44,
+        "coverage": 0.6136363636363636
+      },
+      {
+        "url": "6f42bc8309262f0410052052bddd0a4e",
+        "ad_slot": "d04846342bdc5c827f5c2f3dd7035dc8",
+        "n": 23,
+        "coverage": 0.782608695652174
+      },
+      {
+        "url": "6f42bc8309262f0410052052bddd0a4e",
+        "ad_slot": "d44b4c0cd9fb81ab6cf53b4b57ce4dc2",
+        "n": 23,
+        "coverage": 0.9565217391304348
+      },
+      {
+        "url": "6f42bc8309262f0410052052bddd0a4e",
+        "ad_slot": "df15a2d44942aaf0f54e4c90bc1b94e9",
+        "n": 93,
+        "coverage": 0.6559139784946236
+      },
+      {
+        "url": "6f42bc8309262f0410052052bddd0a4e",
+        "ad_slot": "eec38bdbd55b12afd24196cd2f392299",
+        "n": 45,
+        "coverage": 0.6666666666666666
+      },
+      {
+        "url": "6f4dbaddc1d7ea68d3a5ce5fb6b1313d",
+        "ad_slot": "f527610df0924481739b3a292ff84c68",
+        "n": 42,
+        "coverage": 0.8809523809523809
+      },
+      {
+        "url": "7013e2aad886db9e2e9d010eaa4509ab",
+        "ad_slot": "87119a486451f6fb8b00b2a0089ae18c",
+        "n": 24,
+        "coverage": 0.875
+      },
+      {
+        "url": "7127f7bcd2294cc4f810a7a352313b68",
+        "ad_slot": "2f659fa74d0e2bc0ff94c7c472d3bd68",
+        "n": 34,
+        "coverage": 0.8823529411764706
+      },
+      {
+        "url": "7357189d237ec651ec7f7794d1ca317f",
+        "ad_slot": "dbbdc3150d35041cb468a4cc87a2532c",
+        "n": 24,
+        "coverage": 0.9166666666666666
+      },
+      {
+        "url": "7acd54ffd06fd054d495ebf633cf4700",
+        "ad_slot": "b72f582e031620e00cdd552e161f03df",
+        "n": 63,
+        "coverage": 0.8412698412698413
+      },
+      {
+        "url": "7dc3af6a8b8b4c57aa963b9a52ee0fba",
+        "ad_slot": "1fd3c3af6b7ba32733cfa0b0dc492ba0",
+        "n": 29,
+        "coverage": 0.7931034482758621
+      },
+      {
+        "url": "7dc3af6a8b8b4c57aa963b9a52ee0fba",
+        "ad_slot": "b08b9dd5ebb5e9bec09e925d358c3110",
+        "n": 25,
+        "coverage": 0.8
+      },
+      {
+        "url": "7e3585bd8080b515500d01df4db207ae",
+        "ad_slot": "61f16bf4d8b48a798f8e0184e9b1dbaf",
+        "n": 29,
+        "coverage": 0.8620689655172413
+      },
+      {
+        "url": "7f4f8a21b286eda85763da1751d07232",
+        "ad_slot": "26e1a77e36e8be1181caa90c418d3567",
+        "n": 20,
+        "coverage": 0.9
+      },
+      {
+        "url": "8184b61d7a23cb0c4608859728c5975b",
+        "ad_slot": "2ad0a271fc53f9f0e65149dd1b174b69",
+        "n": 24,
+        "coverage": 0.9166666666666666
+      },
+      {
+        "url": "8604c2c765cb3a45d03d6d2270611324",
+        "ad_slot": "6db13fa940306a05da36dd9c58c56dcd",
+        "n": 24,
+        "coverage": 0.7916666666666666
+      },
+      {
+        "url": "8d90eea93b6df13efd45e1dcde1d9941",
+        "ad_slot": "6b139623c7632a6196e6b03d29c104bc",
+        "n": 65,
+        "coverage": 0.8923076923076924
+      },
+      {
+        "url": "8de886111b9726e3420a4d7219237b27",
+        "ad_slot": "14175836faa5a1efe45568ace9ffbbc7",
+        "n": 24,
+        "coverage": 0.9583333333333334
+      },
+      {
+        "url": "91a1a061ae81aa6ad228c4cd71833c70",
+        "ad_slot": "6fe70a055cf9746307b8c3cb732a8fe3",
+        "n": 26,
+        "coverage": 0.9230769230769231
+      },
+      {
+        "url": "91a1a061ae81aa6ad228c4cd71833c70",
+        "ad_slot": "7002461c3775e9dec35561a5f831bd27",
+        "n": 22,
+        "coverage": 0.8636363636363636
+      },
+      {
+        "url": "91a1a061ae81aa6ad228c4cd71833c70",
+        "ad_slot": "ba1bf40bb0dc5cba10f7e23ff4fd252a",
+        "n": 20,
+        "coverage": 0.8
+      },
+      {
+        "url": "91a1a061ae81aa6ad228c4cd71833c70",
+        "ad_slot": "da3e1807e500fdaa65d6af36e101ee2d",
+        "n": 23,
+        "coverage": 0.8260869565217391
+      },
+      {
+        "url": "9882f3ac1ef2664c09f41f6309c94df8",
+        "ad_slot": "ee52ff2419412172fb9bb48379ae746f",
+        "n": 127,
+        "coverage": 0.5039370078740157
+      },
+      {
+        "url": "98f174459dbcb5126ec93f92e4bd363a",
+        "ad_slot": "0b712c6d4a47b763f8b887eb7c30bc8d",
+        "n": 30,
+        "coverage": 0.8
+      },
+      {
+        "url": "98f174459dbcb5126ec93f92e4bd363a",
+        "ad_slot": "26d4dbb6e9b99998112ea54b0829fb06",
+        "n": 24,
+        "coverage": 0.7083333333333334
+      },
+      {
+        "url": "98f174459dbcb5126ec93f92e4bd363a",
+        "ad_slot": "5060ac55e8953920d6677042bcb763fa",
+        "n": 23,
+        "coverage": 0.782608695652174
+      },
+      {
+        "url": "98f174459dbcb5126ec93f92e4bd363a",
+        "ad_slot": "a2e9680f71cf8909be697be008248052",
+        "n": 21,
+        "coverage": 0.6666666666666666
+      },
+      {
+        "url": "98f174459dbcb5126ec93f92e4bd363a",
+        "ad_slot": "c0625d0a8e5053865da702ecd47772ee",
+        "n": 25,
+        "coverage": 0.68
+      },
+      {
+        "url": "98f174459dbcb5126ec93f92e4bd363a",
+        "ad_slot": "dd65c3ff6978a273ab01fbf5d034cbb1",
+        "n": 21,
+        "coverage": 0.7142857142857143
+      },
+      {
+        "url": "a591bef30bb9eeaebe15083631c4cd61",
+        "ad_slot": "77d539f4160df0d8d02de2078968ea78",
+        "n": 30,
+        "coverage": 0.6333333333333333
+      },
+      {
+        "url": "a7d849da0ffab9ea081b47d5ceccd752",
+        "ad_slot": "796acd5d04eb32fa1eefaadf378fd293",
+        "n": 21,
+        "coverage": 0.9523809523809523
+      },
+      {
+        "url": "a96a1b6580c8df5bf5033ece37c56a53",
+        "ad_slot": "23634fd15938eeb0258597626f4c2bc0",
+        "n": 20,
+        "coverage": 0.95
+      },
+      {
+        "url": "a96a1b6580c8df5bf5033ece37c56a53",
+        "ad_slot": "5060ac55e8953920d6677042bcb763fa",
+        "n": 21,
+        "coverage": 0.9523809523809523
+      },
+      {
+        "url": "a96a1b6580c8df5bf5033ece37c56a53",
+        "ad_slot": "5ea89d96b55612853519b946d6daf509",
+        "n": 22,
+        "coverage": 0.7727272727272727
+      },
+      {
+        "url": "ad06828903142015e99c451536fa8b3c",
+        "ad_slot": "6bd2d56d594dd1cb463620aebec78476",
+        "n": 59,
+        "coverage": 0.711864406779661
+      },
+      {
+        "url": "ad06828903142015e99c451536fa8b3c",
+        "ad_slot": "dbbdc3150d35041cb468a4cc87a2532c",
+        "n": 47,
+        "coverage": 0.8723404255319149
+      },
+      {
+        "url": "ade4c6b0fc050f13b97d79b132882cfe",
+        "ad_slot": "b0760bf879a921b86dfab12e9e358da0",
+        "n": 110,
+        "coverage": 0.8909090909090909
+      },
+      {
+        "url": "ae2008b7b7a86765b30b041ed497fc23",
+        "ad_slot": "b08b9dd5ebb5e9bec09e925d358c3110",
+        "n": 22,
+        "coverage": 0.7727272727272727
+      },
+      {
+        "url": "ae86e738ca4ca1bc575422f3a7512fb1",
+        "ad_slot": "809d374070747ce7d908ef18942259bb",
+        "n": 21,
+        "coverage": 0.8095238095238095
+      },
+      {
+        "url": "aeb1310b4c4b2683a3bb716c5b489469",
+        "ad_slot": "080d61ab646f5cc3af394b64ae33ec94",
+        "n": 72,
+        "coverage": 0.8611111111111112
+      },
+      {
+        "url": "b4a821a65887837d3e2382d549c679d7",
+        "ad_slot": "15ce2207a9f4335fc6372388b56afb67",
+        "n": 156,
+        "coverage": 0.8653846153846154
+      },
+      {
+        "url": "b4a821a65887837d3e2382d549c679d7",
+        "ad_slot": "5892101770c813feb1b2d5aa3411c5f2",
+        "n": 93,
+        "coverage": 0.7956989247311828
+      },
+      {
+        "url": "b4a821a65887837d3e2382d549c679d7",
+        "ad_slot": "a8d691e15e16df28e8851777f9622fa9",
+        "n": 25,
+        "coverage": 0.56
+      },
+      {
+        "url": "b6500da717c406362728036542a8a8f3",
+        "ad_slot": "0b712c6d4a47b763f8b887eb7c30bc8d",
+        "n": 39,
+        "coverage": 0.717948717948718
+      },
+      {
+        "url": "b6500da717c406362728036542a8a8f3",
+        "ad_slot": "23634fd15938eeb0258597626f4c2bc0",
+        "n": 43,
+        "coverage": 0.9534883720930233
+      },
+      {
+        "url": "b6500da717c406362728036542a8a8f3",
+        "ad_slot": "239ab96fc7db6509562929fa60cf5a62",
+        "n": 26,
+        "coverage": 0.8076923076923077
+      },
+      {
+        "url": "b6500da717c406362728036542a8a8f3",
+        "ad_slot": "26d4dbb6e9b99998112ea54b0829fb06",
+        "n": 26,
+        "coverage": 0.6538461538461539
+      },
+      {
+        "url": "b6500da717c406362728036542a8a8f3",
+        "ad_slot": "3528cc70290e7bd2510bc49d6b4a3ff8",
+        "n": 24,
+        "coverage": 0.7083333333333334
+      },
+      {
+        "url": "b6500da717c406362728036542a8a8f3",
+        "ad_slot": "5ea89d96b55612853519b946d6daf509",
+        "n": 21,
+        "coverage": 0.7619047619047619
+      },
+      {
+        "url": "b6500da717c406362728036542a8a8f3",
+        "ad_slot": "701557d8aab7be426a256bd8080da0e8",
+        "n": 25,
+        "coverage": 0.8
+      },
+      {
+        "url": "b6500da717c406362728036542a8a8f3",
+        "ad_slot": "b216fdf7f2182076b1c243168a3076eb",
+        "n": 32,
+        "coverage": 0.8125
+      },
+      {
+        "url": "b6500da717c406362728036542a8a8f3",
+        "ad_slot": "c0625d0a8e5053865da702ecd47772ee",
+        "n": 23,
+        "coverage": 0.782608695652174
+      },
+      {
+        "url": "b6500da717c406362728036542a8a8f3",
+        "ad_slot": "dd65c3ff6978a273ab01fbf5d034cbb1",
+        "n": 26,
+        "coverage": 0.6538461538461539
+      },
+      {
+        "url": "b6500da717c406362728036542a8a8f3",
+        "ad_slot": "f462f4a3d13f839a6d0a318fa616d2fd",
+        "n": 23,
+        "coverage": 0.6956521739130435
+      },
+      {
+        "url": "bc1593b009158ee58d698b18ad29c71d",
+        "ad_slot": "4145466e052e9019fd30cb21a38efe33",
+        "n": 33,
+        "coverage": 0.15151515151515152
+      },
+      {
+        "url": "bc4bf8c445c93fe40b692fc22f8e723c",
+        "ad_slot": "adfc17a80c01d8476981ad751f67f6f8",
+        "n": 22,
+        "coverage": 0.9090909090909091
+      },
+      {
+        "url": "bd083ac758466b2d79522b4e10e24ec9",
+        "ad_slot": "1aa335751ffb0f86f8680e70aae0c134",
+        "n": 36,
+        "coverage": 0.8888888888888888
+      },
+      {
+        "url": "bf402eb820de6b20f90f75aecd9d8ae1",
+        "ad_slot": "66e093dd6083554d7b47ae785bedad7d",
+        "n": 22,
+        "coverage": 0.9090909090909091
+      },
+      {
+        "url": "bf70c08ac7ad604c8d89d3044f4c82ea",
+        "ad_slot": "1af60ae4a65278dc1115c6b7ecef513b",
+        "n": 283,
+        "coverage": 0.8833922261484098
+      },
+      {
+        "url": "c0f96d059711c705eccbcbcd374b0706",
+        "ad_slot": "08b9c8c99736a006a177c7e7c1d83eea",
+        "n": 44,
+        "coverage": 0.9318181818181818
+      },
+      {
+        "url": "c65900e48d704d5cc8b2c5dc0c4f9043",
+        "ad_slot": "9f08193b4d66b6ca72562a83d2c99137",
+        "n": 61,
+        "coverage": 0.8032786885245902
+      },
+      {
+        "url": "c90ad884842a6084aa4887b521b709e9",
+        "ad_slot": "e14fab938b7c29a4c8226bb6977d792d",
+        "n": 33,
+        "coverage": 0.9393939393939394
+      },
+      {
+        "url": "c942528cece6adb4b2c9b7b39ab7ea16",
+        "ad_slot": "59a7cd1159a998e6c522d57b70be3be6",
+        "n": 26,
+        "coverage": 0.6538461538461539
+      },
+      {
+        "url": "d0e2c90dccd9cc85ef73d1a833db3ffe",
+        "ad_slot": "7f3ae007aa4018f56ea17885d3ea8432",
+        "n": 22,
+        "coverage": 0.9090909090909091
+      },
+      {
+        "url": "d0ed5d14c6d8f7517943aae0ffa8c087",
+        "ad_slot": "fc962fde231a7ea7c7816fc83e817d51",
+        "n": 24,
+        "coverage": 0.9583333333333334
+      },
+      {
+        "url": "d68ad1ef6546f563e30fb13e35480ba2",
+        "ad_slot": "cd140ff7c46a4b88e0b2889b63883d2f",
+        "n": 20,
+        "coverage": 0.85
+      },
+      {
+        "url": "d68ad1ef6546f563e30fb13e35480ba2",
+        "ad_slot": "ed31375e9fcb8cb4ce338e573ab9e7f0",
+        "n": 26,
+        "coverage": 0.9615384615384616
+      },
+      {
+        "url": "e2184c7a3b6b7087fa2a0ce1fd009b0c",
+        "ad_slot": "d5d60b0882b0a628f344026771665c61",
+        "n": 47,
+        "coverage": 0.7446808510638298
+      },
+      {
+        "url": "e5ceceff3fd99f142c4974649527d148",
+        "ad_slot": "40d2f089f7ce3206df1ae3bd5861d968",
+        "n": 22,
+        "coverage": 0.6818181818181818
+      },
+      {
+        "url": "f2b784b12a244b330c23cf5b09409e48",
+        "ad_slot": "9fc85e7a55a7eaa9ec870a987defe285",
+        "n": 516,
+        "coverage": 0.8682170542635659
+      },
+      {
+        "url": "f507d7419b1135d51625d31096cd307b",
+        "ad_slot": "6e00a3b449d7a3641efbf51824c43531",
+        "n": 93,
+        "coverage": 0.8279569892473119
+      },
+      {
+        "url": "f857d56523afcd220d9eb2dfda1f75d1",
+        "ad_slot": "c50e80ed6498eb65bd9ccbd381dac0e7",
+        "n": 188,
+        "coverage": 0.7978723404255319
+      },
+      {
+        "url": "f91ea11cb20a18e62914560ed38f995d",
+        "ad_slot": "3df7cfb8fafdc5aadd67b0f4b95839c0",
+        "n": 45,
+        "coverage": 0.8222222222222222
+      },
+      {
+        "url": "fe749e7287402783ee09638305af00ad",
+        "ad_slot": "c09ec73965c756ecb9894ba2398d1848",
+        "n": 49,
+        "coverage": 0.7755102040816326
+      }
+    ]
+  },
+  "global_q": {
+    "target_q": 0.8,
+    "min_rows": 20,
+    "n_supported_slots": 133,
+    "supported_rows": 6824,
+    "supported_coverage": 0.8462778429073857,
+    "supported_per_slot_coverage_mean": 0.813681080349015,
+    "supported_per_slot_coverage_median": 0.8636363636363636,
+    "supported_per_slot_abs_gap_mean": 0.14516419711644574,
+    "supported_slots_within_0_05": 26,
+    "sparse_rows": 7920,
+    "sparse_coverage": 0.7881313131313131,
+    "per_slot": [
+      {
+        "url": "007e5317865a2c8a56440c0610a34ee4",
+        "ad_slot": "7ec67d0a77688cbde4e078d6b428c896",
+        "n": 34,
+        "coverage": 0.9705882352941176
+      },
+      {
+        "url": "03e530effb70b83b1dc087b71207b311",
+        "ad_slot": "701557d8aab7be426a256bd8080da0e8",
+        "n": 24,
+        "coverage": 0.8333333333333334
+      },
+      {
+        "url": "0844e9949331956c9a73bfa95d74c194",
+        "ad_slot": "b72f582e031620e00cdd552e161f03df",
+        "n": 78,
+        "coverage": 0.9743589743589743
+      },
+      {
+        "url": "09c3951ce91e36e10285a925924e9cf3",
+        "ad_slot": "14ab9bd1bf30d0a6c8d14376d406a2a1",
+        "n": 21,
+        "coverage": 0.9523809523809523
+      },
+      {
+        "url": "109b2bdd2c1ca60eb8ddded4261db93a",
+        "ad_slot": "15ce2207a9f4335fc6372388b56afb67",
+        "n": 90,
+        "coverage": 0.8555555555555555
+      },
+      {
+        "url": "109b2bdd2c1ca60eb8ddded4261db93a",
+        "ad_slot": "5892101770c813feb1b2d5aa3411c5f2",
+        "n": 63,
+        "coverage": 0.7142857142857143
+      },
+      {
+        "url": "137ee79403be024070dbf9d31e729331",
+        "ad_slot": "3cca0e535f9eb923ab65cb4f56aada9e",
+        "n": 28,
+        "coverage": 0.9642857142857143
+      },
+      {
+        "url": "18c2e1839890f79c6d9417b380f98c44",
+        "ad_slot": "f961cd8e459de74494d579199b8a23fd",
+        "n": 33,
+        "coverage": 1.0
+      },
+      {
+        "url": "1c52ad4ceafd7a12b52a2be49f69c8d9",
+        "ad_slot": "b72f582e031620e00cdd552e161f03df",
+        "n": 96,
+        "coverage": 0.9270833333333334
+      },
+      {
+        "url": "229d17733b90832e2350a76ef9542fc6",
+        "ad_slot": "d12d479efa1a020bf871b6120bc29a5f",
+        "n": 21,
+        "coverage": 0.9523809523809523
+      },
+      {
+        "url": "22afaee6a6562ab551bf240c2ded26e6",
+        "ad_slot": "bebb24fa06523995e6a0a68a73eabe5c",
+        "n": 28,
+        "coverage": 0.9642857142857143
+      },
+      {
+        "url": "22c9570889c3e1f88bf42af5754a906b",
+        "ad_slot": "b5ff55764d369601b83c7bf39014b371",
+        "n": 44,
+        "coverage": 0.9318181818181818
+      },
+      {
+        "url": "276a59c3ea18b39863c70436469a06bb",
+        "ad_slot": "8ae72e04cb481ac2a7ab730bfa313937",
+        "n": 26,
+        "coverage": 0.9230769230769231
+      },
+      {
+        "url": "2e14f82f96a3732eff1cf251d434bd3e",
+        "ad_slot": "e593211fa5a63fa219c6f3e268daf009",
+        "n": 117,
+        "coverage": 0.8803418803418803
+      },
+      {
+        "url": "30b6aec303ebac86b647285578fb433b",
+        "ad_slot": "931d0bd4431471f743950e1d9d6c9708",
+        "n": 28,
+        "coverage": 0.75
+      },
+      {
+        "url": "32b8a669e1282f378fcd9979fc79b05c",
+        "ad_slot": "a9a4e45100a17a8ba72b4a472bde6be8",
+        "n": 44,
+        "coverage": 0.8181818181818182
+      },
+      {
+        "url": "347787d250deda7e64c8ec85688431cd",
+        "ad_slot": "447be426adae1b0f96e779337c193f9e",
+        "n": 212,
+        "coverage": 0.9858490566037735
+      },
+      {
+        "url": "347787d250deda7e64c8ec85688431cd",
+        "ad_slot": "cf566bfb3813d744397494d415f4800d",
+        "n": 258,
+        "coverage": 0.9844961240310077
+      },
+      {
+        "url": "36d39a45a5547f25996174ada1b86633",
+        "ad_slot": "1fba9ddfc4385a57a4ddedefb19d978c",
+        "n": 26,
+        "coverage": 0.6538461538461539
+      },
+      {
+        "url": "36d39a45a5547f25996174ada1b86633",
+        "ad_slot": "d848d548d36ad0caae79819a166cbb94",
+        "n": 27,
+        "coverage": 0.7407407407407407
+      },
+      {
+        "url": "397e7b5f783622e1305c940ad348bd76",
+        "ad_slot": "2ad0a271fc53f9f0e65149dd1b174b69",
+        "n": 24,
+        "coverage": 0.8333333333333334
+      },
+      {
+        "url": "40e7c1cd4f684c267dde6264133138de",
+        "ad_slot": "9a0db6cae1062c43d1a656fd039885bf",
+        "n": 46,
+        "coverage": 0.9565217391304348
+      },
+      {
+        "url": "4269714e4ed606c158c63cf78b353860",
+        "ad_slot": "adfc17a80c01d8476981ad751f67f6f8",
+        "n": 21,
+        "coverage": 1.0
+      },
+      {
+        "url": "4dec7f4920860b90b3460b3fb3bd63a7",
+        "ad_slot": "cfebec6d013411729e9cc1225535f388",
+        "n": 26,
+        "coverage": 0.5769230769230769
+      },
+      {
+        "url": "4e2c5ba76c2b3f00271488cc11df9502",
+        "ad_slot": "a77efd858fcfa199927c9a867c71aea1",
+        "n": 22,
+        "coverage": 0.9545454545454546
+      },
+      {
+        "url": "4fc3d6dcfd3995825728c0913c941ce2",
+        "ad_slot": "79121fcecdd3caeb4a6d707da21cde92",
+        "n": 28,
+        "coverage": 0.4642857142857143
+      },
+      {
+        "url": "5044938a284155ab039f83ce3a688a39",
+        "ad_slot": "2b206b147db7aa30b99b8407c4118d82",
+        "n": 21,
+        "coverage": 0.38095238095238093
+      },
+      {
+        "url": "54886b299a9a0066148f009609acc076",
+        "ad_slot": "9276fa053e03670e1dbc07262941495c",
+        "n": 37,
+        "coverage": 1.0
+      },
+      {
+        "url": "54886b299a9a0066148f009609acc076",
+        "ad_slot": "af7e70bd6ff2acf66de3795f6e1b0864",
+        "n": 44,
+        "coverage": 1.0
+      },
+      {
+        "url": "54886b299a9a0066148f009609acc076",
+        "ad_slot": "f7d89dde50f4d23e4a684a6c7900e883",
+        "n": 38,
+        "coverage": 0.9736842105263158
+      },
+      {
+        "url": "56dd74941f101509057fd15beb4b0cab",
+        "ad_slot": "9fc85e7a55a7eaa9ec870a987defe285",
+        "n": 535,
+        "coverage": 0.9962616822429906
+      },
+      {
+        "url": "590d7f919696ac40bb567a7cac1b26e2",
+        "ad_slot": "7fa17b3ef4b1f10019f3e8eb3c03c0f3",
+        "n": 29,
+        "coverage": 1.0
+      },
+      {
+        "url": "60e4fe1353138cf9d9b67c6e427ae507",
+        "ad_slot": "2ad0a271fc53f9f0e65149dd1b174b69",
+        "n": 21,
+        "coverage": 0.9047619047619048
+      },
+      {
+        "url": "64f6f7fa4b35d329307f828dbb30b910",
+        "ad_slot": "f2198a1a650eb488e6538af99007e63a",
+        "n": 64,
+        "coverage": 0.75
+      },
+      {
+        "url": "6712358060334b39ba5268b08250865f",
+        "ad_slot": "6fdd8fd9c86fd7e61b0cf82d4452ff3c",
+        "n": 26,
+        "coverage": 0.6538461538461539
+      },
+      {
+        "url": "6724b30f82ca419ae6652252d4cb1908",
+        "ad_slot": "3f03e284ed4be9ddddcabf8cb92c9403",
+        "n": 32,
+        "coverage": 0.5625
+      },
+      {
+        "url": "679d7e07b7090dcfe3395d3ce92be659",
+        "ad_slot": "54f53570859390c008666046caae12aa",
+        "n": 20,
+        "coverage": 1.0
+      },
+      {
+        "url": "68f1891d293daf9693ad2f96f542eb46",
+        "ad_slot": "f4b50e84c2ea1e5dffad4892d77a7411",
+        "n": 58,
+        "coverage": 0.7931034482758621
+      },
+      {
+        "url": "6c4ba5254a4cf36cce00f7ee9ce1c9a5",
+        "ad_slot": "5892101770c813feb1b2d5aa3411c5f2",
+        "n": 27,
+        "coverage": 1.0
+      },
+      {
+        "url": "6f42bc8309262f0410052052bddd0a4e",
+        "ad_slot": "00f422b1731536285160f44a55faa8d4",
+        "n": 25,
+        "coverage": 0.92
+      },
+      {
+        "url": "6f42bc8309262f0410052052bddd0a4e",
+        "ad_slot": "09b1a3b955fca685f67368db26c1ffdf",
+        "n": 51,
+        "coverage": 0.9215686274509803
+      },
+      {
+        "url": "6f42bc8309262f0410052052bddd0a4e",
+        "ad_slot": "173a911c54e6b4cf18561f5075db4f06",
+        "n": 20,
+        "coverage": 0.95
+      },
+      {
+        "url": "6f42bc8309262f0410052052bddd0a4e",
+        "ad_slot": "26dfc16a93cb7398b82c98a020ac06cd",
+        "n": 24,
+        "coverage": 0.9166666666666666
+      },
+      {
+        "url": "6f42bc8309262f0410052052bddd0a4e",
+        "ad_slot": "2912462a7b191d8c1ea36a5f4aecd605",
+        "n": 23,
+        "coverage": 0.8695652173913043
+      },
+      {
+        "url": "6f42bc8309262f0410052052bddd0a4e",
+        "ad_slot": "2dec94733a24ab8514eba29d3150dc1f",
+        "n": 186,
+        "coverage": 0.9408602150537635
+      },
+      {
+        "url": "6f42bc8309262f0410052052bddd0a4e",
+        "ad_slot": "2ecc07267d27b17d98505fb0a1206b2f",
+        "n": 24,
+        "coverage": 0.9166666666666666
+      },
+      {
+        "url": "6f42bc8309262f0410052052bddd0a4e",
+        "ad_slot": "2f89a007db4bcaed56af83d858562a7d",
+        "n": 21,
+        "coverage": 0.8095238095238095
+      },
+      {
+        "url": "6f42bc8309262f0410052052bddd0a4e",
+        "ad_slot": "37fd272a3439a9dc3d2180b7d0a0282f",
+        "n": 40,
+        "coverage": 0.675
+      },
+      {
+        "url": "6f42bc8309262f0410052052bddd0a4e",
+        "ad_slot": "399a735ddd9cfeaa53a514ff0f5f12ad",
+        "n": 20,
+        "coverage": 0.8
+      },
+      {
+        "url": "6f42bc8309262f0410052052bddd0a4e",
+        "ad_slot": "4b17f9ba5a794c6bde18201e668e8885",
+        "n": 24,
+        "coverage": 0.625
+      },
+      {
+        "url": "6f42bc8309262f0410052052bddd0a4e",
+        "ad_slot": "6b2396da7c68864c8288124b8112c200",
+        "n": 26,
+        "coverage": 0.9615384615384616
+      },
+      {
+        "url": "6f42bc8309262f0410052052bddd0a4e",
+        "ad_slot": "728c676956b38ad815fad193f2c69c68",
+        "n": 61,
+        "coverage": 0.7868852459016393
+      },
+      {
+        "url": "6f42bc8309262f0410052052bddd0a4e",
+        "ad_slot": "7d84ac69b29cc56c927da58eadb28b98",
+        "n": 21,
+        "coverage": 1.0
+      },
+      {
+        "url": "6f42bc8309262f0410052052bddd0a4e",
+        "ad_slot": "832edf24cffa212d4948e10c0dc89b6e",
+        "n": 28,
+        "coverage": 0.8571428571428571
+      },
+      {
+        "url": "6f42bc8309262f0410052052bddd0a4e",
+        "ad_slot": "8e11e6351e376d1438742883bddbc12b",
+        "n": 28,
+        "coverage": 0.9285714285714286
+      },
+      {
+        "url": "6f42bc8309262f0410052052bddd0a4e",
+        "ad_slot": "9f627593ecb94bd7504f6fbca325ca36",
+        "n": 28,
+        "coverage": 0.8214285714285714
+      },
+      {
+        "url": "6f42bc8309262f0410052052bddd0a4e",
+        "ad_slot": "a71bde6c1ff724371bd8457f6c27180f",
+        "n": 22,
+        "coverage": 0.8636363636363636
+      },
+      {
+        "url": "6f42bc8309262f0410052052bddd0a4e",
+        "ad_slot": "aab4ed5d16e2b523f2e85e631b630919",
+        "n": 30,
+        "coverage": 0.7
+      },
+      {
+        "url": "6f42bc8309262f0410052052bddd0a4e",
+        "ad_slot": "bc453ac78981c48ee3604cff041749ee",
+        "n": 49,
+        "coverage": 0.7959183673469388
+      },
+      {
+        "url": "6f42bc8309262f0410052052bddd0a4e",
+        "ad_slot": "c91aa60e6b71ed78639999eb9d2462db",
+        "n": 44,
+        "coverage": 0.7727272727272727
+      },
+      {
+        "url": "6f42bc8309262f0410052052bddd0a4e",
+        "ad_slot": "d04846342bdc5c827f5c2f3dd7035dc8",
+        "n": 23,
+        "coverage": 0.782608695652174
+      },
+      {
+        "url": "6f42bc8309262f0410052052bddd0a4e",
+        "ad_slot": "d44b4c0cd9fb81ab6cf53b4b57ce4dc2",
+        "n": 23,
+        "coverage": 1.0
+      },
+      {
+        "url": "6f42bc8309262f0410052052bddd0a4e",
+        "ad_slot": "df15a2d44942aaf0f54e4c90bc1b94e9",
+        "n": 93,
+        "coverage": 0.6559139784946236
+      },
+      {
+        "url": "6f42bc8309262f0410052052bddd0a4e",
+        "ad_slot": "eec38bdbd55b12afd24196cd2f392299",
+        "n": 45,
+        "coverage": 0.7555555555555555
+      },
+      {
+        "url": "6f4dbaddc1d7ea68d3a5ce5fb6b1313d",
+        "ad_slot": "f527610df0924481739b3a292ff84c68",
+        "n": 42,
+        "coverage": 0.9761904761904762
+      },
+      {
+        "url": "7013e2aad886db9e2e9d010eaa4509ab",
+        "ad_slot": "87119a486451f6fb8b00b2a0089ae18c",
+        "n": 24,
+        "coverage": 0.875
+      },
+      {
+        "url": "7127f7bcd2294cc4f810a7a352313b68",
+        "ad_slot": "2f659fa74d0e2bc0ff94c7c472d3bd68",
+        "n": 34,
+        "coverage": 0.20588235294117646
+      },
+      {
+        "url": "7357189d237ec651ec7f7794d1ca317f",
+        "ad_slot": "dbbdc3150d35041cb468a4cc87a2532c",
+        "n": 24,
+        "coverage": 1.0
+      },
+      {
+        "url": "7acd54ffd06fd054d495ebf633cf4700",
+        "ad_slot": "b72f582e031620e00cdd552e161f03df",
+        "n": 63,
+        "coverage": 0.9206349206349206
+      },
+      {
+        "url": "7dc3af6a8b8b4c57aa963b9a52ee0fba",
+        "ad_slot": "1fd3c3af6b7ba32733cfa0b0dc492ba0",
+        "n": 29,
+        "coverage": 0.7241379310344828
+      },
+      {
+        "url": "7dc3af6a8b8b4c57aa963b9a52ee0fba",
+        "ad_slot": "b08b9dd5ebb5e9bec09e925d358c3110",
+        "n": 25,
+        "coverage": 0.56
+      },
+      {
+        "url": "7e3585bd8080b515500d01df4db207ae",
+        "ad_slot": "61f16bf4d8b48a798f8e0184e9b1dbaf",
+        "n": 29,
+        "coverage": 0.1724137931034483
+      },
+      {
+        "url": "7f4f8a21b286eda85763da1751d07232",
+        "ad_slot": "26e1a77e36e8be1181caa90c418d3567",
+        "n": 20,
+        "coverage": 0.85
+      },
+      {
+        "url": "8184b61d7a23cb0c4608859728c5975b",
+        "ad_slot": "2ad0a271fc53f9f0e65149dd1b174b69",
+        "n": 24,
+        "coverage": 1.0
+      },
+      {
+        "url": "8604c2c765cb3a45d03d6d2270611324",
+        "ad_slot": "6db13fa940306a05da36dd9c58c56dcd",
+        "n": 24,
+        "coverage": 0.875
+      },
+      {
+        "url": "8d90eea93b6df13efd45e1dcde1d9941",
+        "ad_slot": "6b139623c7632a6196e6b03d29c104bc",
+        "n": 65,
+        "coverage": 0.8923076923076924
+      },
+      {
+        "url": "8de886111b9726e3420a4d7219237b27",
+        "ad_slot": "14175836faa5a1efe45568ace9ffbbc7",
+        "n": 24,
+        "coverage": 0.9166666666666666
+      },
+      {
+        "url": "91a1a061ae81aa6ad228c4cd71833c70",
+        "ad_slot": "6fe70a055cf9746307b8c3cb732a8fe3",
+        "n": 26,
+        "coverage": 1.0
+      },
+      {
+        "url": "91a1a061ae81aa6ad228c4cd71833c70",
+        "ad_slot": "7002461c3775e9dec35561a5f831bd27",
+        "n": 22,
+        "coverage": 0.8636363636363636
+      },
+      {
+        "url": "91a1a061ae81aa6ad228c4cd71833c70",
+        "ad_slot": "ba1bf40bb0dc5cba10f7e23ff4fd252a",
+        "n": 20,
+        "coverage": 0.85
+      },
+      {
+        "url": "91a1a061ae81aa6ad228c4cd71833c70",
+        "ad_slot": "da3e1807e500fdaa65d6af36e101ee2d",
+        "n": 23,
+        "coverage": 0.8260869565217391
+      },
+      {
+        "url": "9882f3ac1ef2664c09f41f6309c94df8",
+        "ad_slot": "ee52ff2419412172fb9bb48379ae746f",
+        "n": 127,
+        "coverage": 0.9921259842519685
+      },
+      {
+        "url": "98f174459dbcb5126ec93f92e4bd363a",
+        "ad_slot": "0b712c6d4a47b763f8b887eb7c30bc8d",
+        "n": 30,
+        "coverage": 0.9
+      },
+      {
+        "url": "98f174459dbcb5126ec93f92e4bd363a",
+        "ad_slot": "26d4dbb6e9b99998112ea54b0829fb06",
+        "n": 24,
+        "coverage": 0.75
+      },
+      {
+        "url": "98f174459dbcb5126ec93f92e4bd363a",
+        "ad_slot": "5060ac55e8953920d6677042bcb763fa",
+        "n": 23,
+        "coverage": 0.8260869565217391
+      },
+      {
+        "url": "98f174459dbcb5126ec93f92e4bd363a",
+        "ad_slot": "a2e9680f71cf8909be697be008248052",
+        "n": 21,
+        "coverage": 0.7619047619047619
+      },
+      {
+        "url": "98f174459dbcb5126ec93f92e4bd363a",
+        "ad_slot": "c0625d0a8e5053865da702ecd47772ee",
+        "n": 25,
+        "coverage": 0.76
+      },
+      {
+        "url": "98f174459dbcb5126ec93f92e4bd363a",
+        "ad_slot": "dd65c3ff6978a273ab01fbf5d034cbb1",
+        "n": 21,
+        "coverage": 0.8095238095238095
+      },
+      {
+        "url": "a591bef30bb9eeaebe15083631c4cd61",
+        "ad_slot": "77d539f4160df0d8d02de2078968ea78",
+        "n": 30,
+        "coverage": 0.4
+      },
+      {
+        "url": "a7d849da0ffab9ea081b47d5ceccd752",
+        "ad_slot": "796acd5d04eb32fa1eefaadf378fd293",
+        "n": 21,
+        "coverage": 0.9523809523809523
+      },
+      {
+        "url": "a96a1b6580c8df5bf5033ece37c56a53",
+        "ad_slot": "23634fd15938eeb0258597626f4c2bc0",
+        "n": 20,
+        "coverage": 0.95
+      },
+      {
+        "url": "a96a1b6580c8df5bf5033ece37c56a53",
+        "ad_slot": "5060ac55e8953920d6677042bcb763fa",
+        "n": 21,
+        "coverage": 0.9523809523809523
+      },
+      {
+        "url": "a96a1b6580c8df5bf5033ece37c56a53",
+        "ad_slot": "5ea89d96b55612853519b946d6daf509",
+        "n": 22,
+        "coverage": 0.7727272727272727
+      },
+      {
+        "url": "ad06828903142015e99c451536fa8b3c",
+        "ad_slot": "6bd2d56d594dd1cb463620aebec78476",
+        "n": 59,
+        "coverage": 0.9322033898305084
+      },
+      {
+        "url": "ad06828903142015e99c451536fa8b3c",
+        "ad_slot": "dbbdc3150d35041cb468a4cc87a2532c",
+        "n": 47,
+        "coverage": 0.9787234042553191
+      },
+      {
+        "url": "ade4c6b0fc050f13b97d79b132882cfe",
+        "ad_slot": "b0760bf879a921b86dfab12e9e358da0",
+        "n": 110,
+        "coverage": 0.9636363636363636
+      },
+      {
+        "url": "ae2008b7b7a86765b30b041ed497fc23",
+        "ad_slot": "b08b9dd5ebb5e9bec09e925d358c3110",
+        "n": 22,
+        "coverage": 0.6363636363636364
+      },
+      {
+        "url": "ae86e738ca4ca1bc575422f3a7512fb1",
+        "ad_slot": "809d374070747ce7d908ef18942259bb",
+        "n": 21,
+        "coverage": 0.8095238095238095
+      },
+      {
+        "url": "aeb1310b4c4b2683a3bb716c5b489469",
+        "ad_slot": "080d61ab646f5cc3af394b64ae33ec94",
+        "n": 72,
+        "coverage": 0.8611111111111112
+      },
+      {
+        "url": "b4a821a65887837d3e2382d549c679d7",
+        "ad_slot": "15ce2207a9f4335fc6372388b56afb67",
+        "n": 156,
+        "coverage": 0.6794871794871795
+      },
+      {
+        "url": "b4a821a65887837d3e2382d549c679d7",
+        "ad_slot": "5892101770c813feb1b2d5aa3411c5f2",
+        "n": 93,
+        "coverage": 0.3333333333333333
+      },
+      {
+        "url": "b4a821a65887837d3e2382d549c679d7",
+        "ad_slot": "a8d691e15e16df28e8851777f9622fa9",
+        "n": 25,
+        "coverage": 0.56
+      },
+      {
+        "url": "b6500da717c406362728036542a8a8f3",
+        "ad_slot": "0b712c6d4a47b763f8b887eb7c30bc8d",
+        "n": 39,
+        "coverage": 0.7692307692307693
+      },
+      {
+        "url": "b6500da717c406362728036542a8a8f3",
+        "ad_slot": "23634fd15938eeb0258597626f4c2bc0",
+        "n": 43,
+        "coverage": 0.9534883720930233
+      },
+      {
+        "url": "b6500da717c406362728036542a8a8f3",
+        "ad_slot": "239ab96fc7db6509562929fa60cf5a62",
+        "n": 26,
+        "coverage": 0.8461538461538461
+      },
+      {
+        "url": "b6500da717c406362728036542a8a8f3",
+        "ad_slot": "26d4dbb6e9b99998112ea54b0829fb06",
+        "n": 26,
+        "coverage": 0.7692307692307693
+      },
+      {
+        "url": "b6500da717c406362728036542a8a8f3",
+        "ad_slot": "3528cc70290e7bd2510bc49d6b4a3ff8",
+        "n": 24,
+        "coverage": 0.9166666666666666
+      },
+      {
+        "url": "b6500da717c406362728036542a8a8f3",
+        "ad_slot": "5ea89d96b55612853519b946d6daf509",
+        "n": 21,
+        "coverage": 0.8571428571428571
+      },
+      {
+        "url": "b6500da717c406362728036542a8a8f3",
+        "ad_slot": "701557d8aab7be426a256bd8080da0e8",
+        "n": 25,
+        "coverage": 0.88
+      },
+      {
+        "url": "b6500da717c406362728036542a8a8f3",
+        "ad_slot": "b216fdf7f2182076b1c243168a3076eb",
+        "n": 32,
+        "coverage": 0.875
+      },
+      {
+        "url": "b6500da717c406362728036542a8a8f3",
+        "ad_slot": "c0625d0a8e5053865da702ecd47772ee",
+        "n": 23,
+        "coverage": 0.8695652173913043
+      },
+      {
+        "url": "b6500da717c406362728036542a8a8f3",
+        "ad_slot": "dd65c3ff6978a273ab01fbf5d034cbb1",
+        "n": 26,
+        "coverage": 0.7692307692307693
+      },
+      {
+        "url": "b6500da717c406362728036542a8a8f3",
+        "ad_slot": "f462f4a3d13f839a6d0a318fa616d2fd",
+        "n": 23,
+        "coverage": 0.7391304347826086
+      },
+      {
+        "url": "bc1593b009158ee58d698b18ad29c71d",
+        "ad_slot": "4145466e052e9019fd30cb21a38efe33",
+        "n": 33,
+        "coverage": 0.15151515151515152
+      },
+      {
+        "url": "bc4bf8c445c93fe40b692fc22f8e723c",
+        "ad_slot": "adfc17a80c01d8476981ad751f67f6f8",
+        "n": 22,
+        "coverage": 0.9545454545454546
+      },
+      {
+        "url": "bd083ac758466b2d79522b4e10e24ec9",
+        "ad_slot": "1aa335751ffb0f86f8680e70aae0c134",
+        "n": 36,
+        "coverage": 0.027777777777777776
+      },
+      {
+        "url": "bf402eb820de6b20f90f75aecd9d8ae1",
+        "ad_slot": "66e093dd6083554d7b47ae785bedad7d",
+        "n": 22,
+        "coverage": 0.7272727272727273
+      },
+      {
+        "url": "bf70c08ac7ad604c8d89d3044f4c82ea",
+        "ad_slot": "1af60ae4a65278dc1115c6b7ecef513b",
+        "n": 283,
+        "coverage": 0.6713780918727915
+      },
+      {
+        "url": "c0f96d059711c705eccbcbcd374b0706",
+        "ad_slot": "08b9c8c99736a006a177c7e7c1d83eea",
+        "n": 44,
+        "coverage": 0.9318181818181818
+      },
+      {
+        "url": "c65900e48d704d5cc8b2c5dc0c4f9043",
+        "ad_slot": "9f08193b4d66b6ca72562a83d2c99137",
+        "n": 61,
+        "coverage": 0.8524590163934426
+      },
+      {
+        "url": "c90ad884842a6084aa4887b521b709e9",
+        "ad_slot": "e14fab938b7c29a4c8226bb6977d792d",
+        "n": 33,
+        "coverage": 0.9393939393939394
+      },
+      {
+        "url": "c942528cece6adb4b2c9b7b39ab7ea16",
+        "ad_slot": "59a7cd1159a998e6c522d57b70be3be6",
+        "n": 26,
+        "coverage": 0.6538461538461539
+      },
+      {
+        "url": "d0e2c90dccd9cc85ef73d1a833db3ffe",
+        "ad_slot": "7f3ae007aa4018f56ea17885d3ea8432",
+        "n": 22,
+        "coverage": 1.0
+      },
+      {
+        "url": "d0ed5d14c6d8f7517943aae0ffa8c087",
+        "ad_slot": "fc962fde231a7ea7c7816fc83e817d51",
+        "n": 24,
+        "coverage": 0.9583333333333334
+      },
+      {
+        "url": "d68ad1ef6546f563e30fb13e35480ba2",
+        "ad_slot": "cd140ff7c46a4b88e0b2889b63883d2f",
+        "n": 20,
+        "coverage": 0.7
+      },
+      {
+        "url": "d68ad1ef6546f563e30fb13e35480ba2",
+        "ad_slot": "ed31375e9fcb8cb4ce338e573ab9e7f0",
+        "n": 26,
+        "coverage": 0.9615384615384616
+      },
+      {
+        "url": "e2184c7a3b6b7087fa2a0ce1fd009b0c",
+        "ad_slot": "d5d60b0882b0a628f344026771665c61",
+        "n": 47,
+        "coverage": 0.7021276595744681
+      },
+      {
+        "url": "e5ceceff3fd99f142c4974649527d148",
+        "ad_slot": "40d2f089f7ce3206df1ae3bd5861d968",
+        "n": 22,
+        "coverage": 0.045454545454545456
+      },
+      {
+        "url": "f2b784b12a244b330c23cf5b09409e48",
+        "ad_slot": "9fc85e7a55a7eaa9ec870a987defe285",
+        "n": 516,
+        "coverage": 1.0
+      },
+      {
+        "url": "f507d7419b1135d51625d31096cd307b",
+        "ad_slot": "6e00a3b449d7a3641efbf51824c43531",
+        "n": 93,
+        "coverage": 0.7849462365591398
+      },
+      {
+        "url": "f857d56523afcd220d9eb2dfda1f75d1",
+        "ad_slot": "c50e80ed6498eb65bd9ccbd381dac0e7",
+        "n": 188,
+        "coverage": 0.75
+      },
+      {
+        "url": "f91ea11cb20a18e62914560ed38f995d",
+        "ad_slot": "3df7cfb8fafdc5aadd67b0f4b95839c0",
+        "n": 45,
+        "coverage": 0.4888888888888889
+      },
+      {
+        "url": "fe749e7287402783ee09638305af00ad",
+        "ad_slot": "c09ec73965c756ecb9894ba2398d1848",
+        "n": 49,
+        "coverage": 0.9795918367346939
+      }
+    ]
+  },
+  "lightgbm_quantile_q": {
+    "target_q": 0.8,
+    "min_rows": 20,
+    "n_supported_slots": 133,
+    "supported_rows": 6824,
+    "supported_coverage": 0.7330011723329426,
+    "supported_per_slot_coverage_mean": 0.7663952380172548,
+    "supported_per_slot_coverage_median": 0.7727272727272727,
+    "supported_per_slot_abs_gap_mean": 0.0934134736026031,
+    "supported_slots_within_0_05": 41,
+    "sparse_rows": 7920,
+    "sparse_coverage": 0.7646464646464647,
+    "per_slot": [
+      {
+        "url": "007e5317865a2c8a56440c0610a34ee4",
+        "ad_slot": "7ec67d0a77688cbde4e078d6b428c896",
+        "n": 34,
+        "coverage": 0.8529411764705882
+      },
+      {
+        "url": "03e530effb70b83b1dc087b71207b311",
+        "ad_slot": "701557d8aab7be426a256bd8080da0e8",
+        "n": 24,
+        "coverage": 0.7916666666666666
+      },
+      {
+        "url": "0844e9949331956c9a73bfa95d74c194",
+        "ad_slot": "b72f582e031620e00cdd552e161f03df",
+        "n": 78,
+        "coverage": 0.8974358974358975
+      },
+      {
+        "url": "09c3951ce91e36e10285a925924e9cf3",
+        "ad_slot": "14ab9bd1bf30d0a6c8d14376d406a2a1",
+        "n": 21,
+        "coverage": 0.9047619047619048
+      },
+      {
+        "url": "109b2bdd2c1ca60eb8ddded4261db93a",
+        "ad_slot": "15ce2207a9f4335fc6372388b56afb67",
+        "n": 90,
+        "coverage": 0.6777777777777778
+      },
+      {
+        "url": "109b2bdd2c1ca60eb8ddded4261db93a",
+        "ad_slot": "5892101770c813feb1b2d5aa3411c5f2",
+        "n": 63,
+        "coverage": 0.6349206349206349
+      },
+      {
+        "url": "137ee79403be024070dbf9d31e729331",
+        "ad_slot": "3cca0e535f9eb923ab65cb4f56aada9e",
+        "n": 28,
+        "coverage": 0.9642857142857143
+      },
+      {
+        "url": "18c2e1839890f79c6d9417b380f98c44",
+        "ad_slot": "f961cd8e459de74494d579199b8a23fd",
+        "n": 33,
+        "coverage": 0.9393939393939394
+      },
+      {
+        "url": "1c52ad4ceafd7a12b52a2be49f69c8d9",
+        "ad_slot": "b72f582e031620e00cdd552e161f03df",
+        "n": 96,
+        "coverage": 0.8333333333333334
+      },
+      {
+        "url": "229d17733b90832e2350a76ef9542fc6",
+        "ad_slot": "d12d479efa1a020bf871b6120bc29a5f",
+        "n": 21,
+        "coverage": 0.8571428571428571
+      },
+      {
+        "url": "22afaee6a6562ab551bf240c2ded26e6",
+        "ad_slot": "bebb24fa06523995e6a0a68a73eabe5c",
+        "n": 28,
+        "coverage": 0.8928571428571429
+      },
+      {
+        "url": "22c9570889c3e1f88bf42af5754a906b",
+        "ad_slot": "b5ff55764d369601b83c7bf39014b371",
+        "n": 44,
+        "coverage": 0.7727272727272727
+      },
+      {
+        "url": "276a59c3ea18b39863c70436469a06bb",
+        "ad_slot": "8ae72e04cb481ac2a7ab730bfa313937",
+        "n": 26,
+        "coverage": 0.8461538461538461
+      },
+      {
+        "url": "2e14f82f96a3732eff1cf251d434bd3e",
+        "ad_slot": "e593211fa5a63fa219c6f3e268daf009",
+        "n": 117,
+        "coverage": 0.9230769230769231
+      },
+      {
+        "url": "30b6aec303ebac86b647285578fb433b",
+        "ad_slot": "931d0bd4431471f743950e1d9d6c9708",
+        "n": 28,
+        "coverage": 0.7857142857142857
+      },
+      {
+        "url": "32b8a669e1282f378fcd9979fc79b05c",
+        "ad_slot": "a9a4e45100a17a8ba72b4a472bde6be8",
+        "n": 44,
+        "coverage": 0.8181818181818182
+      },
+      {
+        "url": "347787d250deda7e64c8ec85688431cd",
+        "ad_slot": "447be426adae1b0f96e779337c193f9e",
+        "n": 212,
+        "coverage": 0.7358490566037735
+      },
+      {
+        "url": "347787d250deda7e64c8ec85688431cd",
+        "ad_slot": "cf566bfb3813d744397494d415f4800d",
+        "n": 258,
+        "coverage": 0.7403100775193798
+      },
+      {
+        "url": "36d39a45a5547f25996174ada1b86633",
+        "ad_slot": "1fba9ddfc4385a57a4ddedefb19d978c",
+        "n": 26,
+        "coverage": 0.7307692307692307
+      },
+      {
+        "url": "36d39a45a5547f25996174ada1b86633",
+        "ad_slot": "d848d548d36ad0caae79819a166cbb94",
+        "n": 27,
+        "coverage": 0.9259259259259259
+      },
+      {
+        "url": "397e7b5f783622e1305c940ad348bd76",
+        "ad_slot": "2ad0a271fc53f9f0e65149dd1b174b69",
+        "n": 24,
+        "coverage": 0.7916666666666666
+      },
+      {
+        "url": "40e7c1cd4f684c267dde6264133138de",
+        "ad_slot": "9a0db6cae1062c43d1a656fd039885bf",
+        "n": 46,
+        "coverage": 0.9130434782608695
+      },
+      {
+        "url": "4269714e4ed606c158c63cf78b353860",
+        "ad_slot": "adfc17a80c01d8476981ad751f67f6f8",
+        "n": 21,
+        "coverage": 0.8571428571428571
+      },
+      {
+        "url": "4dec7f4920860b90b3460b3fb3bd63a7",
+        "ad_slot": "cfebec6d013411729e9cc1225535f388",
+        "n": 26,
+        "coverage": 0.8461538461538461
+      },
+      {
+        "url": "4e2c5ba76c2b3f00271488cc11df9502",
+        "ad_slot": "a77efd858fcfa199927c9a867c71aea1",
+        "n": 22,
+        "coverage": 0.8636363636363636
+      },
+      {
+        "url": "4fc3d6dcfd3995825728c0913c941ce2",
+        "ad_slot": "79121fcecdd3caeb4a6d707da21cde92",
+        "n": 28,
+        "coverage": 0.7857142857142857
+      },
+      {
+        "url": "5044938a284155ab039f83ce3a688a39",
+        "ad_slot": "2b206b147db7aa30b99b8407c4118d82",
+        "n": 21,
+        "coverage": 0.6190476190476191
+      },
+      {
+        "url": "54886b299a9a0066148f009609acc076",
+        "ad_slot": "9276fa053e03670e1dbc07262941495c",
+        "n": 37,
+        "coverage": 0.9459459459459459
+      },
+      {
+        "url": "54886b299a9a0066148f009609acc076",
+        "ad_slot": "af7e70bd6ff2acf66de3795f6e1b0864",
+        "n": 44,
+        "coverage": 0.8409090909090909
+      },
+      {
+        "url": "54886b299a9a0066148f009609acc076",
+        "ad_slot": "f7d89dde50f4d23e4a684a6c7900e883",
+        "n": 38,
+        "coverage": 0.631578947368421
+      },
+      {
+        "url": "56dd74941f101509057fd15beb4b0cab",
+        "ad_slot": "9fc85e7a55a7eaa9ec870a987defe285",
+        "n": 535,
+        "coverage": 0.5869158878504673
+      },
+      {
+        "url": "590d7f919696ac40bb567a7cac1b26e2",
+        "ad_slot": "7fa17b3ef4b1f10019f3e8eb3c03c0f3",
+        "n": 29,
+        "coverage": 0.6896551724137931
+      },
+      {
+        "url": "60e4fe1353138cf9d9b67c6e427ae507",
+        "ad_slot": "2ad0a271fc53f9f0e65149dd1b174b69",
+        "n": 21,
+        "coverage": 0.42857142857142855
+      },
+      {
+        "url": "64f6f7fa4b35d329307f828dbb30b910",
+        "ad_slot": "f2198a1a650eb488e6538af99007e63a",
+        "n": 64,
+        "coverage": 0.703125
+      },
+      {
+        "url": "6712358060334b39ba5268b08250865f",
+        "ad_slot": "6fdd8fd9c86fd7e61b0cf82d4452ff3c",
+        "n": 26,
+        "coverage": 0.6538461538461539
+      },
+      {
+        "url": "6724b30f82ca419ae6652252d4cb1908",
+        "ad_slot": "3f03e284ed4be9ddddcabf8cb92c9403",
+        "n": 32,
+        "coverage": 0.71875
+      },
+      {
+        "url": "679d7e07b7090dcfe3395d3ce92be659",
+        "ad_slot": "54f53570859390c008666046caae12aa",
+        "n": 20,
+        "coverage": 0.65
+      },
+      {
+        "url": "68f1891d293daf9693ad2f96f542eb46",
+        "ad_slot": "f4b50e84c2ea1e5dffad4892d77a7411",
+        "n": 58,
+        "coverage": 0.6724137931034483
+      },
+      {
+        "url": "6c4ba5254a4cf36cce00f7ee9ce1c9a5",
+        "ad_slot": "5892101770c813feb1b2d5aa3411c5f2",
+        "n": 27,
+        "coverage": 0.6296296296296297
+      },
+      {
+        "url": "6f42bc8309262f0410052052bddd0a4e",
+        "ad_slot": "00f422b1731536285160f44a55faa8d4",
+        "n": 25,
+        "coverage": 0.92
+      },
+      {
+        "url": "6f42bc8309262f0410052052bddd0a4e",
+        "ad_slot": "09b1a3b955fca685f67368db26c1ffdf",
+        "n": 51,
+        "coverage": 0.803921568627451
+      },
+      {
+        "url": "6f42bc8309262f0410052052bddd0a4e",
+        "ad_slot": "173a911c54e6b4cf18561f5075db4f06",
+        "n": 20,
+        "coverage": 0.75
+      },
+      {
+        "url": "6f42bc8309262f0410052052bddd0a4e",
+        "ad_slot": "26dfc16a93cb7398b82c98a020ac06cd",
+        "n": 24,
+        "coverage": 0.7083333333333334
+      },
+      {
+        "url": "6f42bc8309262f0410052052bddd0a4e",
+        "ad_slot": "2912462a7b191d8c1ea36a5f4aecd605",
+        "n": 23,
+        "coverage": 0.7391304347826086
+      },
+      {
+        "url": "6f42bc8309262f0410052052bddd0a4e",
+        "ad_slot": "2dec94733a24ab8514eba29d3150dc1f",
+        "n": 186,
+        "coverage": 0.8118279569892473
+      },
+      {
+        "url": "6f42bc8309262f0410052052bddd0a4e",
+        "ad_slot": "2ecc07267d27b17d98505fb0a1206b2f",
+        "n": 24,
+        "coverage": 0.75
+      },
+      {
+        "url": "6f42bc8309262f0410052052bddd0a4e",
+        "ad_slot": "2f89a007db4bcaed56af83d858562a7d",
+        "n": 21,
+        "coverage": 0.7619047619047619
+      },
+      {
+        "url": "6f42bc8309262f0410052052bddd0a4e",
+        "ad_slot": "37fd272a3439a9dc3d2180b7d0a0282f",
+        "n": 40,
+        "coverage": 0.725
+      },
+      {
+        "url": "6f42bc8309262f0410052052bddd0a4e",
+        "ad_slot": "399a735ddd9cfeaa53a514ff0f5f12ad",
+        "n": 20,
+        "coverage": 0.5
+      },
+      {
+        "url": "6f42bc8309262f0410052052bddd0a4e",
+        "ad_slot": "4b17f9ba5a794c6bde18201e668e8885",
+        "n": 24,
+        "coverage": 0.5833333333333334
+      },
+      {
+        "url": "6f42bc8309262f0410052052bddd0a4e",
+        "ad_slot": "6b2396da7c68864c8288124b8112c200",
+        "n": 26,
+        "coverage": 0.8076923076923077
+      },
+      {
+        "url": "6f42bc8309262f0410052052bddd0a4e",
+        "ad_slot": "728c676956b38ad815fad193f2c69c68",
+        "n": 61,
+        "coverage": 0.7049180327868853
+      },
+      {
+        "url": "6f42bc8309262f0410052052bddd0a4e",
+        "ad_slot": "7d84ac69b29cc56c927da58eadb28b98",
+        "n": 21,
+        "coverage": 0.7619047619047619
+      },
+      {
+        "url": "6f42bc8309262f0410052052bddd0a4e",
+        "ad_slot": "832edf24cffa212d4948e10c0dc89b6e",
+        "n": 28,
+        "coverage": 0.7857142857142857
+      },
+      {
+        "url": "6f42bc8309262f0410052052bddd0a4e",
+        "ad_slot": "8e11e6351e376d1438742883bddbc12b",
+        "n": 28,
+        "coverage": 0.8571428571428571
+      },
+      {
+        "url": "6f42bc8309262f0410052052bddd0a4e",
+        "ad_slot": "9f627593ecb94bd7504f6fbca325ca36",
+        "n": 28,
+        "coverage": 0.6785714285714286
+      },
+      {
+        "url": "6f42bc8309262f0410052052bddd0a4e",
+        "ad_slot": "a71bde6c1ff724371bd8457f6c27180f",
+        "n": 22,
+        "coverage": 0.8181818181818182
+      },
+      {
+        "url": "6f42bc8309262f0410052052bddd0a4e",
+        "ad_slot": "aab4ed5d16e2b523f2e85e631b630919",
+        "n": 30,
+        "coverage": 0.6
+      },
+      {
+        "url": "6f42bc8309262f0410052052bddd0a4e",
+        "ad_slot": "bc453ac78981c48ee3604cff041749ee",
+        "n": 49,
+        "coverage": 0.6530612244897959
+      },
+      {
+        "url": "6f42bc8309262f0410052052bddd0a4e",
+        "ad_slot": "c91aa60e6b71ed78639999eb9d2462db",
+        "n": 44,
+        "coverage": 0.5681818181818182
+      },
+      {
+        "url": "6f42bc8309262f0410052052bddd0a4e",
+        "ad_slot": "d04846342bdc5c827f5c2f3dd7035dc8",
+        "n": 23,
+        "coverage": 0.7391304347826086
+      },
+      {
+        "url": "6f42bc8309262f0410052052bddd0a4e",
+        "ad_slot": "d44b4c0cd9fb81ab6cf53b4b57ce4dc2",
+        "n": 23,
+        "coverage": 0.9130434782608695
+      },
+      {
+        "url": "6f42bc8309262f0410052052bddd0a4e",
+        "ad_slot": "df15a2d44942aaf0f54e4c90bc1b94e9",
+        "n": 93,
+        "coverage": 0.7311827956989247
+      },
+      {
+        "url": "6f42bc8309262f0410052052bddd0a4e",
+        "ad_slot": "eec38bdbd55b12afd24196cd2f392299",
+        "n": 45,
+        "coverage": 0.7777777777777778
+      },
+      {
+        "url": "6f4dbaddc1d7ea68d3a5ce5fb6b1313d",
+        "ad_slot": "f527610df0924481739b3a292ff84c68",
+        "n": 42,
+        "coverage": 0.8333333333333334
+      },
+      {
+        "url": "7013e2aad886db9e2e9d010eaa4509ab",
+        "ad_slot": "87119a486451f6fb8b00b2a0089ae18c",
+        "n": 24,
+        "coverage": 0.875
+      },
+      {
+        "url": "7127f7bcd2294cc4f810a7a352313b68",
+        "ad_slot": "2f659fa74d0e2bc0ff94c7c472d3bd68",
+        "n": 34,
+        "coverage": 0.7647058823529411
+      },
+      {
+        "url": "7357189d237ec651ec7f7794d1ca317f",
+        "ad_slot": "dbbdc3150d35041cb468a4cc87a2532c",
+        "n": 24,
+        "coverage": 0.9166666666666666
+      },
+      {
+        "url": "7acd54ffd06fd054d495ebf633cf4700",
+        "ad_slot": "b72f582e031620e00cdd552e161f03df",
+        "n": 63,
+        "coverage": 0.7936507936507936
+      },
+      {
+        "url": "7dc3af6a8b8b4c57aa963b9a52ee0fba",
+        "ad_slot": "1fd3c3af6b7ba32733cfa0b0dc492ba0",
+        "n": 29,
+        "coverage": 0.7931034482758621
+      },
+      {
+        "url": "7dc3af6a8b8b4c57aa963b9a52ee0fba",
+        "ad_slot": "b08b9dd5ebb5e9bec09e925d358c3110",
+        "n": 25,
+        "coverage": 0.76
+      },
+      {
+        "url": "7e3585bd8080b515500d01df4db207ae",
+        "ad_slot": "61f16bf4d8b48a798f8e0184e9b1dbaf",
+        "n": 29,
+        "coverage": 0.7586206896551724
+      },
+      {
+        "url": "7f4f8a21b286eda85763da1751d07232",
+        "ad_slot": "26e1a77e36e8be1181caa90c418d3567",
+        "n": 20,
+        "coverage": 0.8
+      },
+      {
+        "url": "8184b61d7a23cb0c4608859728c5975b",
+        "ad_slot": "2ad0a271fc53f9f0e65149dd1b174b69",
+        "n": 24,
+        "coverage": 0.6666666666666666
+      },
+      {
+        "url": "8604c2c765cb3a45d03d6d2270611324",
+        "ad_slot": "6db13fa940306a05da36dd9c58c56dcd",
+        "n": 24,
+        "coverage": 0.75
+      },
+      {
+        "url": "8d90eea93b6df13efd45e1dcde1d9941",
+        "ad_slot": "6b139623c7632a6196e6b03d29c104bc",
+        "n": 65,
+        "coverage": 0.9230769230769231
+      },
+      {
+        "url": "8de886111b9726e3420a4d7219237b27",
+        "ad_slot": "14175836faa5a1efe45568ace9ffbbc7",
+        "n": 24,
+        "coverage": 0.9583333333333334
+      },
+      {
+        "url": "91a1a061ae81aa6ad228c4cd71833c70",
+        "ad_slot": "6fe70a055cf9746307b8c3cb732a8fe3",
+        "n": 26,
+        "coverage": 0.8076923076923077
+      },
+      {
+        "url": "91a1a061ae81aa6ad228c4cd71833c70",
+        "ad_slot": "7002461c3775e9dec35561a5f831bd27",
+        "n": 22,
+        "coverage": 0.7272727272727273
+      },
+      {
+        "url": "91a1a061ae81aa6ad228c4cd71833c70",
+        "ad_slot": "ba1bf40bb0dc5cba10f7e23ff4fd252a",
+        "n": 20,
+        "coverage": 0.8
+      },
+      {
+        "url": "91a1a061ae81aa6ad228c4cd71833c70",
+        "ad_slot": "da3e1807e500fdaa65d6af36e101ee2d",
+        "n": 23,
+        "coverage": 0.782608695652174
+      },
+      {
+        "url": "9882f3ac1ef2664c09f41f6309c94df8",
+        "ad_slot": "ee52ff2419412172fb9bb48379ae746f",
+        "n": 127,
+        "coverage": 0.6456692913385826
+      },
+      {
+        "url": "98f174459dbcb5126ec93f92e4bd363a",
+        "ad_slot": "0b712c6d4a47b763f8b887eb7c30bc8d",
+        "n": 30,
+        "coverage": 0.8
+      },
+      {
+        "url": "98f174459dbcb5126ec93f92e4bd363a",
+        "ad_slot": "26d4dbb6e9b99998112ea54b0829fb06",
+        "n": 24,
+        "coverage": 0.75
+      },
+      {
+        "url": "98f174459dbcb5126ec93f92e4bd363a",
+        "ad_slot": "5060ac55e8953920d6677042bcb763fa",
+        "n": 23,
+        "coverage": 0.7391304347826086
+      },
+      {
+        "url": "98f174459dbcb5126ec93f92e4bd363a",
+        "ad_slot": "a2e9680f71cf8909be697be008248052",
+        "n": 21,
+        "coverage": 0.7142857142857143
+      },
+      {
+        "url": "98f174459dbcb5126ec93f92e4bd363a",
+        "ad_slot": "c0625d0a8e5053865da702ecd47772ee",
+        "n": 25,
+        "coverage": 0.64
+      },
+      {
+        "url": "98f174459dbcb5126ec93f92e4bd363a",
+        "ad_slot": "dd65c3ff6978a273ab01fbf5d034cbb1",
+        "n": 21,
+        "coverage": 0.7619047619047619
+      },
+      {
+        "url": "a591bef30bb9eeaebe15083631c4cd61",
+        "ad_slot": "77d539f4160df0d8d02de2078968ea78",
+        "n": 30,
+        "coverage": 0.6333333333333333
+      },
+      {
+        "url": "a7d849da0ffab9ea081b47d5ceccd752",
+        "ad_slot": "796acd5d04eb32fa1eefaadf378fd293",
+        "n": 21,
+        "coverage": 0.8571428571428571
+      },
+      {
+        "url": "a96a1b6580c8df5bf5033ece37c56a53",
+        "ad_slot": "23634fd15938eeb0258597626f4c2bc0",
+        "n": 20,
+        "coverage": 0.9
+      },
+      {
+        "url": "a96a1b6580c8df5bf5033ece37c56a53",
+        "ad_slot": "5060ac55e8953920d6677042bcb763fa",
+        "n": 21,
+        "coverage": 0.9523809523809523
+      },
+      {
+        "url": "a96a1b6580c8df5bf5033ece37c56a53",
+        "ad_slot": "5ea89d96b55612853519b946d6daf509",
+        "n": 22,
+        "coverage": 0.5909090909090909
+      },
+      {
+        "url": "ad06828903142015e99c451536fa8b3c",
+        "ad_slot": "6bd2d56d594dd1cb463620aebec78476",
+        "n": 59,
+        "coverage": 0.847457627118644
+      },
+      {
+        "url": "ad06828903142015e99c451536fa8b3c",
+        "ad_slot": "dbbdc3150d35041cb468a4cc87a2532c",
+        "n": 47,
+        "coverage": 0.7021276595744681
+      },
+      {
+        "url": "ade4c6b0fc050f13b97d79b132882cfe",
+        "ad_slot": "b0760bf879a921b86dfab12e9e358da0",
+        "n": 110,
+        "coverage": 0.8727272727272727
+      },
+      {
+        "url": "ae2008b7b7a86765b30b041ed497fc23",
+        "ad_slot": "b08b9dd5ebb5e9bec09e925d358c3110",
+        "n": 22,
+        "coverage": 0.7727272727272727
+      },
+      {
+        "url": "ae86e738ca4ca1bc575422f3a7512fb1",
+        "ad_slot": "809d374070747ce7d908ef18942259bb",
+        "n": 21,
+        "coverage": 0.6666666666666666
+      },
+      {
+        "url": "aeb1310b4c4b2683a3bb716c5b489469",
+        "ad_slot": "080d61ab646f5cc3af394b64ae33ec94",
+        "n": 72,
+        "coverage": 0.875
+      },
+      {
+        "url": "b4a821a65887837d3e2382d549c679d7",
+        "ad_slot": "15ce2207a9f4335fc6372388b56afb67",
+        "n": 156,
+        "coverage": 0.8461538461538461
+      },
+      {
+        "url": "b4a821a65887837d3e2382d549c679d7",
+        "ad_slot": "5892101770c813feb1b2d5aa3411c5f2",
+        "n": 93,
+        "coverage": 0.5698924731182796
+      },
+      {
+        "url": "b4a821a65887837d3e2382d549c679d7",
+        "ad_slot": "a8d691e15e16df28e8851777f9622fa9",
+        "n": 25,
+        "coverage": 0.84
+      },
+      {
+        "url": "b6500da717c406362728036542a8a8f3",
+        "ad_slot": "0b712c6d4a47b763f8b887eb7c30bc8d",
+        "n": 39,
+        "coverage": 0.5897435897435898
+      },
+      {
+        "url": "b6500da717c406362728036542a8a8f3",
+        "ad_slot": "23634fd15938eeb0258597626f4c2bc0",
+        "n": 43,
+        "coverage": 0.9302325581395349
+      },
+      {
+        "url": "b6500da717c406362728036542a8a8f3",
+        "ad_slot": "239ab96fc7db6509562929fa60cf5a62",
+        "n": 26,
+        "coverage": 0.7307692307692307
+      },
+      {
+        "url": "b6500da717c406362728036542a8a8f3",
+        "ad_slot": "26d4dbb6e9b99998112ea54b0829fb06",
+        "n": 26,
+        "coverage": 0.6153846153846154
+      },
+      {
+        "url": "b6500da717c406362728036542a8a8f3",
+        "ad_slot": "3528cc70290e7bd2510bc49d6b4a3ff8",
+        "n": 24,
+        "coverage": 0.7083333333333334
+      },
+      {
+        "url": "b6500da717c406362728036542a8a8f3",
+        "ad_slot": "5ea89d96b55612853519b946d6daf509",
+        "n": 21,
+        "coverage": 0.7142857142857143
+      },
+      {
+        "url": "b6500da717c406362728036542a8a8f3",
+        "ad_slot": "701557d8aab7be426a256bd8080da0e8",
+        "n": 25,
+        "coverage": 0.64
+      },
+      {
+        "url": "b6500da717c406362728036542a8a8f3",
+        "ad_slot": "b216fdf7f2182076b1c243168a3076eb",
+        "n": 32,
+        "coverage": 0.75
+      },
+      {
+        "url": "b6500da717c406362728036542a8a8f3",
+        "ad_slot": "c0625d0a8e5053865da702ecd47772ee",
+        "n": 23,
+        "coverage": 0.9130434782608695
+      },
+      {
+        "url": "b6500da717c406362728036542a8a8f3",
+        "ad_slot": "dd65c3ff6978a273ab01fbf5d034cbb1",
+        "n": 26,
+        "coverage": 0.6923076923076923
+      },
+      {
+        "url": "b6500da717c406362728036542a8a8f3",
+        "ad_slot": "f462f4a3d13f839a6d0a318fa616d2fd",
+        "n": 23,
+        "coverage": 0.7391304347826086
+      },
+      {
+        "url": "bc1593b009158ee58d698b18ad29c71d",
+        "ad_slot": "4145466e052e9019fd30cb21a38efe33",
+        "n": 33,
+        "coverage": 0.7878787878787878
+      },
+      {
+        "url": "bc4bf8c445c93fe40b692fc22f8e723c",
+        "ad_slot": "adfc17a80c01d8476981ad751f67f6f8",
+        "n": 22,
+        "coverage": 0.8636363636363636
+      },
+      {
+        "url": "bd083ac758466b2d79522b4e10e24ec9",
+        "ad_slot": "1aa335751ffb0f86f8680e70aae0c134",
+        "n": 36,
+        "coverage": 0.8611111111111112
+      },
+      {
+        "url": "bf402eb820de6b20f90f75aecd9d8ae1",
+        "ad_slot": "66e093dd6083554d7b47ae785bedad7d",
+        "n": 22,
+        "coverage": 0.9090909090909091
+      },
+      {
+        "url": "bf70c08ac7ad604c8d89d3044f4c82ea",
+        "ad_slot": "1af60ae4a65278dc1115c6b7ecef513b",
+        "n": 283,
+        "coverage": 0.833922261484099
+      },
+      {
+        "url": "c0f96d059711c705eccbcbcd374b0706",
+        "ad_slot": "08b9c8c99736a006a177c7e7c1d83eea",
+        "n": 44,
+        "coverage": 0.7727272727272727
+      },
+      {
+        "url": "c65900e48d704d5cc8b2c5dc0c4f9043",
+        "ad_slot": "9f08193b4d66b6ca72562a83d2c99137",
+        "n": 61,
+        "coverage": 0.819672131147541
+      },
+      {
+        "url": "c90ad884842a6084aa4887b521b709e9",
+        "ad_slot": "e14fab938b7c29a4c8226bb6977d792d",
+        "n": 33,
+        "coverage": 0.9090909090909091
+      },
+      {
+        "url": "c942528cece6adb4b2c9b7b39ab7ea16",
+        "ad_slot": "59a7cd1159a998e6c522d57b70be3be6",
+        "n": 26,
+        "coverage": 0.6153846153846154
+      },
+      {
+        "url": "d0e2c90dccd9cc85ef73d1a833db3ffe",
+        "ad_slot": "7f3ae007aa4018f56ea17885d3ea8432",
+        "n": 22,
+        "coverage": 0.7272727272727273
+      },
+      {
+        "url": "d0ed5d14c6d8f7517943aae0ffa8c087",
+        "ad_slot": "fc962fde231a7ea7c7816fc83e817d51",
+        "n": 24,
+        "coverage": 0.9583333333333334
+      },
+      {
+        "url": "d68ad1ef6546f563e30fb13e35480ba2",
+        "ad_slot": "cd140ff7c46a4b88e0b2889b63883d2f",
+        "n": 20,
+        "coverage": 0.85
+      },
+      {
+        "url": "d68ad1ef6546f563e30fb13e35480ba2",
+        "ad_slot": "ed31375e9fcb8cb4ce338e573ab9e7f0",
+        "n": 26,
+        "coverage": 0.9615384615384616
+      },
+      {
+        "url": "e2184c7a3b6b7087fa2a0ce1fd009b0c",
+        "ad_slot": "d5d60b0882b0a628f344026771665c61",
+        "n": 47,
+        "coverage": 0.7021276595744681
+      },
+      {
+        "url": "e5ceceff3fd99f142c4974649527d148",
+        "ad_slot": "40d2f089f7ce3206df1ae3bd5861d968",
+        "n": 22,
+        "coverage": 0.5454545454545454
+      },
+      {
+        "url": "f2b784b12a244b330c23cf5b09409e48",
+        "ad_slot": "9fc85e7a55a7eaa9ec870a987defe285",
+        "n": 516,
+        "coverage": 0.43410852713178294
+      },
+      {
+        "url": "f507d7419b1135d51625d31096cd307b",
+        "ad_slot": "6e00a3b449d7a3641efbf51824c43531",
+        "n": 93,
+        "coverage": 0.6236559139784946
+      },
+      {
+        "url": "f857d56523afcd220d9eb2dfda1f75d1",
+        "ad_slot": "c50e80ed6498eb65bd9ccbd381dac0e7",
+        "n": 188,
+        "coverage": 0.8085106382978723
+      },
+      {
+        "url": "f91ea11cb20a18e62914560ed38f995d",
+        "ad_slot": "3df7cfb8fafdc5aadd67b0f4b95839c0",
+        "n": 45,
+        "coverage": 0.8
+      },
+      {
+        "url": "fe749e7287402783ee09638305af00ad",
+        "ad_slot": "c09ec73965c756ecb9894ba2398d1848",
+        "n": 49,
+        "coverage": 0.6326530612244898
+      }
+    ]
+  }
+}

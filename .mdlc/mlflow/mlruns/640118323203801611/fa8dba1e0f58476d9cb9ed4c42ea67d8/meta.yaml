@@ -1,0 +1,14 @@
+artifact_uri: file:///Users/nadav-macbook/repos/arpeely-assignment/.mdlc/mlflow/mlruns/640118323203801611/fa8dba1e0f58476d9cb9ed4c42ea67d8/artifacts
+end_time: 1798275287165
+entry_point_name: ''
+experiment_id: '640118323203801611'
+lifecycle_stage: active
+run_id: fa8dba1e0f58476d9cb9ed4c42ea67d8
+run_name: segment_shared__logistic_regression__Non-Shopping
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1798275287157
+status: 3
+tags: []
+user_id: nadav-macbook

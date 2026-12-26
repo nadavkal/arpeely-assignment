@@ -1,0 +1,12 @@
+{
+  "protected_calibration_curves.json": "e0997c0ec751e2a997c25642814441d5528f6ba2d8181fa269fc032bab3852b8",
+  "protected_ctr_calibrated_metrics.csv": "07f99ddbc0e32a811ebef3266342cbfb1e89000e9a8ba94c16eb52641620f100",
+  "protected_ctr_domain_bootstrap.json": "5b021aba34077cdd2392e1f36f38b6eb3ace4794e2b4d941013f90c9c49255cb",
+  "protected_ctr_metrics.csv": "af8643d75366032c53129d12bb46657b4d169c6497925bd377882f6226f5b1d9",
+  "protected_ctr_segment_metrics.csv": "681a208ed3661cc47124a4cc69dadcb70fd012b483e97046e6b049b6584e527d",
+  "protected_integrity.json": "3025f0fadb24c4c1b1be96fbe29fa068caf6f8c97160c37aa79e0262dfceda43",
+  "protected_price_metrics.csv": "63db70eefbb2e52f6926b8e2c5e7756bb538d5575d0e9f7f2ad8e1c5de9ea5c5",
+  "protected_price_per_slot.json": "10ded611cb88660a0b3a4270ea40dd083b28534c8fba37516a9a8f1783bcf23e",
+  "protected_price_sparse_summary.json": "5668dc7bfd2ae1dd15dfd156f7de71b308ff24109367aab833d2b6e6ea7a67e9",
+  "protected_profit_simulation.csv": "7a5e7e19afa2cb84ebab80e1499b5f4dea938c1ba5772ea2730a830247b4e8c5"
+}

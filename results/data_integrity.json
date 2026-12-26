@@ -1,0 +1,25 @@
+{
+  "raw_path": "data/data_assignment_v2.csv",
+  "raw_sha256": "7a435eaebbc957385e0bc2b9f0198f7215cfb3c837098bb313b5ea05e408c43c",
+  "raw_bytes": 142303258,
+  "target_aggregates_scope": "dev_only (protected_test outcomes excluded; v2 after Stage 3 review_id 8)",
+  "integrity_script_sha256": "b1fe582695a7ec02947acb5afd271115d6c58a64060c41169056a47a6b9b8f95",
+  "raw_rows": 249232,
+  "raw_columns": 27,
+  "unique_user_id": 249232,
+  "unique_domains_raw_nonnull": 8635,
+  "raw_missing_domain_rows": 10,
+  "unique_domains_after_missing_sentinel": 8636,
+  "dev_bidded": 98836,
+  "dev_wins": 36928,
+  "dev_clicks": 3360,
+  "dev_bidded_missing_feedback": 2,
+  "raw_country_values_scope": "schema_only_non_target",
+  "raw_country_values": {
+    "US": 249232
+  },
+  "raw_screen_orientation_values": {
+    "UNKNOWN_ORIENTATION": 249232
+  },
+  "dev_shopping_present": 31980
+}

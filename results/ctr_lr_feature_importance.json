@@ -1,0 +1,242 @@
+[
+  {
+    "encoded_feature": "num__cat_shopping",
+    "feature": "cat_shopping",
+    "coefficient": 1.5058627892045018,
+    "abs": 1.5058627892045018
+  },
+  {
+    "encoded_feature": "num__viewability_clean",
+    "feature": "viewability_clean",
+    "coefficient": 0.6510715465761502,
+    "abs": 0.6510715465761502
+  },
+  {
+    "encoded_feature": "cat__publisher_properties_86a6671e5db12d1eb4ececc5dd5b7447",
+    "feature": "publisher_properties_86a6671e5db12d1eb4ececc5dd5b7447",
+    "coefficient": -0.5891713187914643,
+    "abs": 0.5891713187914643
+  },
+  {
+    "encoded_feature": "cat__publisher_properties_ca920bafdb718bd4e9964876863ac88b",
+    "feature": "publisher_properties_ca920bafdb718bd4e9964876863ac88b",
+    "coefficient": -0.5401829694491918,
+    "abs": 0.5401829694491918
+  },
+  {
+    "encoded_feature": "cat__publisher_properties_bdf6dd67be37a196090e05ba546f050e",
+    "feature": "publisher_properties_bdf6dd67be37a196090e05ba546f050e",
+    "coefficient": 0.5315375004519065,
+    "abs": 0.5315375004519065
+  },
+  {
+    "encoded_feature": "cat__domain_5333df483c5e71176ddeaee9ed0429f2",
+    "feature": "domain_5333df483c5e71176ddeaee9ed0429f2",
+    "coefficient": -0.4959961981672418,
+    "abs": 0.4959961981672418
+  },
+  {
+    "encoded_feature": "cat__domain_3f74fa7c0bf0510764a5d9e2bf96255b",
+    "feature": "domain_3f74fa7c0bf0510764a5d9e2bf96255b",
+    "coefficient": -0.41938602302656636,
+    "abs": 0.41938602302656636
+  },
+  {
+    "encoded_feature": "cat__publisher_properties_f8179c1c3c3f9df370938e35cd87d21f",
+    "feature": "publisher_properties_f8179c1c3c3f9df370938e35cd87d21f",
+    "coefficient": 0.3996347529030569,
+    "abs": 0.3996347529030569
+  },
+  {
+    "encoded_feature": "cat__publisher_properties_e1c1e08127800889e27d0094f4b6cccd",
+    "feature": "publisher_properties_e1c1e08127800889e27d0094f4b6cccd",
+    "coefficient": 0.3855740566592592,
+    "abs": 0.3855740566592592
+  },
+  {
+    "encoded_feature": "cat__ad_slot_df15a2d44942aaf0f54e4c90bc1b94e9",
+    "feature": "ad_slot_df15a2d44942aaf0f54e4c90bc1b94e9",
+    "coefficient": 0.344782670806869,
+    "abs": 0.344782670806869
+  },
+  {
+    "encoded_feature": "cat__ad_slot_5f93c18154f2a0f29cc06d4c09aa95b2",
+    "feature": "ad_slot_5f93c18154f2a0f29cc06d4c09aa95b2",
+    "coefficient": -0.29003975770283885,
+    "abs": 0.29003975770283885
+  },
+  {
+    "encoded_feature": "cat__publisher_properties_b5ee5d3b20a5ce5273c6b3787948a693",
+    "feature": "publisher_properties_b5ee5d3b20a5ce5273c6b3787948a693",
+    "coefficient": -0.29003975770283885,
+    "abs": 0.29003975770283885
+  },
+  {
+    "encoded_feature": "cat__publisher_properties_0e67e5ac52c43c9a810c344540525fff",
+    "feature": "publisher_properties_0e67e5ac52c43c9a810c344540525fff",
+    "coefficient": 0.27455830821953403,
+    "abs": 0.27455830821953403
+  },
+  {
+    "encoded_feature": "cat__url_4d66d31b0bf54b47e633f723f532de4d",
+    "feature": "url_4d66d31b0bf54b47e633f723f532de4d",
+    "coefficient": 0.26047120912140403,
+    "abs": 0.26047120912140403
+  },
+  {
+    "encoded_feature": "cat__ad_slot_1fba9ddfc4385a57a4ddedefb19d978c",
+    "feature": "ad_slot_1fba9ddfc4385a57a4ddedefb19d978c",
+    "coefficient": 0.25641129317716504,
+    "abs": 0.25641129317716504
+  },
+  {
+    "encoded_feature": "num__session_depth_clean",
+    "feature": "session_depth_clean",
+    "coefficient": -0.24542432310764925,
+    "abs": 0.24542432310764925
+  },
+  {
+    "encoded_feature": "cat__ad_slot_47cfa806d39d6facb81730bc82d1330b",
+    "feature": "ad_slot_47cfa806d39d6facb81730bc82d1330b",
+    "coefficient": 0.23301139089459477,
+    "abs": 0.23301139089459477
+  },
+  {
+    "encoded_feature": "cat__ad_slot_230f2878b9a49fcdecf70a1112cc7fe1",
+    "feature": "ad_slot_230f2878b9a49fcdecf70a1112cc7fe1",
+    "coefficient": 0.2309181395762711,
+    "abs": 0.2309181395762711
+  },
+  {
+    "encoded_feature": "cat__url_b6500da717c406362728036542a8a8f3",
+    "feature": "url_b6500da717c406362728036542a8a8f3",
+    "coefficient": 0.2279252071562045,
+    "abs": 0.2279252071562045
+  },
+  {
+    "encoded_feature": "cat__domain_d14f355283b9f9f58232e58782a3e88f",
+    "feature": "domain_d14f355283b9f9f58232e58782a3e88f",
+    "coefficient": 0.22765774206565453,
+    "abs": 0.22765774206565453
+  },
+  {
+    "encoded_feature": "cat__ad_slot_cf566bfb3813d744397494d415f4800d",
+    "feature": "ad_slot_cf566bfb3813d744397494d415f4800d",
+    "coefficient": -0.2271708956842344,
+    "abs": 0.2271708956842344
+  },
+  {
+    "encoded_feature": "cat__url_infrequent_sklearn",
+    "feature": "url_infrequent_sklearn",
+    "coefficient": 0.21373513194646018,
+    "abs": 0.21373513194646018
+  },
+  {
+    "encoded_feature": "cat__domain_203da26ecb681d5c7a7ffefa2aa5cb63",
+    "feature": "domain_203da26ecb681d5c7a7ffefa2aa5cb63",
+    "coefficient": -0.21259464450600438,
+    "abs": 0.21259464450600438
+  },
+  {
+    "encoded_feature": "cat__publisher_properties_7130892fe61fadcd233f127ae64b592b",
+    "feature": "publisher_properties_7130892fe61fadcd233f127ae64b592b",
+    "coefficient": -0.21259464450600438,
+    "abs": 0.21259464450600438
+  },
+  {
+    "encoded_feature": "cat__url_d68ad1ef6546f563e30fb13e35480ba2",
+    "feature": "url_d68ad1ef6546f563e30fb13e35480ba2",
+    "coefficient": -0.21126662661250292,
+    "abs": 0.21126662661250292
+  },
+  {
+    "encoded_feature": "num__viewability_missing",
+    "feature": "viewability_missing",
+    "coefficient": -0.2112018362950791,
+    "abs": 0.2112018362950791
+  },
+  {
+    "encoded_feature": "cat__url_66d1b24bc408e868cde28864b1723954",
+    "feature": "url_66d1b24bc408e868cde28864b1723954",
+    "coefficient": 0.20397383237088942,
+    "abs": 0.20397383237088942
+  },
+  {
+    "encoded_feature": "cat__domain_4301ab9786e7cad4d26937decc6197bc",
+    "feature": "domain_4301ab9786e7cad4d26937decc6197bc",
+    "coefficient": -0.20370045788908464,
+    "abs": 0.20370045788908464
+  },
+  {
+    "encoded_feature": "cat__publisher_properties_9854c26cf8bfcbe1800a6acd8417615f",
+    "feature": "publisher_properties_9854c26cf8bfcbe1800a6acd8417615f",
+    "coefficient": -0.20205466714100534,
+    "abs": 0.20205466714100534
+  },
+  {
+    "encoded_feature": "cat__domain_1fecf3261173fe3ddbaebe438e12f6f9",
+    "feature": "domain_1fecf3261173fe3ddbaebe438e12f6f9",
+    "coefficient": -0.20183302798832528,
+    "abs": 0.20183302798832528
+  },
+  {
+    "encoded_feature": "cat__domain_72d98da34fd5d07180085906b10fad8e",
+    "feature": "domain_72d98da34fd5d07180085906b10fad8e",
+    "coefficient": 0.20159632365604255,
+    "abs": 0.20159632365604255
+  },
+  {
+    "encoded_feature": "cat__publisher_properties_d228ef5c00607ac30d6b797fbdda828a",
+    "feature": "publisher_properties_d228ef5c00607ac30d6b797fbdda828a",
+    "coefficient": 0.20159632365604255,
+    "abs": 0.20159632365604255
+  },
+  {
+    "encoded_feature": "cat__domain_6b7afebe1382bbae9ae594d2e590a349",
+    "feature": "domain_6b7afebe1382bbae9ae594d2e590a349",
+    "coefficient": -0.19928484161275103,
+    "abs": 0.19928484161275103
+  },
+  {
+    "encoded_feature": "cat__url_347787d250deda7e64c8ec85688431cd",
+    "feature": "url_347787d250deda7e64c8ec85688431cd",
+    "coefficient": -0.19928484161275103,
+    "abs": 0.19928484161275103
+  },
+  {
+    "encoded_feature": "cat__publisher_properties_c66afd784f43b768d95a6b451161d8d7",
+    "feature": "publisher_properties_c66afd784f43b768d95a6b451161d8d7",
+    "coefficient": 0.19909017817112035,
+    "abs": 0.19909017817112035
+  },
+  {
+    "encoded_feature": "cat__ad_slot_c09ec73965c756ecb9894ba2398d1848",
+    "feature": "ad_slot_c09ec73965c756ecb9894ba2398d1848",
+    "coefficient": -0.19886347779963406,
+    "abs": 0.19886347779963406
+  },
+  {
+    "encoded_feature": "cat__domain_1dcdaff77bef766cfc812f21833b39bd",
+    "feature": "domain_1dcdaff77bef766cfc812f21833b39bd",
+    "coefficient": 0.19783629512810885,
+    "abs": 0.19783629512810885
+  },
+  {
+    "encoded_feature": "num__cat_beauty",
+    "feature": "cat_beauty",
+    "coefficient": -0.19629916236423428,
+    "abs": 0.19629916236423428
+  },
+  {
+    "encoded_feature": "cat__publisher_properties_c04820e9493ad5210447e8998aefe26a",
+    "feature": "publisher_properties_c04820e9493ad5210447e8998aefe26a",
+    "coefficient": 0.19603693916911458,
+    "abs": 0.19603693916911458
+  },
+  {
+    "encoded_feature": "cat__url_ce400fc828f3db6410975b64b50a5b10",
+    "feature": "url_ce400fc828f3db6410975b64b50a5b10",
+    "coefficient": -0.19538182628240322,
+    "abs": 0.19538182628240322
+  }
+]

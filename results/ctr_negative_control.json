@@ -1,0 +1,7 @@
+{
+  "val_roc_auc": 0.44951827737746985,
+  "val_ap": 0.08643243018865288,
+  "temporal_roc_auc": 0.4495469740940059,
+  "temporal_ap": 0.08002908909487855,
+  "note": "Labels shuffled in train only (seed 42); expected ~0.5 AUC."
+}

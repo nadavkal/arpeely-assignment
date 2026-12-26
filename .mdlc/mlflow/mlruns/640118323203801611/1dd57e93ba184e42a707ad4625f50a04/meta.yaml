@@ -1,0 +1,14 @@
+artifact_uri: file:///Users/nadav-macbook/repos/arpeely-assignment/.mdlc/mlflow/mlruns/640118323203801611/1dd57e93ba184e42a707ad4625f50a04/artifacts
+end_time: 1798275585425
+entry_point_name: ''
+experiment_id: '640118323203801611'
+lifecycle_stage: active
+run_id: 1dd57e93ba184e42a707ad4625f50a04
+run_name: calibration__catboost
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1798275585415
+status: 3
+tags: []
+user_id: nadav-macbook

@@ -1,0 +1,65 @@
+{
+  "artifact_hashes": {
+    "final_catboost.cbm": {
+      "expected": "92626143ea22264b6c0f4bbff6063e62a2efcf7705fddca54581675a88b91797",
+      "actual": "92626143ea22264b6c0f4bbff6063e62a2efcf7705fddca54581675a88b91797",
+      "match": true
+    },
+    "final_lr.joblib": {
+      "expected": "0ca1e2dbbea4b82011080d2c472fcdba7ff824771f44246eeae62bcee916eafb",
+      "actual": "0ca1e2dbbea4b82011080d2c472fcdba7ff824771f44246eeae62bcee916eafb",
+      "match": true
+    },
+    "final_price_hierarchical_q80.joblib": {
+      "expected": "9a4f8d72f4129855c3b36c95e7eacbd93b01d540208bcf75c7cdf036dbeae0a1",
+      "actual": "9a4f8d72f4129855c3b36c95e7eacbd93b01d540208bcf75c7cdf036dbeae0a1",
+      "match": true
+    },
+    "final_price_lightgbm_q80.joblib": {
+      "expected": "99b5b9c2c8d8e5f8dc3bfd2f282ef72356675d4f1d3813567aeaabaadd0fbcb3",
+      "actual": "99b5b9c2c8d8e5f8dc3bfd2f282ef72356675d4f1d3813567aeaabaadd0fbcb3",
+      "match": true
+    },
+    "final_vw.vw": {
+      "expected": "88746862d69b0cf9b3d549771e4e3fcbfbe831d3697fd71b8cf9100948b50a34",
+      "actual": "88746862d69b0cf9b3d549771e4e3fcbfbe831d3697fd71b8cf9100948b50a34",
+      "match": true
+    },
+    "final_vw_adapter.joblib": {
+      "expected": "083e42fba09ef971ec0657ab728d96bf4e89344ce0cf90a0720875da667b5117",
+      "actual": "083e42fba09ef971ec0657ab728d96bf4e89344ce0cf90a0720875da667b5117",
+      "match": true
+    }
+  },
+  "tree_count": 200,
+  "testset_sha": "6429b189326835f7509b0b7153af21692d86ebff5112110749619c0a1bbbc96e",
+  "assertions": {
+    "beats_constant_ap": true,
+    "ece_below_0.05_all_models": true,
+    "ece_below_0.02_all_models": true
+  },
+  "profile": {
+    "rows": 52976,
+    "bidded": 25316,
+    "wins": 9634,
+    "clicks": 1008,
+    "shopping_present_requests": 8849,
+    "seen_categories": [
+      0,
+      1
+    ],
+    "wins_shopping": 1575,
+    "wins_non_shopping": 8059,
+    "clicks_shopping": 913,
+    "clicks_non_shopping": 95,
+    "cookie_age_zero_rate": 0.4473912715191785,
+    "device_brand_missing_rate": 0.0
+  },
+  "ece_by_model": {
+    "constant_prevalence_baseline": null,
+    "logistic_regression": 0.005370697151814478,
+    "catboost": 0.006648831929472132,
+    "vowpal_wabbit": 0.008963239464396928,
+    "blend_lr_cat": 0.007283420981331481
+  }
+}
