@@ -37,7 +37,7 @@ Offline research on click prediction, win-price estimation, and simulated biddin
 
 | Deliverable | Path |
 |---|---|
-| Executable notebook (core code live + labelled saved results; standalone embedded snapshot: 23 tables, 4 figures) | [`Arpeely_Home_Assignment.ipynb`](Arpeely_Home_Assignment.ipynb) |
+| Executable notebook (44 cells; core code live + labelled saved results; standalone embedded snapshot: 23 tables, 4 figures) | [`Arpeely_Home_Assignment.ipynb`](Arpeely_Home_Assignment.ipynb) |
 | Technical report | [`REPORT.md`](REPORT.md) |
 | Standalone HTML report | [`REPORT.html`](REPORT.html) |
 | Concise summary | [`SUMMARY.md`](SUMMARY.md) |
@@ -58,7 +58,7 @@ Offline research on click prediction, win-price estimation, and simulated biddin
 - `python -m pytest tests/test_data_pipeline.py -q` → **19 passed** (`results/pytest_output.txt`).
 - `python scripts/check_summary_reconciliation.py` → reconciled **23 embedded tables and 4 figures** to `results/assignment_summary.json`.
 - `python scripts/verify_business_semantics.py` → **pass** (`results/business_semantics_check.json`; `protected_rows_loaded: false`; parameterized overrides + failure mode tested).
-- Isolated standalone notebook execution: **0 errors** (rebuilt notebook runs live dev cells in repo and skips them cleanly outside repo).
+- Isolated standalone notebook execution: **44 cells, 0 errors** (rebuilt notebook runs live dev cells in repo and skips them cleanly outside repo).
 - Protected artifact hashes: **10/10 unchanged**; original protected profit SHA-256 `7a5e7e19afa2cb84ebab80e1499b5f4dea938c1ba5772ea2730a830247b4e8c5`.
 - Verification records and audit history are kept in `MDLC_ASSESSMENT.md` and `docs/`.
 
