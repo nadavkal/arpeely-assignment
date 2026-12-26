@@ -103,7 +103,7 @@ def main() -> None:
         "source": "results/assignment_summary.json",
         "scopes": {
             "development": "dev_train/dev_val/dev_temporal only (protected rows excluded)",
-            "protected": "saved Stage 11 single-exposure outputs; separately revalidated post-hoc, not tuned",
+            "protected": "saved frozen evaluation outputs; separately revalidated post-hoc, not tuned",
         },
         "q1_dataset": {
             "raw_rows": 249232,

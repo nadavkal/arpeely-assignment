@@ -8,5 +8,18 @@
     "break_even_and_summary_reconciliation": true,
     "development_audit_scope": true
   },
-  "protected_rows_loaded": false
+  "protected_rows_loaded": false,
+  "parameters": {
+    "results_dir": "results",
+    "revenue_scenario": 1.0,
+    "max_breakeven": 1.0,
+    "max_summary_net_per_1000": null,
+    "audit_files": [
+      "shopping_feature_audit.json",
+      "validation_regime_summary.json",
+      "pricing_uncertainty_monotonicity.json",
+      "policy_replay_diagnostics.json"
+    ],
+    "summary_profit_key": "protected_R1_corrected"
+  }
 }

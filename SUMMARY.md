@@ -1,51 +1,87 @@
-# Arpeely RTB Assignment — Summary
+# Arpeely RTB Assignment — Concise Summary
 
-**Project:** independent ML research on the Arpeely Senior Data Scientist home assignment (`data/data_assignment_v2.csv`, 249,232 rows × 27 cols, one UTC day 2021-02-01).
-**Process:** AIE-MDLC Stages 1–11, then post-Stage-11 remediation for 10 issues (`docs/remediation_issue_log.md`). Protected 20% unseen-domain holdout sealed until Stage 11 human approval; original artifacts hash-pinned and unchanged. New work uses development data only.
+**Data:** `data/data_assignment_v2.csv`, 249,232 requests × 27 columns, 8,636 domain groups (incl. missing sentinel), one UTC day 2021-02-01. Raw SHA-256 `7a435eaebbc957385e0bc2b9f0198f7215cfb3c837098bb313b5ea05e408c43c`.
 
-**Headline:** On this one-day sample, CTR is mainly a Shopping-interest signal with unverified provenance, while Q4 is an inventory-support problem: empirical quantiles hit the coverage target on supported inventory and collapse to the global threshold on unseen domains. Profit replay is a corrected scenario model, not a production forecast.
+**Headline:** CTR is dominated by a Shopping-interest signal whose provenance is unverified; Q4 win-price coverage is an inventory-support problem. Empirical quantiles hit ~80% proxy coverage on supported development inventory and collapse to the global q80 on unseen domains. Corrected profit replay is a scenario model, not measured profit.
+
+**Data-sharing flag:** `https://github.com/nadavkal/arpeely-assignment` is currently **PUBLIC** and contains the company assignment PDF plus company-derived aggregates, predictions and model artifacts. Make it private or remove/sanitize company-derived files before submitting/sharing. Raw `data/` is gitignored and should not be redistributed.
 
 ## Deliverables
 
 | Deliverable | Path |
 |---|---|
-| Technical report (Q1–Q4 + bonus + remediation) | `REPORT.md`, `REPORT.html` |
-| Executable notebook (standalone embedded snapshot + dev computations + protected summary; 23 tables, 4 figures) | [`Arpeely_Home_Assignment.ipynb`](Arpeely_Home_Assignment.ipynb) |
-| Issue-by-issue remediation findings/verdict | `docs/remediation_issue_log.md` |
-| Bonus ecosystem design | `docs/bonus_ecosystem.md` |
-| MDLC missed-error review + plugin improvements | `docs/mdlc_missed_error_review.md` |
+| Single executable notebook (core code + embedded results snapshot) | [`Arpeely_Home_Assignment.ipynb`](Arpeely_Home_Assignment.ipynb) |
+| Technical report | `REPORT.md`, `REPORT.html` |
+| This concise summary | `SUMMARY.md` |
+| Bonus multi-bidder ecosystem design | `docs/bonus_ecosystem.md` |
 | Reproducible code | `src/arpeely/`, `scripts/` |
 | Single-source summary JSON | `results/assignment_summary.json` |
-| Tests + business-semantics gate | `tests/test_data_pipeline.py`, `scripts/verify_business_semantics.py`, `results/pytest_output.txt` |
-| Frozen finalists + metadata/hashes | `models/final_*`, `models/finalists_meta.json`, `results/finalists_hash_verification.txt` |
-| MDLC assessment | `MDLC_ASSESSMENT.md` |
+| Tests + business-semantics gate | `tests/test_data_pipeline.py`, `scripts/verify_business_semantics.py` |
+| Frozen finalists + hashes | `models/final_*`, `models/finalists_meta.json`, `results/finalists_hash_verification.txt` |
 
-## Data and evaluation design
+Internal process/audit records are kept separate in `MDLC_ASSESSMENT.md` and `docs/` (`remediation_issue_log.md`, `mdlc_missed_error_review.md`, stage notes).
 
-- Raw SHA-256 `7a435eaebbc957385e0bc2b9f0198f7215cfb3c837098bb313b5ea05e408c43c`; 8,636 domains (incl. missing sentinel).
-- Deterministic 20% unseen-domain protected test (1,727 domains, 52,976 rows, seed 42); remaining domains chronological 70/15/15: `dev_train` 137,379 / `dev_val` 29,438 / `dev_temporal` 29,439.
-- Dev funnel: 196,256 requests → 98,836 bidded → 36,928 wins → 3,360 clicks (9.10% CTR). Shopping 5,675 wins/3,017 clicks (53.16%) vs Non-Shopping 31,253/343 (1.10%); 89.79% of clicks from 16.30% of requests.
-- CTR label only on served wins; win-price target `feedback_bid` proxy on FIRST_PRICE participated rows (dev n=91,356; 99.75% threshold agreement; censored/selected). Second-price reported separately.
+## Data and validation design
 
-## Key findings and fixes
+- Deterministic 20% unseen-domain protected holdout (1,727 domains, 52,976 rows, seed 42); remaining domains split chronologically 70/15/15: `dev_train` 137,379 / `dev_val` 29,438 / `dev_temporal` 29,439.
+- Dev funnel: 196,256 requests → 98,836 bidded → 36,928 wins → 3,360 clicks (9.10% CTR on wins). Shopping 5,675 wins/3,017 clicks (53.16%) vs Non-Shopping 31,253/343 (1.10%); 89.79% of clicks from 16.30% of requests.
+- CTR labels exist only on served wins. Win-price target is `feedback_bid` on FIRST_PRICE participated rows (dev n=91,356; 99.76% threshold agreement with win rule); it is a noisy, participation-censored proxy.
+- All model/feature/threshold choices use development splits only. No threshold or model was tuned on protected rows.
 
-1. **Profit replay 1000× bug fixed (verified):** `replay_profit` had multiplied per-row gross/cost by 1,000 then scales by `/n × 1000`; inputs are CPM. Correct per-row surplus `win × (p_click × R − bid/1000)` USD. Corrected dev R=$1/1,000 rows from preserved predictions (`scripts/correct_dev_profit.py`; original aggregate kept in `results/legacy/profit_simulation_original_units.csv`): global q80 $42.47, hierarchy $42.00, LightGBM $40.51, fixed 1.0 $21.55, fixed 2.0 $33.73, value-aware grid $46.94. Corrected protected R=$1 from frozen aggregates: global/hier $46.06 (ROI 18.69×), LightGBM $42.65, fixed 1.0 $22.43, fixed 2.0 $36.69. Original `results/protected_profit_simulation.csv` untouched; corrected artifact `results/protected_profit_simulation_corrected.csv`. Break-even click value $0.0117–$0.0819 → scenario-sensitive, not measured profit.
-2. **Shopping (verified/exploratory; provenance unresolved):** temporal CTR 55.61% vs 1.03%; higher 24/24 hours; inside 535 mixed domains 53.18% vs 1.11% — suspicious for leakage/outcome-correlated generation. Ablation models: shopping_only AP 0.5126 (within-Shopping AP 0.5561 equals 0.5561 prevalence, zero lift), +history 0.5579, +inventory 0.6605, both 0.6675, combined 0.7046; no-Shopping (also drops interest_count) 0.4084. Segment calibration cuts dev Shopping ECE 0.062→0.020 but did not transfer post-hoc (protected 0.071).
-3. **Feature selection (verified/exploratory):** `interest_count = sum(cat_*)`; dropping only `cat_shopping` leaves AP 0.7086 because LR reconstructs it linearly; dropping both drops to 0.4084. Inventory/device/timing groups matter; cookie/history/other-interest single drops near-neutral; smoothing prior and explicit interactions no material gain; top-10 coefficient share 92.5%; early/late coefficient corr 0.953; unseen categories postal_code 21.0%, ad_slot 12.2%, url 10.4%.
-4. **Evaluation (verified/exploratory):** warm val AP 0.6635, temporal 0.7046, cold unseen-domain 0.6556 (0.554–0.758); dev_temporal reused (selection optimism). Refit raw temporal ECE 0.0050; stale isotonic after refit worsens ECE to 0.0108.
-5. **Business objective (verified/exploratory):** raw expected clicks ~7–14% low (LR 551.8 vs 596 observed, ECE 0.0092; calibrated 625.2, ECE 0.0063). Break-even click probability `bid/(1000R)` is far below F1 thresholds; optimize expected surplus/calibration, not F1 alone. Acquisition cost/real revenue absent.
-6. **Pricing (verified; cold-start unresolved):** hierarchical q80 temporal coverage 0.8001/pinball 1.594; support bins show domain unseen coverage 0.439, 1–4 0.568, 5–19 0.658; per-slot spread wide. Empirical quantiles monotone; the multi-q LightGBM audit refit violates monotonicity on 4.5–9.5% of rows and both LightGBM fits undercover. Dev shrunk hierarchy 0.8008/pinball 1.456; cold-start 5-seed range 0.735–0.856. Protected frozen 0.7659 (global/hier), 0.7398 (LightGBM).
-7. **Policy replay (exploratory):** only 50.08% of temporal requests (14,744) are first-price participated threshold rows; historical wins 5,110; model expected clicks/observed on historical wins 0.9925. Counterfactual assumptions untestable without propensities; no causal/profitability claim. Proposed propensity-logged shadow/randomized online tests.
-8. **Production benchmark (local, no deployment):** LR CTR ~32.7k rows/s (0.85 MB), CatBoost ~20.2k rows/s (13.8 MB), VW CLI adapter ~2.65k rows/s (0.47 MB), LightGBM price ~15.6k rows/s (4.75 MB), hierarchical price ~109.5k rows/s (0.073 MB).
-9. **Bonus ecosystem:** expanded design in `docs/bonus_ecosystem.md` (arbiter, pacing/budgets, exploration/OPE/propensities, logging, monitoring, rollback, failure modes). Design only.
-10. **MDLC missed-error review:** verification checked consistency/integrity not units/economic bounds; added reusable `verify_business_semantics.py`, dimensional/bounds tests, protected correction protocol, plugin gate recommendations (`docs/mdlc_missed_error_review.md`).
+## Key findings
 
-## Models and held-out status
+### Q1 — Dataset characteristics
+- One-day US traffic, constant `country`/`screen_orientation`; 249,232 unique user IDs (no repeated-user panel). Inventory is long-tailed: top 10 dev domains = 28.5% of requests; 77.9% of URL-slot pairs occur once.
+- Anomalies: 46.22% of dev rows have cookie age 0 despite positive stored history (similar win CTR 8.84% vs 9.36%); click counts capped at 10; near-uniform interest categories; viewability/session-depth `-1` sentinels on 6.46%/58.17%. Working hypothesis: synthetic/misjoined history — verify provenance.
+- CTR labels are available only for wins; lost bids have no counterfactual click and are excluded.
 
-- **Models (dev):** LR α30 temporal AP 0.7043; CatBoost 0.7155; VW 0.7012; blend 0.7247. Frozen finalists temporal AP 0.7143/0.7277/0.7117/0.7346. Dev segment-calibrated challenger AP 0.7247, ECE 0.0063, Shopping ECE 0.0199, Non-Shopping recall 0.268, F1 0.615; paired blend−LR AP +0.0205 [0.0065, 0.0385].
-- **Protected Stage 11 (single exposure):** LR AP 0.6912/ECE 0.0054; blend 0.6889/0.0073 (Shopping ECE 0.0617, Non-Shopping recall 0); constant AP 0.1046; Q4 coverage 0.7659/0.7398. Post-hoc protected revalidation: challenger calibration did not transfer (Shopping ECE 0.0708, Non-Shopping recall 0.021); Q3 no-Shopping lift transferred (+0.234 [0.196, 0.266]).
-- **Held-out gate closure:** protected Q2 Shopping ECE ≤0.02 and Q4 coverage near 0.80 remain UNMET for honest dev-selected candidates; protected AP ≥0.70/paired CI >0 over LR not met for valid finalists; fresh unseen-domain data required. No further protected tuning.
+### Q2 — CTR features and models
+- Pre-bid feature set: parsed user history/interests, cookie-age transforms, request context, inventory, device, language, browser/OS families. Exclude bid, participation, win, feedback, click, IDs, raw time.
+- Ablations (dev_temporal): combined LR α=30 AP 0.7043; minus Shopping + `interest_count` 0.4148; context-only 0.2350; user numerics only 0.1078. Shopping-only AP 0.5126 (within-Shopping AP 0.5561 equals prevalence — zero lift). `interest_count = sum(cat_*)` lets LR reconstruct a dropped Shopping flag; drop both to see true dependence.
+- Model families: LR α=30 temporal AP 0.7043, CatBoost 0.7155, VW adapter 0.7012, LR+CatBoost blend 0.7247; all temporal ROC-AUC ~0.95. Blend best validation log loss 0.1543; overall calibration good (temporal ECE 0.009–0.016) but Shopping miscalibrated (blend Shopping ECE 0.0587).
+- Dev-only challenger: per-segment recency-weighted isotonic + segment thresholds gives dev_temporal AP 0.7247, overall ECE 0.0063, Shopping ECE 0.0199, Non-Shopping recall 0.268 (F1 0.615 vs 0.704 global); paired blend−LR AP +0.0205 [0.0065, 0.0385].
+- Shopping provenance is unresolved/suspicious: temporal CTR 55.61% vs 1.03% (54×), higher in 24/24 hours, and ~48× even inside 535 mixed domains. Treat Shopping as provenance-risk until source lineage/as-of join is verified.
 
-## Limits and verdict
+### Q3 — User-history features
+- Parse `user_history` JSON into stored 30-day impressions/clicks, recency, activity/day, interest count, 12 category flags, log counts, raw/smoothed historical CTR (fixed prior (clicks+2)/(impressions+20)), zero-click flag. Notebook implements the parser live and compares against engineered columns.
+- History numerics alone weak (AP 0.1078), but history/non-Shopping interests still add lift over context-only when Shopping is removed (dev AP 0.235→0.415, bootstrap +0.180 [0.144,0.216]; post-hoc protected 0.197→0.434, +0.234 [0.196,0.266]).
 
-One-day single table; no revenue/fees/creative/repeated-user panel/propensity logs/budgets. Shopping provenance and viewability/session_depth timing unverified; `feedback_bid` censored proxy; single split/seed for finalists; dev_temporal reused; local benchmark not SLA. Earlier full-file aggregate label exposure disclosed in `docs/stages/03_data_discovery.md` §0 and accepted with caveat. **Submission readiness:** ready as an honest offline research package with corrected profit accounting and explicit evidence labels; not production-ready and no unqualified profit/win-rate claims.
+### Q4 — Win-rate bid thresholds
+- Fit empirical quantiles of first-price `feedback_bid` with hierarchical fallback (URL-slot → URL → domain → global, min support 20); optional LightGBM quantile. Evaluate coverage vs target q, pinball loss, per-slot coverage, unseen-domain cold start.
+- Dev temporal q80: hierarchical coverage 0.8001/pinball 1.594; LightGBM 0.7500/1.491 (undercovers). Domain support matters: unseen-domain coverage 0.439, 1–4 rows 0.568, 5–19 0.658. Support-shrunk hierarchy reaches 0.8008 dev temporal but unseen-domain 5-seed coverage still varies 0.735–0.856. LightGBM multi-q audit violates monotonicity on 4.5–9.5% of rows; empirical quantiles are monotone.
+- Treat unseen/low-support inventory separately (buffer, lower nominal q, or no-bid); recalibrate on fresh cold-start data.
+
+### Profit replay (corrected units)
+- Fixed a 1000× CPM/USD unit error in `replay_profit`: per-row expected surplus is `win × (p_click × R − bid/1000)` USD; reported per 1,000 eligible rows as `1000 × mean(...)`. Original protected artifact stays hash-pinned untouched; corrected protected aggregates are separate.
+- Corrected dev R=$1/1,000 rows: global q80 $42.47, hierarchy $42.00, LightGBM $40.51, fixed 1.0 $21.55, fixed 2.0 $33.73, value-aware grid $46.94. Corrected protected R=$1: global/hier $46.06 (ROI 18.69×), LightGBM $42.65, fixed 1.0 $22.43, fixed 2.0 $36.69.
+- Break-even click value is only $0.0117–$0.0819/click; R=$1 profit is scenario evidence, not measured. Policy replay covers 14,744/29,439 temporal requests (50.08%, first-price participated rows) with selection/counterfactual caveats; no causal or profitability claim.
+
+### Bonus — multi-bidder ecosystem
+Design in `docs/bonus_ecosystem.md`: shared point-in-time feature service; specialist bidders (CTR/value/price/cold-start/no-bid); single arbiter enforcing one bid, dedupe, reserves, expected-surplus + pacing shadow price, separate first/second-price paths; atomic budget ledger/pacing; exploration controller with propensities, randomized/shadow traffic, IPS/SNIPS/DR OPE; decision/outcome logging; calibration/coverage/spend/drift/latency monitoring; version pinning/canary/kill switch/rollback. Design only.
+
+## Evaluation integrity and held-out status
+
+Three layers must not be conflated (full table in `REPORT.md` §1b):
+
+| Layer | Fitted configuration / threshold selection | Result |
+|---|---|---|
+| Original frozen evaluation | Finalists refit train+val; raw probabilities; global thresholds selected on dev_val from train-fit selection models (blend 0.1105); scored once on protected | LR AP 0.6912/ECE 0.0054; blend 0.6889/0.0073, Shopping ECE 0.0617, Non-Shopping recall 0; Q4 0.7659/0.7398 |
+| Development-only challenger | Selection-time train-fit blend predictions; segment recency-weighted isotonic fit dev_val; dev_val thresholds Shopping 0.3350, Non-Shopping 0.0465; dev_temporal only | AP 0.7247, ECE 0.0063, Shopping ECE 0.0199, Non-Shopping recall 0.268, F1 0.615 |
+| Post-hoc protected revalidation (authorized) | Same method refit on train+val finalist predictions on dev_val; thresholds Shopping 0.3905, Non-Shopping 0.1616; spent protected scored separately | AP 0.6887, overall ECE 0.0105, Shopping ECE 0.0708, Non-Shopping recall 0.021; Q4 shrunk hierarchy collapses to global 0.7659 |
+
+Thresholds differ because layer B selects from train-fit blend predictions while layer C refits the calibrator and selects thresholds from train+val-refit finalist predictions; both are chosen on dev_val only, not tuned on protected. Original frozen artifacts remain untouched.
+
+**Held-out gates:** protected Q2 Shopping ECE ≤0.02 and Q4 coverage near 0.80 remain **unmet** for honest dev-selected candidates; protected AP ≥0.70 / paired CI >0 over LR unmet; Non-Shopping recall >0 only via post-hoc dev segment policy (precision 0.044). Dev diagnostics show finite-sample noise floors (Shopping ECE mean ~0.029 at n=1,575; Q4 222-domain bootstrap SD 0.028). Fresh unseen-domain data required; no further protected tuning.
+
+## Production recommendation
+
+- **Preferred architecture:** LR over the blend — protected AP slightly higher (0.6912 vs 0.6889), ECE better (0.0054 vs 0.0073), AP difference unresolved, one model, lower complexity/drift; add blend only with fresh-data evidence.
+- **Unverified full-feature configuration:** the frozen LR uses Shopping/user-history (unverified provenance) and viewability/session-depth (unverified pre-bid timing). It is **not** production-verified.
+- **Conservative baseline:** LR on verified request-time fields only (request-table context + cookie-age transforms; excludes user history, viewability/session-depth, outcomes) reaches dev_temporal AP 0.2032 / ROC-AUC 0.7101 / ECE 0.0148 / F1 0.2839 (`results/verified_prebid_baseline.json`). Use this until provenance/timing is verified; the gap vs combined AP 0.7043 quantifies reliance on unverified inputs.
+- **Latency caveat:** local benchmark numbers are **batch throughput** on 2,000 rows, not single-request production latency or SLA. LR ~32.7k rows/s (0.85 MB), CatBoost ~20.2k (13.8 MB), VW subprocess adapter ~2.65k (0.47 MB), LightGBM price ~15.6k (4.75 MB), hierarchical price ~109.5k (0.073 MB). Benchmark request-level latency in the target serving stack.
+
+## Limitations and readiness verdict
+
+One-day single-table sample; no revenue/fees/creative/budgets/propensities/repeated-user panel. CTR labels only on wins; `feedback_bid` censored proxy; Shopping provenance and viewability/session-depth timing unverified; potential synthetic/misjoined history; single split/seed for finalists; dev_temporal reused; local benchmark not production latency. Early full-file aggregate exposure disclosed (`docs/stages/03_data_discovery.md` §0).
+
+**Verdict:** ready for submission as an honest offline research package with corrected profit accounting, reconciled evaluation layers, live notebook core implementations, verified tests/gates and explicit limitations. Not production-ready; no unqualified profit, win-rate or latency claims. Make the repository private/sanitize company-derived files before sharing.

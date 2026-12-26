@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import subprocess
 import sys
 from pathlib import Path
 
@@ -257,6 +258,12 @@ def test_notebook_embeds_summary_and_standalone_guard():
     assert "if HAS_REPO:" in src
     assert "Live computation skipped" in src
     assert "/Users/" not in src
+    outputs_text = "\n".join(str(o.get("text", "")) for c in nb.cells for o in c.get("outputs", []))
+    assert "/Users/" not in outputs_text
+    for fn in ["def split_domains_and_time", "def parse_user_history", "def make_lr_pipeline_live",
+               "def fit_group_quantiles_live", "def hierarchical_predict_live",
+               "def quantile_metrics_live", "def replay_profit_live"]:
+        assert fn in src, fn
     static = next(c.source for c in nb.cells if "EMBEDDED_SUMMARY = json.loads(" in c.source)
     literal = static.split("EMBEDDED_SUMMARY = json.loads(", 1)[1].split(")\n", 1)[0]
     embedded = json.loads(ast.literal_eval(literal))
@@ -315,6 +322,42 @@ def test_remediation_audits_and_business_semantics():
     assert (ROOT / "docs" / "bonus_ecosystem.md").exists()
     assert (ROOT / "docs" / "mdlc_missed_error_review.md").exists()
     assert json.loads((ROOT / "results" / "business_semantics_check.json").read_text())["status"] == "pass"
+    base = json.loads((ROOT / "results" / "verified_prebid_baseline.json").read_text())
+    assert base["scope"] == "development_only_verified_prebid_baseline"
+    assert base["protected_rows_used"] is False
+    banned = {"viewability_clean", "viewability_missing", "session_depth_clean",
+              "session_depth_missing", "cat_shopping", "hist_impressions"}
+    assert not banned.intersection(base["num"] + base["cat"])
+    assert base["metrics"]["temporal_ap"] < 0.30
+
+    # Business-semantics gate accepts parameter overrides and fails loudly on stricter bounds.
+    script = ROOT / "scripts" / "verify_business_semantics.py"
+    tmp_out = ROOT / "results" / "_test_business_semantics_check.json"
+    try:
+        ok = subprocess.run([sys.executable, str(script), "--output", str(tmp_out)],
+                            cwd=ROOT, capture_output=True, text=True)
+        assert ok.returncode == 0, ok.stderr
+        params = json.loads(tmp_out.read_text())["parameters"]
+        assert params["max_breakeven"] == 1.0 and len(params["audit_files"]) == 4
+        custom = subprocess.run([
+            sys.executable, str(script), "--output", str(tmp_out),
+            "--max-breakeven", "0.1", "--max-summary-net-per-1000", "50",
+            "--audit-file", "shopping_feature_audit.json", "--results-dir", str(ROOT / "results"),
+            "--summary-profit-key", "protected_R1_corrected"],
+            cwd=ROOT, capture_output=True, text=True)
+        assert custom.returncode == 0, custom.stderr
+        custom_params = json.loads(tmp_out.read_text())["parameters"]
+        assert custom_params["max_breakeven"] == 0.1
+        assert custom_params["max_summary_net_per_1000"] == 50.0
+        assert custom_params["audit_files"] == ["shopping_feature_audit.json"]
+        assert custom_params["results_dir"] == "results"
+        assert custom_params["summary_profit_key"] == "protected_R1_corrected"
+        strict = subprocess.run([sys.executable, str(script), "--max-breakeven", "0.01",
+                                 "--output", str(tmp_out)],
+                                cwd=ROOT, capture_output=True, text=True)
+        assert strict.returncode != 0
+    finally:
+        tmp_out.unlink(missing_ok=True)
 
 
 def test_tracking_and_lr_lineage():

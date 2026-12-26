@@ -14,10 +14,11 @@ md = lambda s: cells.append(nbf.v4.new_markdown_cell(s))
 code = lambda s: cells.append(nbf.v4.new_code_cell(s))
 
 md("# Arpeely Senior Data Scientist Home Assignment — RTB CTR, Win-Price and Profit Simulation\n\n"
-   "Reproducible analysis for Q1–Q4 + bonus on `data/data_assignment_v2.csv` (249,232 requests, 2021-02-01 UTC).\n"
-   "Run from the project root (or any project subdirectory); the setup cell locates the project root from `src/arpeely/` and `data/`. Saved outputs are retained here so the notebook can be reviewed without rerunning; rerunning repeats development-only computations.\n"
-   "All model, feature and threshold choices use development splits only; the protected 20% unseen-domain test was scored once from frozen artifacts and is summarized in §8 from saved outputs, not recomputed here. Early full-file aggregate counts were inspected before the holdout was locked and remain a disclosed caveat.\n"
-   "Code modules live in `src/arpeely/`, experiment scripts in `scripts/`, results in `results/`. Final summary metrics are reconciled in the single source JSON `results/assignment_summary.json` (built by `scripts/build_assignment_summary.py`).")
+   "Single notebook for Q1–Q4 + bonus on `data/data_assignment_v2.csv` (249,232 requests, 2021-02-01 UTC). It contains the core implementations (split/funnel, user-history JSON parser, LR fits, empirical quantile/fitting/fallback, expected-profit replay) plus saved-result tables.\n"
+   "**How to run:** use the project `.venv` (Python 3.12 with pandas, numpy, matplotlib, scikit-learn, nbformat, nbclient, Joblib, CatBoost, LightGBM) from the project root, or open anywhere inside the project; the setup cell locates the root from `src/arpeely/data.py` and `data/data_assignment_v2.csv`. Rebuild from code with `python scripts/build_notebook.py`. If opened outside the repo or without raw data, live cells print a skip message and the embedded snapshot in §0 remains readable. Execution takes under a minute on the provided data because live LR fits and the user-history parser run on development data.\n"
+   "**Live vs embedded/saved:** §0 embeds `results/assignment_summary.json` (tables + figures) so findings are inspectable without rerunning. Live cells compute on development rows only (split/funnel, history parser, LR/verified-baseline fits, quantile fitting/evaluation, cold-start check, profit replay). Cells that read CSVs/JSONs carry `# Saved result` or are described as saved/embedded; §8 only displays saved frozen protected outputs and never rescales protected rows.\n"
+   "All model, feature and threshold choices use development splits only; the protected 20% unseen-domain test was scored once from frozen artifacts and is summarized in §8 from saved outputs, not recomputed here. Early full-file aggregate counts were inspected before the holdout was locked and remain a disclosed caveat. Internal MDLC process records are kept separate in `MDLC_ASSESSMENT.md` and `docs/`.\n"
+   "Code modules live in `src/arpeely/`, experiment scripts in `scripts/`, results in `results/`. Final summary metrics are reconciled in `results/assignment_summary.json`.")
 code("""import os, sys, json, warnings, base64
 from pathlib import Path
 import numpy as np, pandas as pd
@@ -43,25 +44,47 @@ if HAS_REPO:
     print('raw exists:', data.RAW_PATH.exists())
 else:
     print('project root not found: showing embedded summary snapshot; live cells will be skipped.')""")
-md("### Code walkthrough\n"
+md("### Code walkthrough (live vs saved map)\n"
+   "- **Live computations below (core implementations in the notebook):** development split assignment and funnel/audit; Q3 user-history JSON parsing and feature creation; Q2 LR pipeline and feature-set selection loop; LR fits (combined, Shopping-only, conservative verified request-time baseline); calibration ECE; Q4 empirical quantile fitting, hierarchical fallback and quantile metrics; five-seed cold-start check; corrected expected-profit replay. Live cells are wrapped in `if HAS_REPO:` so they skip cleanly outside the repo.\n"
+   "- **Saved/embedded results below:** standalone snapshot §0; feature-set/comparison tables from `results/`; extended audits (§5b); frozen protected summary (§8). Cells reading saved artifacts are marked `# Saved result`; they read saved outputs only and do not refit or rescore protected rows.\n"
    "- **Split:** `src/arpeely/data.py::make_splits` assigns 20% of domains to unseen-domain holdout, then splits remaining rows chronologically 70/15/15 (`dev_train`/`dev_val`/`dev_temporal`).\n"
    "- **Features:** `src/arpeely/data.py::add_features` parses `user_history`, builds history/category features, cookie-age contradiction flags, missingness sentinels, time and browser/OS families. Outcome fields are excluded.\n"
    "- **CTR:** `src/arpeely/ctr.py::make_lr_pipeline` builds the fitted logistic pipeline; `evaluate_predictions` picks the threshold on `dev_val` and reports temporal ROC-AUC, AP, log loss, calibration and F1.\n"
    "- **Win price:** `src/arpeely/price.py::fit_group_quantiles` fits empirical quantiles with minimum support; `hierarchical_predict` uses slot→url→domain→global fallback; `quantile_metrics` reports coverage, gap and pinball loss. The notebook fits and evaluates the core pieces live below.")
 
 md("## 1. Data loading, integrity and funnel (Q1/Q3 groundwork)")
+code("""# Live core split implementation: 20% unseen-domain holdout, remaining rows chronological 70/15/15.
+def split_domains_and_time(frame, seed=42, protected_domain_frac=0.20, time_fracs=(0.70, 0.15, 0.15)):
+    out = frame.copy()
+    domains = np.array(sorted(out['domain'].unique()))
+    np.random.default_rng(seed).shuffle(domains)
+    protected = set(domains[:int(round(len(domains) * protected_domain_frac))])
+    out['split'] = 'protected_test'
+    dev_rows = out[~out['domain'].isin(protected)].sort_values('time', kind='mergesort')
+    n = len(dev_rows)
+    cut1 = int(n * time_fracs[0])
+    cut2 = int(n * (time_fracs[0] + time_fracs[1]))
+    idx = dev_rows.index.to_numpy()
+    out.loc[idx[:cut1], 'split'] = 'dev_train'
+    out.loc[idx[cut1:cut2], 'split'] = 'dev_val'
+    out.loc[idx[cut2:], 'split'] = 'dev_temporal'
+    return out""")
 code("""raw = data.load_raw(data.RAW_PATH)
-print('raw shape:', raw.shape)
-print('time range:', raw.time.min(), 'to', raw.time.max())
-print('unique users:', raw.user_id.nunique(), 'unique non-null domains:', raw.domain.nunique())
-print('columns:', list(raw.columns))
-print('country:', raw.country.unique(), 'screen_orientation:', raw.screen_orientation.unique())
-display(raw[['domain','url','ad_slot','auction_type','bidded','bid','won_bid','feedback_bid','conversion']].head(3))""")
-code("""df = data.add_features(raw)
+df = data.add_features(raw)
 df, split_meta = data.make_splits(df, seed=data.SEED)
+# Compare the notebook split implementation with the project helper.
+assert (split_domains_and_time(df, seed=data.SEED)['split'] == df['split']).all()
+print('notebook split implementation matches project split assignment')
 dev = df[df.split != 'protected_test'].copy()
-print({k:v for k,v in split_meta['split_counts'].items()})
-funnel = {
+# Development aggregate summary and sample only (protected rows are counted in split metadata, not explored).
+print('split sizes:', {k: int(v) for k, v in split_meta['split_counts'].items()})
+print('dev shape:', dev.shape)
+print('dev time range:', dev.time.min(), 'to', dev.time.max())
+print('dev unique users:', dev.user_id.nunique(), 'dev unique non-null domains:', dev.domain.nunique())
+print('columns:', list(dev.columns))
+print('country:', dev.country.unique(), 'screen_orientation:', dev.screen_orientation.unique())
+display(dev[['domain','url','ad_slot','auction_type','bidded','bid','won_bid','feedback_bid','conversion']].head(3))""")
+code("""funnel = {
  'requests': len(dev),
  'bidded': int(dev.bidded.sum()),
  'wins': int((dev.won_bid==1).sum()),
@@ -104,21 +127,89 @@ print('Shopping share of clicks:', round(wins.loc[wins.cat_shopping == 1, 'conve
 md("**Audit readout.** Zero-age cookies with stored history are common but have similar CTR to other wins, so the anomaly is a provenance warning rather than the source of the Shopping gap. Shopping supplies about 90% of clicks; its request-time availability must be verified before production use. Hypothesis: the combination of zero-age cookies with stored history, capped click counts, near-uniform categories and 100% unique user IDs suggests synthetic or misjoined profile history; verify source lineage and the as-of history join. If Shopping/user history is unavailable, the context-only LR fallback reaches temporal AP 0.235 / AUC 0.729, well below the combined model's 0.704 / 0.947.")
 
 md("## 2. Feature engineering and leakage controls (Q3)\n"
-   "Features are pre-bid only: user_history JSON parsed into history/category features, cookie age, viewability/session depth with `-1` sentinel flags, hour cyclical encoding, browser/OS families. Outcome/action/ID fields are excluded.")
-code("""# Verify excluded fields and feature-set ablations from saved results
+   "Candidate features: user_history JSON parsed into history/category features, cookie age, viewability/session depth with `-1` sentinel flags, hour cyclical encoding, browser/OS families. Outcome/action/ID fields are excluded. Availability caveats: viewability/session-depth timing is unverified; user_history provenance is assumed pre-bid and must be verified; Shopping is provenance-risk.")
+code("""# Live Q3 implementation: parse user_history JSON on development rows and create features.
+def parse_user_history(blob):
+    rec = json.loads(blob) if isinstance(blob, str) else dict(blob)
+    return {
+        'hist_impressions': float(rec.get('past_30d_impressions', 0)),
+        'hist_clicks': float(rec.get('past_30d_clicks', 0)),
+        'last_seen_days_ago': float(rec.get('last_seen_days_ago', 0)),
+        'top_categories': list(rec.get('top_categories') or []),
+    }
+
+dev_raw = raw.loc[dev.index]
+parsed = pd.DataFrame([parse_user_history(s) for s in dev_raw['user_history']], index=dev_raw.index)
+parsed['hist_ctr_raw'] = parsed['hist_clicks'] / parsed['hist_impressions'].clip(lower=1)
+parsed['hist_ctr_smooth'] = (parsed['hist_clicks'] + 2.0) / (parsed['hist_impressions'] + 20.0)
+parsed['interest_count'] = parsed['top_categories'].map(len)
+for c in data.CATEGORIES:
+    parsed[f'cat_{c}'] = parsed['top_categories'].map(lambda xs, c=c: int(c in xs))
+# Cookie-age transforms and zero-age/history contradiction flag (request-table fields only).
+age_seconds = dev_raw['cookie_age_seconds']
+parsed['cookie_age_days'] = age_seconds / 86400.0
+parsed['cookie_age_log'] = np.log1p(age_seconds)
+parsed['cookie_age_zero'] = (age_seconds == 0).astype(int)
+parsed['cookie_history_contradiction'] = ((age_seconds == 0) & (parsed['hist_impressions'] > 0)).astype(int)
+hour = dev_raw['time'].dt.hour + dev_raw['time'].dt.minute / 60.0
+parsed['hour_sin'] = np.sin(2 * np.pi * hour / 24.0)
+parsed['hour_cos'] = np.cos(2 * np.pi * hour / 24.0)
+check_cols = ['hist_impressions', 'hist_clicks', 'hist_ctr_smooth', 'interest_count', 'cat_shopping',
+              'cookie_age_days', 'cookie_age_log', 'cookie_age_zero', 'cookie_history_contradiction',
+              'hour_sin', 'hour_cos']
+assert np.allclose(parsed[check_cols].astype(float), dev.loc[parsed.index, check_cols].astype(float))
+display(parsed[['hist_impressions', 'hist_clicks', 'last_seen_days_ago', 'hist_ctr_smooth',
+                'interest_count', 'cat_shopping', 'cookie_age_days']].head(5))""")
+code("""# Saved result: feature-set ablations and univariate/missingness tables (development only).
 best = pd.read_csv('results/ctr_feature_set_best.csv')
 display(best[['feature_set','alpha','val_log_loss','val_roc_auc','val_ap','temporal_ap','temporal_f1']].sort_values('val_log_loss'))
-display(pd.read_csv('results/feature_target_eda.json' if False else 'results/ctr_feature_set_best.csv').shape)
 ft = json.loads(open('results/feature_target_eda.json').read())
 display(pd.DataFrame(ft['numeric_univariate_wins']).T[['pearson','univariate_auc','missing_rate_wins']].round(3))
 display(pd.DataFrame(ft['missingness_signal']).T.round(3))""")
 
 md("## 3. CTR models: Logistic Regression, CatBoost, Vowpal Wabbit (Q1/Q2/Q3)\n"
    "Live logistic regression fit + saved comparison including CatBoost and project VW adapter (namespaces, hashing, interactions, FTRL, L2).")
-code("""tr = wins[wins.split=='dev_train']; va = wins[wins.split=='dev_val']; te = wins[wins.split=='dev_temporal']
+code("""# Live core Q2 implementation: LR preprocessing pipeline + feature-set selection on dev_val.
+from sklearn.pipeline import Pipeline
+from sklearn.compose import ColumnTransformer
+from sklearn.impute import SimpleImputer
+from sklearn.preprocessing import StandardScaler, OneHotEncoder
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import log_loss, average_precision_score
+
+def make_lr_pipeline_live(num_cols, cat_cols, alpha=1.0):
+    num_pipe = Pipeline([('impute', SimpleImputer(strategy='median')), ('scale', StandardScaler())])
+    transformers = [('num', num_pipe, num_cols)]
+    if cat_cols:
+        transformers.append(('cat', OneHotEncoder(min_frequency=5, handle_unknown='infrequent_if_exist',
+                                                  sparse_output=True), cat_cols))
+    return Pipeline([('pre', ColumnTransformer(transformers, remainder='drop', sparse_threshold=1.0)),
+                     ('lr', LogisticRegression(alpha=alpha, max_iter=3000, solver='lbfgs'))])
+
+tr = wins[wins.split=='dev_train']; va = wins[wins.split=='dev_val']; te = wins[wins.split=='dev_temporal']
+# Selection procedure: fit each candidate on dev_train, score dev_val log loss, pick lowest.
+selection_rows = []
+for feature_set, alpha in [('combined_plus_raw_ua', 10.0), ('combined', 30.0),
+                           ('minus_shopping', 5.0), ('context_only', 5.0)]:
+    c = ctr.feature_config(feature_set)
+    cand = make_lr_pipeline_live(c['num'], c['cat'], alpha=alpha).fit(
+        tr[c['num'] + c['cat']], tr.conversion.astype(int))
+    p_val = cand.predict_proba(va[c['num'] + c['cat']])[:, 1]
+    selection_rows.append({'feature_set': feature_set, 'alpha': alpha,
+                           'val_log_loss': log_loss(va.conversion.astype(int), p_val),
+                           'val_ap': average_precision_score(va.conversion.astype(int), p_val)})
+selection_df = pd.DataFrame(selection_rows).sort_values('val_log_loss')
+display(selection_df.round(4))
+saved_best = pd.read_csv('results/ctr_feature_set_best.csv').iloc[0]
+chosen_row = selection_df.iloc[0]
+assert chosen_row.feature_set == saved_best.feature_set
+assert abs(chosen_row.val_log_loss - saved_best.val_log_loss) < 1e-3  # minor numeric drift across runs
+print('selected on dev_val:', chosen_row.feature_set, 'alpha', chosen_row.alpha)
+print('selected feature-set/alpha retained for finalists: combined, alpha 30 (pre-registered simple config)')""")
+code("""# Live combined LR fit using the notebook pipeline implementation.
 cfg = ctr.feature_config('combined'); cols = cfg['num'] + cfg['cat']
 sel = json.loads(open('results/ctr_selected_config.json').read())
-pipe = ctr.make_lr_pipeline(cfg['num'], cfg['cat'], alpha=sel['lr_alpha']).fit(tr[cols], tr.conversion.astype(int))
+pipe = make_lr_pipeline_live(cfg['num'], cfg['cat'], alpha=sel['lr_alpha']).fit(tr[cols], tr.conversion.astype(int))
 pv = pipe.predict_proba(va[cols])[:,1]; pt = pipe.predict_proba(te[cols])[:,1]
 lr_res = ctr.evaluate_predictions('logistic_regression_live', va.conversion.astype(int).to_numpy(), pv,
                                   te.conversion.astype(int).to_numpy(), pt)
@@ -126,51 +217,105 @@ print({k: round(lr_res[k],4) for k in ['val_log_loss','val_ap','temporal_ap','te
 comp = pd.read_csv('results/ctr_model_comparison.csv')
 display(comp[['model','val_log_loss','val_ap','temporal_roc_auc','temporal_ap','temporal_log_loss','temporal_ece','temporal_precision','temporal_recall','temporal_f1']].round(4))""")
 code("""# Shopping-only baseline: how much ranking comes from the single provenance-risk feature?
-shop_pipe = ctr.make_lr_pipeline(['cat_shopping'], [], alpha=30).fit(tr[['cat_shopping']], tr.conversion.astype(int))
+shop_pipe = make_lr_pipeline_live(['cat_shopping'], [], alpha=30).fit(tr[['cat_shopping']], tr.conversion.astype(int))
 shop_res = ctr.evaluate_predictions(
     'shopping_only_lr',
     va.conversion.astype(int).to_numpy(), shop_pipe.predict_proba(va[['cat_shopping']])[:, 1],
     te.conversion.astype(int).to_numpy(), shop_pipe.predict_proba(te[['cat_shopping']])[:, 1])
 print('Shopping-only temporal AP/AUC/log loss:', {k: round(shop_res[k], 4) for k in ['temporal_ap', 'temporal_roc_auc', 'temporal_log_loss']})""")
-code("""# Clean calibration check: decile reliability on held-out temporal wins (blend probabilities).
+code("""# Live production conservative baseline: LR on verified request-time fields only.
+# Excludes user_history-derived features, viewability/session_depth (timing unverified) and outcomes/IDs.
+verified_num = [c for c in data.NUM_CONTEXT if c not in {
+    'viewability_clean', 'viewability_missing', 'session_depth_clean', 'session_depth_missing'}]
+verified_num += ['cookie_age_days', 'cookie_age_log', 'cookie_age_zero']
+verified_cat = list(data.CAT_CONTEXT)
+verified_cols = verified_num + verified_cat
+verified_pipe = make_lr_pipeline_live(verified_num, verified_cat, alpha=5.0).fit(
+    tr[verified_cols], tr.conversion.astype(int))
+verified_res = ctr.evaluate_predictions(
+    'verified_prebid_lr_live',
+    va.conversion.astype(int).to_numpy(), verified_pipe.predict_proba(va[verified_cols])[:, 1],
+    te.conversion.astype(int).to_numpy(), verified_pipe.predict_proba(te[verified_cols])[:, 1])
+print('Verified request-time LR temporal AP/AUC/ECE/F1:',
+      {k: round(verified_res[k], 4) for k in ['temporal_ap', 'temporal_roc_auc', 'temporal_ece', 'temporal_f1']})
+print('Saved baseline artifact matches live fit within 1e-9:',
+      abs(verified_res['temporal_ap'] - json.loads(open('results/verified_prebid_baseline.json').read())['metrics']['temporal_ap']) < 1e-9)""")
+code("""# Saved result: clean calibration check on held-out temporal wins (blend probabilities).
 pred = pd.read_csv('results/ctr_predictions_temporal.csv')
 pred['bin'] = pd.qcut(pred.p_blend.rank(method='first'), 10, labels=False)
 rel = pred.groupby('bin').agg(n=('conversion', 'size'), mean_pred=('p_blend', 'mean'), observed=('conversion', 'mean'))
 rel['gap'] = rel.mean_pred - rel.observed
 print('blend temporal ECE:', round(evaluation.expected_calibration_error(pred.conversion.to_numpy(), pred.p_blend.to_numpy()), 4))
 display(rel.round(4))""")
-code("""# Calibration, segments and class weighting results
+code("""# Saved result: calibration, segments and class weighting tables (development only).
 display(pd.read_csv('results/ctr_calibration_results.csv')[['model','raw_temporal_log_loss','raw_temporal_ece','isotonic_temporal_log_loss','isotonic_temporal_ece','raw_temporal_f1']].round(4))
 display(pd.read_csv('results/ctr_segment_results.csv')[['model_family','model_type','segment','ap','log_loss','f1','temporal_positives']].sort_values(['segment','ap'], ascending=[True,False]).head(14).round(4))
 display(pd.read_csv('results/ctr_class_weight_results.csv')[['model_family','positive_weight','val_f1','temporal_precision','temporal_recall','temporal_f1','temporal_ap']].round(4))
 display(Image(filename='figures/ctr_calibration.png'))
 display(Image(filename='figures/ctr_feature_importance.png'))""")
-code("""# Vowpal Wabbit adapter configuration actually run (project-specific wrapper)
+code("""# Saved result: Vowpal Wabbit adapter configuration actually run (project-specific wrapper).
 sel = json.loads(open('results/ctr_selected_config.json').read())
 print(json.dumps(sel['vw'], indent=2))
 print('VW adapter:', 'src/arpeely/vw_adapter.py')""")
 
 md("## 4. Win-price / bid threshold track (Q4)\n"
    "Target: first-price participated rows with observed `feedback_bid` threshold proxy. Methods: global/domain/url-slot empirical quantiles and hierarchical fallback slot→url→domain→global, plus LightGBM quantile regression. Evaluation: coverage at target q, pinball loss, per-URL-slot coverage and inner-dev cold-start domains. A five-seed development-only check below tests support shrinkage and a calibration multiplier; the protected holdout is not used.")
-code("""fp = price.fp_threshold_rows(df)
+code("""# Live core Q4 implementation: empirical quantiles, hierarchical fallback and metrics.
+from sklearn.metrics import mean_pinball_loss
+
+def fit_group_quantiles_live(frame, keys, q, min_support=20):
+    global_q = float(frame['feedback_bid'].quantile(q))
+    g = frame.groupby(keys)['feedback_bid'].quantile(q)
+    counts = frame.groupby(keys)['feedback_bid'].size()
+    lookup = {k: float(v) for k, v in g.items() if counts.loc[k] >= min_support}
+    return {'global': global_q, 'lookup': lookup, 'q': q, 'min_support': min_support}
+
+def predict_group_quantile_live(frame, model, keys):
+    out = np.full(len(frame), model['global'], dtype=float)
+    for i, k in enumerate(frame[keys].astype(str).itertuples(index=False, name=None)):
+        kk = k[0] if len(keys) == 1 else tuple(k)
+        out[i] = model['lookup'].get(kk, model['global'])
+    return out
+
+def hierarchical_predict_live(frame, models, q):
+    out = np.full(len(frame), np.nan); prior = np.ones(len(frame), dtype=bool)
+    for level, cols in [('url_slot', ['url', 'ad_slot']), ('url', ['url']), ('domain', ['domain'])]:
+        m = models.get(level)
+        if not m or not m['lookup']:
+            continue
+        keys = list(frame[cols].astype(str).itertuples(index=False, name=None))
+        pred = np.array([m['lookup'].get(k[0] if len(k) == 1 else k, np.nan) for k in keys], dtype=float)
+        take = prior & np.isfinite(pred)
+        out[take] = pred[take]; prior &= ~take
+    if prior.any():
+        out[prior] = models['global']['global']
+    return out
+
+def quantile_metrics_live(y, bid, q):
+    y = np.asarray(y, dtype=float); bid = np.asarray(bid, dtype=float)
+    cov = float((bid >= y).mean())
+    return {'n': int(len(y)), 'q': float(q), 'coverage': cov, 'coverage_gap': cov - float(q),
+            'pinball_loss': float(mean_pinball_loss(y, bid, alpha=q)),
+            'mean_bid': float(bid.mean()), 'median_bid': float(np.median(bid))}""")
+code("""fp = price.fp_threshold_rows(dev)  # dev already excludes protected_test
 fp_tr, fp_va, fp_te = fp[fp.split=='dev_train'], fp[fp.split=='dev_val'], fp[fp.split=='dev_temporal']
 q = 0.8
 def fit_emp(frame):
     return {
       'global': {'global': float(frame.feedback_bid.quantile(q)), 'lookup': {}, 'q': q},
-      'domain': price.fit_group_quantiles(frame, ['domain'], q, 20),
-      'url_slot': price.fit_group_quantiles(frame, ['url','ad_slot'], q, 20),
-      'url': price.fit_group_quantiles(frame, ['url'], q, 20),
+      'domain': fit_group_quantiles_live(frame, ['domain'], q, 20),
+      'url_slot': fit_group_quantiles_live(frame, ['url','ad_slot'], q, 20),
+      'url': fit_group_quantiles_live(frame, ['url'], q, 20),
     }
 emp = fit_emp(fp_tr)
 rows = []
 for name, bid in {
   'global_q80': np.full(len(fp_te), emp['global']['global']),
-  'domain_q80': price.predict_group_quantile(fp_te, emp['domain'], ['domain']),
-  'url_slot_q80': price.predict_group_quantile(fp_te, emp['url_slot'], ['url','ad_slot']),
-  'hierarchical_q80': price.hierarchical_predict(fp_te, emp, q),
+  'domain_q80': predict_group_quantile_live(fp_te, emp['domain'], ['domain']),
+  'url_slot_q80': predict_group_quantile_live(fp_te, emp['url_slot'], ['url','ad_slot']),
+  'hierarchical_q80': hierarchical_predict_live(fp_te, emp, q),
 }.items():
-    rows.append({'method': name, **price.quantile_metrics(fp_te.feedback_bid.to_numpy(), bid, q)})
+    rows.append({'method': name, **quantile_metrics_live(fp_te.feedback_bid.to_numpy(), bid, q)})
 display(pd.DataFrame(rows).round(4))
 main_res = pd.read_csv('results/win_price_quantile_results.csv')
 display(main_res[(main_res['q']==0.8)&(main_res['split']=='temporal')][['method','coverage','coverage_gap','pinball_loss','mean_bid']].round(4))
@@ -203,7 +348,7 @@ for seed in [42, 43, 44, 45, 46]:
     for split_name, frame in [('cal', cal), ('test', test)]:
         for method, bid in bids(frame).items():
             ms_rows.append({'seed': seed, 'split': split_name, 'method': method,
-                            **price.quantile_metrics(frame.feedback_bid.to_numpy(), bid, q)})
+                            **quantile_metrics_live(frame.feedback_bid.to_numpy(), bid, q)})
 ms = pd.DataFrame(ms_rows)
 ms_summary = ms[ms.split == 'test'].groupby('method').agg(
     coverage_mean=('coverage', 'mean'), coverage_min=('coverage', 'min'), coverage_max=('coverage', 'max'),
@@ -214,7 +359,8 @@ md("**Cold-start readout.** Across five unseen-domain samples, global q80 averag
 
 md("## 4b. Development-only challenger: segment calibration, thresholds, Q3 ablation, shrunk price\n"
    "These challenger results use development splits only (`split != protected_test`) and do not modify frozen finalists or protected artifacts. Calibration is fit on dev_val with 4h recency weights; thresholds are selected on dev_val; dev_temporal is confirmation. Price config is selected on dev_val. Read from `results/assignment_summary.json` (single source) and `results/challenger_metrics.json`.")
-code("""summary = json.loads(open('results/assignment_summary.json').read())
+code("""# Saved result: development challenger metrics/thresholds and hard gates (dev_temporal only).
+summary = json.loads(open('results/assignment_summary.json').read())
 ch = json.loads(open('results/challenger_metrics.json').read())
 ctr_rows = [
     {'state': 'raw_blend_dev_temporal', **summary['q2_ctr']['dev_temporal_raw_blend']},
@@ -235,20 +381,58 @@ print('Q4 challenger config:', q4c['config'], '| rule:', q4c['selection_rule'])
 display(pd.DataFrame([q4c['metrics']]).round(4))
 print('Q4 challenger per-slot temporal:', {k: round(v, 4) if isinstance(v, float) else v for k, v in q4c['per_slot'].items()})
 display(pd.DataFrame(summary['q4_win_price']['inner_dev_unseen_domain_5seed']).T.round(4))""")
-md("**Challenger readout.** Development-only segment calibration plus a Non-Shopping threshold restores rare-segment recall (0.268) while keeping overall ECE 0.0063 and Shopping ECE 0.0199 on dev_temporal; overall F1 trades down to 0.615 from 0.704 at the single global threshold. The shrunk price hierarchy reaches 80.08% pooled dev-temporal coverage (pinball 1.456) but still collapses to global on unseen inner-dev domains, where 5-seed coverage remains unstable. Protected results below are the original Stage 11 artifacts and remain unchanged; a separate user-authorized post-hoc challenger revalidation is summarized in the standalone snapshot and is not used for tuning.")
+md("**Challenger readout.** Development-only segment calibration plus a Non-Shopping threshold restores rare-segment recall (0.268) while keeping overall ECE 0.0063 and Shopping ECE 0.0199 on dev_temporal; overall F1 trades down to 0.615 from 0.704 at the single global threshold. The shrunk price hierarchy reaches 80.08% pooled dev-temporal coverage (pinball 1.456) but still collapses to global on unseen inner-dev domains, where 5-seed coverage remains unstable.\n\n"
+   "**Threshold/config reconciliation.** Three evaluations are distinct and no protected tuning occurred: (A) original frozen evaluation uses train+val-refit finalists with raw probabilities and global dev_val thresholds from train-fit selection models (blend 0.1105), scored once on protected; (B) this development-only challenger uses selection-time train-fit blend predictions (`results/ctr_predictions_val.csv` / `ctr_predictions_temporal.csv`), fits segment recency-weighted isotonic on dev_val and selects thresholds Shopping 0.3350 / Non-Shopping 0.0465 on calibrated dev_val, evaluated on dev_temporal only; (C) the separate authorized post-hoc protected revalidation uses train+val-refit finalist predictions on dev_val, refits the same segment isotonic calibrator on those finalist predictions and selects thresholds Shopping 0.3905 / Non-Shopping 0.1616, then scores spent protected without touching original artifacts. Thresholds differ because the recalibrated base-model prediction distribution differs; both configs were chosen on dev_val only. Protected results below are the original frozen evaluation artifacts and remain unchanged; no further protected evaluation is performed.")
 
 md("## 5. Expected-profit simulation joining CTR and win-price (Q3/Q4 decision value)\n"
-   "Simulation only. Unit convention: `bid`/`feedback_bid` are CPM USD per 1,000 impressions; `p_click` is probability per won impression; `R` is USD per click. Per-row expected surplus is `win × (p_click × R − bid/1000)` USD, reported per 1,000 rows as `1000 × mean(...)`. The earlier replay accidentally multiplied both gross and spend by 1,000 before scaling (1000× error); `scripts/correct_protected_profit.py` exactly corrects the preserved protected aggregates via deterministic scaling, leaving predictions/policies untouched. Break-even click value = spend / expected clicks; at R=$1/click it is only ~$0.01–$0.08 depending on policy, so profitability claims are scenario-sensitive. Development aggregates are corrected deterministically from preserved predictions (`scripts/correct_dev_profit.py`); the original unscaled aggregate is kept in `results/legacy/profit_simulation_original_units.csv`.")
-code("""prof = pd.read_csv('results/profit_simulation.csv')
+   "Simulation only. Unit convention: `bid`/`feedback_bid` are CPM USD per 1,000 impressions; `p_click` is probability per won impression; `R` is USD per click. Per-row expected surplus is `win × (p_click × R − bid/1000)` USD, reported per 1,000 rows as `1000 × mean(...)`. The earlier replay accidentally multiplied both gross and spend by 1,000 before scaling (1000× error); `scripts/correct_protected_profit.py` exactly corrects the preserved protected aggregates via deterministic scaling, leaving predictions/policies untouched. Break-even click value = spend / expected clicks; at R=$1/click it is only ~$0.01–$0.08 depending on policy, so profitability claims are scenario-sensitive. Development aggregates are corrected deterministically from preserved predictions (`scripts/correct_dev_profit.py`); the original unscaled aggregate is kept in `results/legacy/profit_simulation_original_units.csv`. Below: saved aggregate table, then a live replay of saved development temporal rows using the tested `replay_profit` implementation, asserted against the corrected aggregates.")
+code("""# Saved result: corrected development replay aggregates and policy economics.
+prof = pd.read_csv('results/profit_simulation.csv')
 display(prof[['revenue_per_click','policy','sim_win_rate','spend_per_1000','gross_revenue_per_1000','net_surplus_per_1000','roi']].round(2).sort_values(['revenue_per_click','net_surplus_per_1000'], ascending=[True,False]).head(18))
 print(json.loads(open('results/profit_policy_config.json').read())['notes'])
 display(Image(filename='figures/profit_economics.png'))
 pol = pd.read_csv('results/policy_replay_summary.csv')
 display(pol[pol.revenue_per_click == 1.0][['policy','sim_win_rate','net_surplus_per_1000','net_surplus_per_1000_all_requests_if_scaled','breakeven_revenue_per_click','roi']].round(4))
 print(json.loads(open('results/policy_replay_diagnostics.json').read())['online_exploration_proposal'])""")
+code("""# Live core expected-profit implementation + replay on saved development temporal rows (no protected rows).
+# Units: bid/feedback_bid are CPM USD; p_click per won impression; R USD/click.
+def replay_profit_live(frame, p_click, bid, revenue_per_click):
+    y = frame['feedback_bid'].to_numpy(dtype=float)
+    won = (np.asarray(bid) >= y).astype(float)
+    p = np.asarray(p_click, dtype=float); b = np.asarray(bid, dtype=float)
+    gross = won * p * revenue_per_click
+    cost = won * b / 1000.0
+    surplus = gross - cost
+    n = max(len(frame), 1)
+    return {
+        'n': int(len(frame)), 'revenue_per_click': float(revenue_per_click),
+        'sim_win_rate': float(won.mean()),
+        'expected_clicks_per_1000': float((won * p).sum() / n * 1000.0),
+        'spend_per_1000': float(cost.sum() / n * 1000.0),
+        'gross_revenue_per_1000': float(gross.sum() / n * 1000.0),
+        'net_surplus_per_1000': float(surplus.sum() / n * 1000.0),
+        'roi': float(gross.sum() / cost.sum()) if cost.sum() > 0 else None,
+        'mean_bid': float(b.mean()),
+    }
+
+pr = pd.read_csv('results/profit_replay_temporal.csv')
+live_profit = []
+for policy, bid in {
+    'fixed_1.0': np.full(len(pr), 1.0),
+    'hierarchical_q80': pr['bid_hier_q80'].to_numpy(float),
+    'lightgbm_quantile_q80': pr['bid_lgb_q80'].to_numpy(float),
+}.items():
+    live_profit.append({'policy': policy, **replay_profit_live(pr, pr['p_click_blend'].to_numpy(float), bid, 1.0)})
+live_profit = pd.DataFrame(live_profit)
+display(live_profit[['policy','sim_win_rate','spend_per_1000','gross_revenue_per_1000','net_surplus_per_1000','roi']].round(4))
+saved_profit = pd.read_csv('results/profit_simulation.csv').query('revenue_per_click == 1.0').set_index('policy')
+for row in live_profit.itertuples():
+    assert abs(row.net_surplus_per_1000 - saved_profit.loc[row.policy, 'net_surplus_per_1000']) < 1e-6
+print('live replay matches corrected saved dev aggregates for the three replayed policies')""")
 md("## 5b. Shopping, feature-selection, evaluation, pricing, policy and production audits\n"
    "Development-only audits (`scripts/extended_shopping_feature_audit.py`, `extended_evaluation_policy_audit.py`, `extended_pricing_audit.py`, `business_value_audit.py`, `production_benchmark.py`) address Shopping provenance/ablations, LR selection limits, warm/cold/temporal validation, calibration after refit, pricing support uncertainty and monotonicity, policy-replay selection bias, and local production costs. Results are embedded in the standalone snapshot and summarized below.")
-code("""audit = json.loads(open('results/shopping_feature_audit.json').read())
+code("""# Saved result: development-only extended audits and local batch benchmark.
+audit = json.loads(open('results/shopping_feature_audit.json').read())
 display(pd.read_csv('results/shopping_ablation_models.csv')[['model','temporal_ap','temporal_ece','shopping_ap','shopping_ece','nonshopping_ap']].round(4))
 print('Shopping provenance:', {k: audit['provenance_audit'][k] for k in ['shopping_vs_nonshopping_ctr_dev','hours_shopping_higher','hours_total','domains_mixed']})
 print('Group ablation deltas (AP/logloss vs combined):')
@@ -280,17 +464,18 @@ md("## 7. Key findings, limitations and recommendations\n"
    "**Headline:** On this one-day sample, CTR is mainly a Shopping-interest signal, while Q4 is an inventory-support problem: empirical quantiles hit the coverage target on supported inventory and collapse to the global threshold on unseen domains. The profit numbers are a scenario model of that trade-off, not a production forecast.\n\n"
    "- Shopping segment is extreme (dev CTR ~53% vs ~1.1% Non-Shopping; 89.8% of clicks) and dominates CTR; provenance is unverified. A Shopping-only LR reaches temporal AP ~0.51, and ablation without Shopping drops the combined LR temporal AP ~0.70→0.41, so verify availability/provenance before production. In the no-Shopping ablation, user-history/non-Shopping interest features still add positive temporal AP lift (+0.180, bootstrap CI 0.144–0.216) versus context-only.\n"
    "- Combined LR/CatBoost/VW models reach temporal ROC-AUC ~0.95, AP ~0.70–0.73; blend best validation log loss. Raw calibration is good overall but Shopping miscalibrated (ECE 0.059). Dev-only challenger: per-segment recency-weighted isotonic + segment threshold gives overall ECE 0.0063, Shopping ECE 0.0199, AP 0.7247, Non-Shopping recall 0.268 (F1 trade-off 0.615 vs 0.704 global).\n"
-   "- **Baseline choice:** start with LR, not the blend. On protected data LR has slightly higher AP (0.6912 vs 0.6889) and better ECE (0.0054 vs 0.0073), while the AP difference is statistically unresolved; LR also has one model, lower latency and less drift surface. Add the blend only if fresh data shows a stable log-loss or calibration gain.\n"
+   "- **Production recommendation:** prefer the LR architecture over the blend. On protected data LR has slightly higher AP (0.6912 vs 0.6889) and better ECE (0.0054 vs 0.0073), while the AP difference is statistically unresolved; LR also has one model, lower latency and less drift surface. However, the frozen full-feature LR is not production-verified: it uses provenance-risk Shopping/user-history features and timing-unverified viewability/session-depth fields. The conservative baseline using only verified request-time fields (live cell in §3) reaches dev_temporal AP 0.2032 / AUC 0.7101 / ECE 0.0148 / F1 0.2839; deploy that until unverified inputs are verified. Add the blend only with fresh-data evidence.\n"
    "- Shared models beat separate Shopping/Non-Shopping specialists on the rare Non-Shopping segment; class weighting improves F1 at selected threshold for LR but not ranking.\n"
    "- Q4: hierarchical empirical quantiles hit ~80% temporal coverage with pinball ~1.59; a dev-only support-shrunk hierarchy (min_support 5, k 5) reaches 80.08% pooled temporal coverage with pinball 1.456 and per-slot coverage ~0.797 (mean abs gap 0.082). LightGBM quantile has lower pinball (~1.49) but undercovers (~0.75/0.78); cold-start unseen domains undercover (~0.67–0.70) and shrinkage/multiplier checks show unstable coverage across domain draws. Frozen protected coverage stays 0.7659 (hierarchical/global) and 0.7398 (LightGBM).\n"
    "- **Profit replay (corrected):** fixed CPM/USD unit error (`replay_profit` was 1000× too large). Corrected dev R=$1 from preserved predictions: global q80 $42.47, hierarchy $42.00, LightGBM $40.51, fixed 2.0 $33.73, fixed 1.0 $21.55, value-aware grid $46.94 per 1,000 rows. Corrected protected R=$1 (deterministic from frozen aggregates; originals hash-pinned): global/hier $46.06, LightGBM $42.65, fixed 1.0 $22.43, fixed 2.0 $36.69. Break-even click value is $0.0117–$0.0819, so R=$1 profit is scenario-dependent, not measured. Policy replay uses only 50.1% of temporal requests (first-price participated rows) and compares against a censored threshold proxy; no causal claim.\n"
-   "- **Audits:** Shopping provenance is suspicious (~50× CTR in 24/24 hours and inside 535 mixed domains; ablation models in §5b); LR dropping only `cat_shopping` is invalid because `interest_count = sum(cat_*)` lets LR reconstruct it linearly — dropping both collapses temporal AP to 0.408. Conditional calibration cuts Shopping ECE on temporal from 0.062 to 0.020; adding explicit LR interactions does not improve AP/log loss. Warm/cold/temporal regimes differ (cold unseen-domain AP 0.656), and applying a stale isotonic calibrator after refit hurts ECE (0.0050→0.0108). Expected clicks are biased low ~7–14% raw; F1 thresholds are not economic thresholds (break-even click probability = bid/(1000R)). Price support bins expose severe sparse/domain cold-start gaps, and the multi-q LightGBM audit refit violates monotonicity on 4.5–9.5% of rows; hierarchical empirical quantiles are monotone. Local throughput/memory benchmark (no deployment) shows LR fastest CTR model and hierarchical price fastest; VW subprocess adapter is ~2.6k rows/s. Bonus design extended in `docs/bonus_ecosystem.md`.\n"
-   "- **MDLC missed-error review:** independent verification checked code-to-summary consistency, not units/economic bounds. Added `scripts/verify_business_semantics.py`, dimensional/bounds tests, corrected protected artifact protocol, and reusable plugin gate recommendations in `docs/mdlc_missed_error_review.md`.\n"
-   "- Limitations: one-day data, no revenue/creative/fee/propensity logs, structural missingness, 46% zero-cookie-age anomaly, Non-Shopping rare positives, original protected test scored once in Stage 11 and summarized below without rerunning. Dev-only domain-shift diagnostics show protected Q2 Shopping ECE ≤0.02 and Q4 coverage near 0.80 remain unmet for dev-selected candidates (`results/domain_shift_diagnostics.json`); fresh unseen-domain data is required.")
+   "- **Audits:** Shopping provenance is suspicious (~50× CTR in 24/24 hours and inside 535 mixed domains; ablation models in §5b); LR dropping only `cat_shopping` is invalid because `interest_count = sum(cat_*)` lets LR reconstruct it linearly — dropping both collapses temporal AP to 0.408. Conditional calibration cuts Shopping ECE on temporal from 0.062 to 0.020; adding explicit LR interactions does not improve AP/log loss. Warm/cold/temporal regimes differ (cold unseen-domain AP 0.656), and applying a stale isotonic calibrator after refit hurts ECE (0.0050→0.0108). Expected clicks are biased low ~7–14% raw; F1 thresholds are not economic thresholds (break-even click probability = bid/(1000R)). Price support bins expose severe sparse/domain cold-start gaps, and the multi-q LightGBM audit refit violates monotonicity on 4.5–9.5% of rows; hierarchical empirical quantiles are monotone. Local benchmark measures batch throughput on 2,000 dev rows (rows/s), not single-request production latency or SLA; it shows LR fastest CTR model and hierarchical price fastest, while VW subprocess adapter is ~2.6k rows/s. Bonus design extended in `docs/bonus_ecosystem.md`.\n"
+   "- **Verification and submission:** business-semantics gate parameterized (`scripts/verify_business_semantics.py`) with dimensional/bounds tests; internal process/MDLC records kept separate in `MDLC_ASSESSMENT.md` and `docs/`. Repository/company-data warning: remote is public and contains assignment/company-derived artifacts; make private or sanitize before sharing.\n"
+   "- Limitations: one-day data, no revenue/creative/fee/propensity logs, structural missingness, 46% zero-cookie-age anomaly, Non-Shopping rare positives, original protected test scored once and summarized below without rerunning. Evaluation layers (original frozen evaluation, dev challenger 0.3350/0.0465, post-hoc revalidation 0.3905/0.1616) are reconciled in §4b. Dev-only domain-shift diagnostics show protected Q2 Shopping ECE ≤0.02 and Q4 coverage near 0.80 remain unmet for dev-selected candidates (`results/domain_shift_diagnostics.json`); fresh unseen-domain data is required.")
 
-md("## 8. Frozen protected-test summary (saved Stage 11 artifacts; no live protected rescoring)\n"
-   "The 20% unseen-domain holdout was scored once after human approval. These tables read the saved outputs only; the notebook does not load protected rows or refit models. Protected profit shown here is the exact deterministic unit correction (`protected_profit_simulation_corrected.csv`); the original erroneous aggregate remains hash-pinned untouched. A separate user-authorized post-hoc revalidation of the development challenger is recorded in `results/protected_challenger_metrics.json` and summarized in the standalone snapshot above; original Stage 11 artifacts remain unchanged.")
-code("""pc = pd.read_csv('results/protected_ctr_metrics.csv')
+md("## 8. Frozen protected-test summary (saved original frozen evaluation artifacts; no live protected rescoring)\n"
+   "The 20% unseen-domain holdout was scored once from frozen artifacts. These tables read saved outputs only; the notebook does not load protected rows or refit models. Protected profit shown here is the exact deterministic unit correction (`protected_profit_simulation_corrected.csv`); the original erroneous aggregate remains hash-pinned untouched. A separate authorized post-hoc revalidation of the development challenger is recorded in `results/protected_challenger_metrics.json` and summarized in the standalone snapshot above (thresholds 0.3905/0.1616 from train+val finalist dev_val predictions vs 0.3350/0.0465 from selection-time train-fit dev predictions; see §4b reconciliation); original frozen evaluation artifacts remain unchanged.")
+code("""# Saved result: frozen protected metrics (read-only; source files untouched).
+pc = pd.read_csv('results/protected_ctr_metrics.csv')
 pp = pd.read_csv('results/protected_price_metrics.csv')
 pseg = pd.read_csv('results/protected_ctr_segment_metrics.csv')
 prof_p = pd.read_csv('results/protected_profit_simulation_corrected.csv')
@@ -312,8 +497,12 @@ md("**Decision: offline analysis complete; production use requires fresh-data va
 for i in range(2, len(cells)):
     if cells[i].cell_type == "code":
         src = cells[i].source
+        saved = src.lstrip().startswith("# Saved result")
+        skip_msg = ("Saved-result display skipped (repo artifacts not found); embedded summary snapshot is above."
+                    if saved else
+                    "Live computation skipped (repo data not found); embedded summary snapshot is above.")
         wrapped = ["if HAS_REPO:"] + [("    " + ln if ln.strip() else "") for ln in src.splitlines()] + [
-            "else:", "    print('Live computation skipped (repo data not found); embedded summary snapshot is above.')"]
+            "else:", f"    print({skip_msg!r})"]
         cells[i].source = "\n".join(wrapped)
 
 summary_json_text = (ROOT / "results" / "assignment_summary.json").read_text()
